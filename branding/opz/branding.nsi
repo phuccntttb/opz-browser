@@ -9,11 +9,14 @@
 # BrandFullNameInternal is used for some registry and file system values
 # instead of BrandFullName and typically should not be modified.
 !define BrandFullNameInternal "Mozilla Developer Preview"
-# Opz: the installer's window title, the Settings > Apps entry and the
-# install folder (%LOCALAPPDATA%\Programs\Opz Browser). BrandFullNameInternal
-# stays as it was: it names registry keys that existing installs already use.
+# Opz: the installer's window title, the Settings > Apps entry, the sender of
+# Windows notifications and the install folder
+# (%LOCALAPPDATA%\Programs\Opz Browser). BrandFullNameInternal stays as it
+# was: it names registry keys that existing installs already use.
 !define BrandFullName         "Opz Browser"
-!define CompanyName           "mozilla.org"
+# Opz: the Publisher in Settings > Apps and the company in setup.exe's
+# file properties.
+!define CompanyName           "Opz"
 !define URLInfoAbout          "https://www.mozilla.org"
 !define HelpLink              "https://support.mozilla.org"
 
