@@ -1,0 +1,85 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Sun, 29 Nov 2026 10:21:26 +0700
+Subject: [PATCH] Installer: Windows setup installs for the current user
+ without asking for admin rights
+
+---
+ browser/installer/windows/nsis/installer.nsi  | 23 ++++++++++++++-----
+ .../mozapps/installer/windows/nsis/common.nsh |  6 +++++
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/browser/installer/windows/nsis/installer.nsi b/browser/installer/windows/nsis/installer.nsi
+index bdae08d333..879cddbb96 100755
+--- a/browser/installer/windows/nsis/installer.nsi
++++ b/browser/installer/windows/nsis/installer.nsi
+@@ -31,6 +31,11 @@ CRCCheck on
+ 
+ RequestExecutionLevel user
+ 
++; Opz: install for the current user only, into a folder the user can write to,
++; so the updater (built without the Maintenance Service) needs no admin rights.
++; The installer does not ask for elevation unless a custom path needs it.
++!define NO_DEFAULT_PATH_ELEVATE
++
+ Unicode true
+ ManifestSupportedOS all
+ ManifestDPIAware true
+@@ -159,11 +164,7 @@ VIAddVersionKey "OriginalFilename" "setup.exe"
+ 
+ Name "${BrandFullName}"
+ OutFile "setup.exe"
+-!ifdef HAVE_64BIT_BUILD
+-  InstallDir "$PROGRAMFILES64\${BrandFullName}\"
+-!else
+-  InstallDir "$PROGRAMFILES32\${BrandFullName}\"
+-!endif
++InstallDir "$LOCALAPPDATA\Programs\${BrandFullName}\"
+ ShowInstDetails nevershow
+ 
+ ################################################################################
+@@ -1624,7 +1625,17 @@ Function .onInit
+     StrCpy $HadOldInstall false
+   ${Else}
+     StrCpy $HadOldInstall true
+-    ${UseExistingInstallPathIfNoInstallDirArg} $0
++    ; Opz: reuse an existing install only if the user can write to it; one in
++    ; Program Files would need admin rights to install and to update.
++    Push $1
++    ClearErrors
++    GetTempFileName $1 "$0"
++    ${If} "$1" != ""
++      Delete $1
++      ${UseExistingInstallPathIfNoInstallDirArg} $0
++    ${EndIf}
++    ClearErrors
++    Pop $1
+   ${EndIf}
+ 
+   ${InstallOnInitCommon} "$(WARN_MIN_SUPPORTED_OSVER_CPU_MSG2)"
+diff --git a/toolkit/mozapps/installer/windows/nsis/common.nsh b/toolkit/mozapps/installer/windows/nsis/common.nsh
+index 352600813e..b7dee5ded3 100755
+--- a/toolkit/mozapps/installer/windows/nsis/common.nsh
++++ b/toolkit/mozapps/installer/windows/nsis/common.nsh
+@@ -5513,7 +5513,9 @@
+         ; We'll check the user's permission level later on to determine the
+         ; default install path (which will be the real install path for /S).
+         ; If an INI file is used, we try to elevate down that path when needed.
++!ifndef NO_DEFAULT_PATH_ELEVATE
+         ${ElevateUAC}
++!endif
+       ${EndIf}
+ 
+       Pop $R4
+@@ -5647,7 +5649,11 @@
+         ; leave the state consistent with earlier code I'm leaving it here.
+         SetShellVarContext all      ; Set SHCTX to All Users
+         ${GetLocalAppDataFolder} $R9
++!ifdef NO_DEFAULT_PATH_ELEVATE
++        StrCpy $INSTDIR "$R9\Programs\${BrandFullName}\"
++!else
+         StrCpy $INSTDIR "$R9\${BrandFullName}\"
++!endif
+         ${CanWriteToInstallDir} $R9
+       ${EndIf}
+ 
