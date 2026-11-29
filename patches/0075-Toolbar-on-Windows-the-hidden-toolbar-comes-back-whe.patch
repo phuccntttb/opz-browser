@@ -1,0 +1,207 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Sun, 29 Nov 2026 11:51:32 +0700
+Subject: [PATCH] Toolbar: on Windows the hidden toolbar comes back when the
+ pointer reaches the top edge
+
+---
+ browser/base/content/main-popupset.js     | 21 +++++++++++++
+ dom/base/nsDOMWindowUtils.cpp             | 13 ++++++++
+ dom/interfaces/base/nsIDOMWindowUtils.idl |  9 ++++++
+ widget/nsIWidget.h                        |  6 ++++
+ widget/windows/nsWindow.cpp               | 38 +++++++++++++++++++++--
+ widget/windows/nsWindow.h                 |  9 ++++++
+ 6 files changed, 94 insertions(+), 2 deletions(-)
+
+diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
+index 3a4eb4ae2b..079035acef 100644
+--- a/browser/base/content/main-popupset.js
++++ b/browser/base/content/main-popupset.js
+@@ -839,8 +839,29 @@ function opzSyncAutoHide() {
+       Services.prefs.getBoolPref(pref, fallback)
+     );
+   }
++  opzSyncTopEdgeTracking();
++}
++
++// On Windows the top few pixels of a window that is not maximized are its
++// resize edge, which lies on the toolbar's reveal strip and never sends the
++// document mouse moves. Ask the widget to send them while this window hides
++// its toolbar (the same windows as the CSS rule in browser-shared.css). Does
++// nothing on other platforms.
++function opzSyncTopEdgeTracking() {
++  let root = document.documentElement;
++  let { pref, fallback } = opzAutoHideFor(window);
++  let autoHides =
++    (root.hasAttribute("taskbartab") || !root.hasAttribute("popup-window")) &&
++    Services.prefs.getBoolPref(pref, fallback);
++  try {
++    window.windowUtils.setTrackTopResizeEdge(autoHides);
++  } catch (e) {
++    // No widget yet; the load listener below tries again.
++  }
+ }
+ opzSyncAutoHide();
++// [taskbartab] and the widget may come after this script runs.
++window.addEventListener("load", opzSyncTopEdgeTracking, { once: true });
+ for (let { pref } of OPZ_AUTOHIDE) {
+   Services.prefs.addObserver(pref, opzSyncAutoHide);
+ }
+diff --git a/dom/base/nsDOMWindowUtils.cpp b/dom/base/nsDOMWindowUtils.cpp
+index b39212b1c9..da84839035 100644
+--- a/dom/base/nsDOMWindowUtils.cpp
++++ b/dom/base/nsDOMWindowUtils.cpp
+@@ -4084,6 +4084,19 @@ nsDOMWindowUtils::SetCustomTitlebar(bool aCustomTitlebar) {
+   return NS_OK;
+ }
+ 
++NS_IMETHODIMP
++nsDOMWindowUtils::SetTrackTopResizeEdge(bool aTrack) {
++  if (nsCOMPtr<nsPIDOMWindowOuter> window = do_QueryReferent(mWindow)) {
++    if (nsCOMPtr<nsIBaseWindow> baseWindow =
++            do_QueryInterface(window->GetDocShell())) {
++      if (nsCOMPtr<nsIWidget> widget = baseWindow->GetMainWidget()) {
++        widget->SetTrackTopResizeEdge(aTrack);
++      }
++    }
++  }
++  return NS_OK;
++}
++
+ NS_IMETHODIMP
+ nsDOMWindowUtils::SetResizeMargin(int32_t aResizeMargin) {
+   // TODO(emilio): Can't we use nsDOMWindowUtils::GetWidget()?
+diff --git a/dom/interfaces/base/nsIDOMWindowUtils.idl b/dom/interfaces/base/nsIDOMWindowUtils.idl
+index 400fb84ffc..12712c9dfd 100644
+--- a/dom/interfaces/base/nsIDOMWindowUtils.idl
++++ b/dom/interfaces/base/nsIDOMWindowUtils.idl
+@@ -1947,6 +1947,15 @@ interface nsIDOMWindowUtils : nsISupports {
+    */
+   void setResizeMargin(in int32_t aResizeMargin);
+ 
++  /**
++   * Opz: whether the pointer over the part of the top resize edge that lies
++   * on the window's content (custom titlebar on Windows) still reaches the
++   * document as mouse moves, so a toolbar that hides until the pointer
++   * reaches the top edge can come back. A click there still resizes the
++   * window. Only Windows has such an edge; elsewhere this does nothing.
++   */
++  void setTrackTopResizeEdge(in boolean aTrack);
++
+   /**
+    * Returns a JSObject which contains a list of frame uniformities
+    * when the pref gfx.vsync.collect-scroll-data is enabled.
+diff --git a/widget/nsIWidget.h b/widget/nsIWidget.h
+index 2d06d7b7dd..81a001be89 100644
+--- a/widget/nsIWidget.h
++++ b/widget/nsIWidget.h
+@@ -929,6 +929,12 @@ class nsIWidget : public nsSupportsWeakReference {
+    */
+   virtual void SetResizeMargin(mozilla::LayoutDeviceIntCoord) {}
+ 
++  /**
++   * Opz: mouse moves over the top resize edge, where it lies on the window's
++   * content, reach the document (see nsIDOMWindowUtils). Windows only.
++   */
++  virtual void SetTrackTopResizeEdge(bool) {}
++
+   /**
+    * Get the client offset from the window origin.
+    *
+diff --git a/widget/windows/nsWindow.cpp b/widget/windows/nsWindow.cpp
+index e505d3ce01..99f1229b52 100644
+--- a/widget/windows/nsWindow.cpp
++++ b/widget/windows/nsWindow.cpp
+@@ -5224,7 +5224,10 @@ bool nsWindow::ProcessMessageInternal(UINT msg, WPARAM& wParam, LPARAM& lParam,
+ 
+     case WM_NCMOUSEMOVE: {
+       LPARAM lParamClient = lParamToClient(lParam);
+-      if (IsSimulatedClientArea(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam))) {
++      const int32_t hitTest =
++          ClientMarginHitTestPoint(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
++      if (IsSimulatedClientAreaHit(hitTest, GET_X_LPARAM(lParam),
++                                   GET_Y_LPARAM(lParam))) {
+         if (!sIsInMouseCapture) {
+           TRACKMOUSEEVENT mTrack;
+           mTrack.cbSize = sizeof(TRACKMOUSEEVENT);
+@@ -5236,6 +5239,14 @@ bool nsWindow::ProcessMessageInternal(UINT msg, WPARAM& wParam, LPARAM& lParam,
+         // If we noticed the mouse moving in our draggable region, forward the
+         // message as a normal WM_MOUSEMOVE.
+         SendMessage(mWnd, WM_MOUSEMOVE, 0, lParamClient);
++        // Opz: over the top resize edge the document has just set its own
++        // cursor; a click there resizes the window, so show that instead.
++        if (IsTrackedTopResizeEdge(hitTest, GET_X_LPARAM(lParam),
++                                   GET_Y_LPARAM(lParam))) {
++          ::SetCursor(CursorFor(hitTest == HTTOPLEFT    ? eCursor_nw_resize
++                                : hitTest == HTTOPRIGHT ? eCursor_ne_resize
++                                                        : eCursor_n_resize));
++        }
+       } else {
+         // We've transitioned from a draggable area to somewhere else within
+         // the non-client area - perhaps one of the edges of the window for
+@@ -6212,7 +6223,30 @@ int32_t nsWindow::ClientMarginHitTestPoint(int32_t aX, int32_t aY) {
+ 
+ bool nsWindow::IsSimulatedClientArea(int32_t screenX, int32_t screenY) {
+   int32_t testResult = ClientMarginHitTestPoint(screenX, screenY);
+-  return testResult == HTCAPTION || IsWindowButton(testResult);
++  return IsSimulatedClientAreaHit(testResult, screenX, screenY);
++}
++
++bool nsWindow::IsSimulatedClientAreaHit(int32_t aHitTestResult,
++                                        int32_t aScreenX, int32_t aScreenY) {
++  return aHitTestResult == HTCAPTION || IsWindowButton(aHitTestResult) ||
++         IsTrackedTopResizeEdge(aHitTestResult, aScreenX, aScreenY);
++}
++
++// Opz: with a custom titlebar the top resize edge lies on the window's
++// content, so the document never sees the pointer there. When asked to
++// (SetTrackTopResizeEdge), mouse moves there are forwarded like those over the
++// draggable region; WM_NCHITTEST is unchanged, so a click still resizes.
++bool nsWindow::IsTrackedTopResizeEdge(int32_t aHitTestResult,
++                                      int32_t aScreenX, int32_t aScreenY) {
++  if (!mTrackTopResizeEdge || !mCustomNonClient ||
++      (aHitTestResult != HTTOP && aHitTestResult != HTTOPLEFT &&
++       aHitTestResult != HTTOPRIGHT)) {
++    return false;
++  }
++  POINT pt = {aScreenX, aScreenY};
++  ::ScreenToClient(mWnd, &pt);
++  RECT client;
++  return ::GetClientRect(mWnd, &client) && ::PtInRect(&client, pt);
+ }
+ 
+ bool nsWindow::IsWindowButton(int32_t hitTestResult) {
+diff --git a/widget/windows/nsWindow.h b/widget/windows/nsWindow.h
+index 1e2660589b..64e01da14a 100644
+--- a/widget/windows/nsWindow.h
++++ b/widget/windows/nsWindow.h
+@@ -286,6 +286,9 @@ class nsWindow final : public nsIWidget {
+   TransparencyMode GetTransparencyMode() override { return mTransparencyMode; }
+   void SetCustomTitlebar(bool) override;
+   void SetResizeMargin(mozilla::LayoutDeviceIntCoord aResizeMargin) override;
++  void SetTrackTopResizeEdge(bool aTrack) override {
++    mTrackTopResizeEdge = aTrack;
++  }
+   void UpdateWindowDraggingRegion(
+       const LayoutDeviceIntRegion& aRegion) override;
+ 
+@@ -634,6 +637,10 @@ class nsWindow final : public nsIWidget {
+   static bool DealWithPopups(HWND inWnd, UINT inMsg, WPARAM inWParam,
+                              LPARAM inLParam, LRESULT* outResult);
+   bool IsSimulatedClientArea(int32_t clientX, int32_t clientY);
++  bool IsSimulatedClientAreaHit(int32_t aHitTestResult, int32_t aScreenX,
++                                int32_t aScreenY);
++  bool IsTrackedTopResizeEdge(int32_t aHitTestResult, int32_t aScreenX,
++                              int32_t aScreenY);
+   bool IsWindowButton(int32_t hitTestResult);
+ 
+   void UpdateOpaqueRegion(const LayoutDeviceIntRegion&) override;
+@@ -846,6 +853,8 @@ class nsWindow final : public nsIWidget {
+   mozilla::Maybe<bool> mCustomTitlebarOnceChromeShows;
+   // Custom extra resize margin width.
+   mozilla::LayoutDeviceIntCoord mCustomResizeMargin{0};
++  // Opz: see SetTrackTopResizeEdge.
++  bool mTrackTopResizeEdge = false;
+ 
+   // not yet set, will be calculated on first use
+   double mDefaultScale = -1.0;
