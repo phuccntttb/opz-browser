@@ -32,7 +32,7 @@ notes="Opz Browser $ver, built on Firefox $ver.
 | | |
 |---|---|
 | macOS (Apple Silicon) | \`opz-mac.dmg\`, signed and notarized by Apple |
-| Windows 10 / 11 (x64) | \`opz-win64-setup.exe\`, the installer (Program Files; updates ask for admin rights), or \`opz-win64.zip\`, extracted into your user folder (e.g. \`%LOCALAPPDATA%\`; updates need no admin rights). Not code-signed yet: SmartScreen asks the first time, choose **More info → Run anyway**. |
+| Windows 10 / 11 (x64) | \`opz-win64-setup.exe\`, the installer (installs into your user folder, no admin rights needed; if you installed into Program Files before, run it once, uninstall the old copy in Settings > Apps, and to get your old profile back open \`about:profiles\` and choose **Set as default profile** on it), or \`opz-win64.zip\`, extracted into your user folder (e.g. \`%LOCALAPPDATA%\`). Not code-signed yet: SmartScreen asks the first time, choose **More info → Run anyway**. |
 | Linux (x86_64) | \`opz-linux-x86_64.tar.xz\`, extract it anywhere; \`opz/install-desktop.sh\` adds it to the app menu |
 
 Installed copies update themselves."

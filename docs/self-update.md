@@ -89,9 +89,12 @@ Trên Windows, `%BUILD_TARGET%` có thêm đuôi là CPU của máy đang chạy
 - **Windows:** build không kèm Mozilla Maintenance Service, vì dịch vụ này chỉ chạy updater có
   chữ ký của Mozilla (`mozconfig.full`). Giải nén zip vào thư mục user ghi được, vd.
   `%LOCALAPPDATA%\Opz`, thì Opz tự cập nhật mà không cần quyền admin. Đặt trong
-  `Program Files` thì mỗi lần cập nhật đều phải có quyền admin. Bộ cài `-setup.exe` mặc định cài
-  vào `Program Files\Opz` (xin quyền admin; nếu từ chối thì cho chọn thư mục khác), tạo shortcut
-  và mục gỡ cài đặt trong Settings. Bản chưa ký Authenticode, nên
+  `Program Files` thì mỗi lần cập nhật đều phải có quyền admin. Bộ cài `-setup.exe` (patch 0074)
+  mặc định cài vào `%LOCALAPPDATA%\Programs\Opz Browser` và không xin quyền admin. Nó tạo shortcut
+  và mục gỡ cài đặt trong Settings. Máy đã cài Opz vào Program Files bằng bộ cài cũ thì chạy bộ cài
+  mới một lần, rồi gỡ bản cũ trong Settings > Apps. Firefox gắn mỗi thư mục cài với một profile
+  riêng, nên bản ở thư mục mới mở một profile trống. Profile cũ vẫn còn: mở `about:profiles`,
+  bấm **Set as default profile** ở profile cũ, rồi khởi động lại Opz. Bản chưa ký Authenticode, nên
   lần đầu mở SmartScreen sẽ cảnh báo (**More info → Run anyway**).
 
 [← Mục lục](../README.md)
