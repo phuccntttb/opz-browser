@@ -1,0 +1,919 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 30 Nov 2026 14:03:52 +0700
+Subject: [PATCH] Settings: a new Opz settings page at about:settings, the
+ classic Firefox page stays at about:preferences
+
+---
+ browser/base/content/opz/settings.css        | 233 ++++++++
+ browser/base/content/opz/settings.mjs        | 583 +++++++++++++++++++
+ browser/base/content/opz/settings.xhtml      |  41 ++
+ browser/base/jar.mn                          |   3 +
+ browser/components/about/AboutRedirector.cpp |   2 +-
+ 5 files changed, 861 insertions(+), 1 deletion(-)
+ create mode 100644 browser/base/content/opz/settings.css
+ create mode 100644 browser/base/content/opz/settings.mjs
+ create mode 100644 browser/base/content/opz/settings.xhtml
+
+diff --git a/browser/base/content/opz/settings.css b/browser/base/content/opz/settings.css
+new file mode 100644
+index 0000000000..4470df45ff
+--- /dev/null
++++ b/browser/base/content/opz/settings.css
+@@ -0,0 +1,233 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++:root {
++  --accent: light-dark(#2563eb, #60a5fa);
++  --accent-text: light-dark(#fff, #0b1220);
++  --page: light-dark(#fafafc, #1c1c1e);
++  --card: light-dark(#fff, #2c2c2e);
++  --line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
++  --muted: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.62));
++  --hover: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
++  --text: light-dark(#1c1c1e, #f2f2f2);
++}
++
++html {
++  background: var(--page);
++}
++
++body {
++  margin: 0;
++  display: flex;
++  min-height: 100vh;
++  color: var(--text);
++  background: var(--page);
++  font-size: 14px;
++}
++
++#nav {
++  position: sticky;
++  top: 0;
++  align-self: flex-start;
++  box-sizing: border-box;
++  width: 280px;
++  height: 100vh;
++  padding: 32px 20px 20px;
++  display: flex;
++  flex-direction: column;
++  gap: 16px;
++}
++
++#brand {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  padding-inline: 12px;
++}
++
++#brand img {
++  width: 24px;
++  height: 24px;
++}
++
++#brand h1 {
++  margin: 0;
++  font-size: 22px;
++}
++
++#nav-list {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++  flex: 1;
++}
++
++#nav-list a {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  padding: 10px 12px;
++  border-radius: 12px;
++  color: inherit;
++  text-decoration: none;
++}
++
++#nav-list a:hover {
++  background: var(--hover);
++}
++
++#nav-list a[aria-current="page"] {
++  background: var(--accent);
++  color: var(--accent-text);
++  font-weight: 600;
++}
++
++#nav-list img {
++  width: 16px;
++  height: 16px;
++  -moz-context-properties: fill;
++  fill: currentColor;
++}
++
++#classic {
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++  padding: 12px;
++  border: 1px solid var(--line);
++  border-radius: 12px;
++  color: inherit;
++  text-decoration: none;
++}
++
++#classic:hover {
++  background: var(--hover);
++}
++
++#classic span {
++  color: var(--muted);
++  font-size: 12px;
++}
++
++main {
++  flex: 1;
++  max-width: 680px;
++  padding: 32px 24px 80px;
++}
++
++#search {
++  width: 100%;
++  box-sizing: border-box;
++  margin: 0 0 24px;
++  padding: 10px 16px;
++  border-radius: 999px;
++  border: 1px solid var(--line);
++  background: var(--card);
++  color: inherit;
++}
++
++section {
++  margin-bottom: 36px;
++}
++
++section > h2 {
++  margin: 0 0 16px;
++  font-size: 20px;
++}
++
++.group {
++  margin-bottom: 20px;
++  border: 1px solid var(--line);
++  border-radius: 16px;
++  background: var(--card);
++  overflow: hidden;
++}
++
++.group > h3 {
++  margin: 0;
++  padding: 16px 16px 4px;
++  font-size: 15px;
++}
++
++.row {
++  display: flex;
++  align-items: center;
++  gap: 16px;
++  padding: 12px 16px;
++}
++
++.row + .row {
++  border-top: 1px solid var(--line);
++}
++
++.row .text {
++  flex: 1;
++  min-width: 0;
++}
++
++.row .desc {
++  margin-top: 2px;
++  color: var(--muted);
++  font-size: 12.5px;
++}
++
++.row select,
++.row input[type="text"] {
++  min-width: 200px;
++  max-width: 260px;
++}
++
++.row button,
++.row select {
++  margin: 0;
++}
++
++.switch {
++  appearance: none;
++  flex: none;
++  width: 36px;
++  height: 20px;
++  margin: 0;
++  border-radius: 999px;
++  background: light-dark(#c7c7cc, #5a5a5e);
++  position: relative;
++  cursor: pointer;
++  transition: background 0.15s;
++}
++
++.switch::after {
++  content: "";
++  position: absolute;
++  inset: 2px auto 2px 2px;
++  width: 16px;
++  border-radius: 50%;
++  background: #fff;
++  transition: transform 0.15s;
++}
++
++.switch:checked {
++  background: var(--accent);
++}
++
++.switch:checked::after {
++  transform: translateX(16px);
++}
++
++.switch:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: 2px;
++}
++
++#empty {
++  color: var(--muted);
++}
++
++@media (max-width: 760px) {
++  #nav {
++    display: none;
++  }
++}
+diff --git a/browser/base/content/opz/settings.mjs b/browser/base/content/opz/settings.mjs
+new file mode 100644
+index 0000000000..b5a6afcd25
+--- /dev/null
++++ b/browser/base/content/opz/settings.mjs
+@@ -0,0 +1,583 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++const { AppConstants } = ChromeUtils.importESModule(
++  "resource://gre/modules/AppConstants.sys.mjs"
++);
++const { SearchService } = ChromeUtils.importESModule(
++  "moz-src:///toolkit/components/search/SearchService.sys.mjs"
++);
++
++const ICON = name => `chrome://browser/skin/preferences/${name}.svg`;
++const GLOBAL_ICON = name => `chrome://global/skin/icons/${name}.svg`;
++
++const downloadFolder = {
++  async current() {
++    let { Downloads } = ChromeUtils.importESModule(
++      "resource://gre/modules/Downloads.sys.mjs"
++    );
++    let dir = Services.prefs.getIntPref("browser.download.folderList", 1);
++    if (dir == 2) {
++      return Services.prefs.getCharPref("browser.download.dir", "") ||
++        (await Downloads.getSystemDownloadsDirectory());
++    }
++    return Downloads.getSystemDownloadsDirectory();
++  },
++  async choose() {
++    let fp = Cc["@mozilla.org/filepicker;1"].createInstance(Ci.nsIFilePicker);
++    fp.init(window.browsingContext, "Choose a download folder", fp.modeGetFolder);
++    let result = await new Promise(resolve => fp.open(resolve));
++    if (result != fp.returnOK) {
++      return null;
++    }
++    Services.prefs.setCharPref("browser.download.dir", fp.file.path);
++    Services.prefs.setIntPref("browser.download.folderList", 2);
++    return fp.file.path;
++  },
++};
++
++const toggle = (pref, label, desc, opts = {}) => ({
++  type: "toggle",
++  pref,
++  label,
++  desc,
++  ...opts,
++});
++const select = (pref, label, options, desc) => ({
++  type: "select",
++  pref,
++  label,
++  options,
++  desc,
++});
++const link = (label, desc, url, button = "Open") => ({
++  type: "button",
++  label,
++  desc,
++  button,
++  run: () => openUrl(url),
++});
++
++function openUrl(url) {
++  window.location.href = url;
++}
++
++const SECTIONS = [
++  {
++    id: "general",
++    title: "General",
++    icon: ICON("category-general"),
++    groups: [
++      {
++        title: "Default browser",
++        rows: [
++          {
++            type: "defaultBrowser",
++            label: "Make Opz Browser your default browser",
++          },
++        ],
++      },
++      {
++        title: "Startup",
++        rows: [
++          select("browser.startup.page", "When Opz Browser opens", [
++            [3, "Restore the previous session"],
++            [1, "Open the home page"],
++            [0, "Open a blank page"],
++          ]),
++          {
++            type: "text",
++            pref: "browser.startup.homepage",
++            label: "Home page",
++            desc: "Used by the Home button and when starting on the home page.",
++          },
++        ],
++      },
++      {
++        title: "Downloads",
++        rows: [
++          {
++            type: "folder",
++            label: "Save files to",
++          },
++          toggle("browser.download.useDownloadDir", "Always ask where to save files", null, {
++            invert: true,
++          }),
++          toggle(
++            "browser.download.alwaysOpenPanel",
++            "Show the downloads panel when a download starts"
++          ),
++        ],
++      },
++    ],
++  },
++  {
++    id: "appearance",
++    title: "Appearance",
++    icon: GLOBAL_ICON("eye"),
++    groups: [
++      {
++        title: "Theme",
++        rows: [
++          link(
++            "Browser theme",
++            "Pick one of the built-in themes.",
++            "about:addons#/theme",
++            "Choose"
++          ),
++          select(
++            "layout.css.prefers-color-scheme.content-override",
++            "Appearance of websites",
++            [
++              [2, "Follow the system"],
++              [1, "Light"],
++              [0, "Dark"],
++            ]
++          ),
++        ],
++      },
++      {
++        title: "Hide to save space",
++        rows: [
++          toggle("opz.toolbar.autoHide", "Show the toolbar only on hover"),
++          toggle(
++            "opz.toolbar.alwaysShowButtons",
++            "Always show the toolbar buttons",
++            "Turn off to show the buttons only when the pointer is over the toolbar."
++          ),
++          toggle("opz.sidebar.autoHide", "Show the tab column only on hover"),
++          toggle(
++            "opz.sidebar.expandOnHover",
++            "Expand the tab column on hover",
++            "The collapsed tab column opens over the page when the pointer is on it."
++          ),
++        ],
++      },
++      {
++        title: "Scrolling",
++        rows: [toggle("general.smoothScroll", "Use smooth scrolling")],
++      },
++    ],
++  },
++  {
++    id: "search",
++    title: "Search",
++    icon: ICON("category-search"),
++    groups: [
++      {
++        title: "Search engine",
++        rows: [{ type: "engine", label: "Default search engine" }],
++      },
++      {
++        title: "Suggestions",
++        rows: [
++          toggle("browser.search.suggest.enabled", "Show search suggestions"),
++          toggle(
++            "browser.urlbar.suggest.searches",
++            "Show suggestions in the address bar"
++          ),
++          toggle("browser.urlbar.suggest.history", "Suggest browsing history"),
++          toggle("browser.urlbar.suggest.bookmark", "Suggest bookmarks"),
++          toggle("browser.urlbar.suggest.openpage", "Suggest open tabs"),
++        ],
++      },
++    ],
++  },
++  {
++    id: "privacy",
++    title: "Privacy and security",
++    icon: ICON("category-privacy-security"),
++    groups: [
++      {
++        title: "Tracking and sites",
++        rows: [
++          toggle(
++            "privacy.globalprivacycontrol.enabled",
++            "Tell websites not to sell or share my data"
++          ),
++          toggle("dom.security.https_only_mode", "Only connect to sites over HTTPS"),
++          toggle("dom.disable_open_during_load", "Block pop-up windows"),
++        ],
++      },
++      {
++        title: "History",
++        rows: [
++          toggle(
++            "privacy.sanitize.sanitizeOnShutdown",
++            "Clear history when Opz Browser closes"
++          ),
++          link(
++            "Clear data now",
++            "Cookies, cache, history and site data.",
++            "about:preferences#privacy",
++            "Open"
++          ),
++        ],
++      },
++      {
++        title: "More privacy options",
++        rows: [
++          link(
++            "Tracking protection, permissions, certificates",
++            "These are in the classic Firefox settings.",
++            "about:preferences#privacy"
++          ),
++        ],
++      },
++    ],
++  },
++  {
++    id: "passwords",
++    title: "Passwords and autofill",
++    icon: "chrome://browser/skin/login.svg",
++    groups: [
++      {
++        title: "Passwords",
++        rows: [
++          toggle("signon.rememberSignons", "Ask to save logins and passwords"),
++          link("Saved passwords", null, "about:logins", "Open"),
++        ],
++      },
++      {
++        title: "Autofill",
++        rows: [
++          toggle("extensions.formautofill.addresses.enabled", "Save and fill addresses"),
++          toggle(
++            "extensions.formautofill.creditCards.enabled",
++            "Save and fill payment methods"
++          ),
++        ],
++      },
++    ],
++  },
++  {
++    id: "tabs",
++    title: "Tabs and browsing",
++    icon: GLOBAL_ICON("page-portrait"),
++    groups: [
++      {
++        title: "Tabs",
++        rows: [
++          toggle("browser.tabs.warnOnClose", "Confirm before closing several tabs"),
++          toggle(
++            "browser.ctrlTab.sortByRecentlyUsed",
++            "Ctrl+Tab cycles through tabs in recently used order"
++          ),
++          toggle("browser.tabs.closeWindowWithLastTab", "Close the window with its last tab"),
++        ],
++      },
++      {
++        title: "Links",
++        rows: [
++          link(
++            "Containers",
++            "Keep sites in separate containers.",
++            "about:preferences#containers"
++          ),
++        ],
++      },
++    ],
++  },
++  {
++    id: "sync",
++    title: "Account and sync",
++    icon: ICON("category-sync"),
++    groups: [
++      {
++        title: "Account",
++        rows: [
++          link(
++            "Account and sync",
++            "Sign in, choose what syncs, manage devices.",
++            "about:preferences#sync"
++          ),
++        ],
++      },
++    ],
++  },
++  {
++    id: "about",
++    title: "About",
++    icon: GLOBAL_ICON("info"),
++    groups: [
++      {
++        title: "Opz Browser",
++        rows: [
++          {
++            type: "info",
++            label: "Version",
++            value: AppConstants.MOZ_APP_VERSION_DISPLAY,
++          },
++          link("Accessibility and languages", null, "about:preferences#accessibility"),
++          link("Advanced settings (about:config)", null, "about:config", "Open"),
++          link("AI controls", null, "about:preferences#ai"),
++        ],
++      },
++    ],
++  },
++];
++
++const $ = id => document.getElementById(id);
++
++function el(tag, props = {}, ...children) {
++  let node = document.createElement(tag);
++  for (let [key, value] of Object.entries(props)) {
++    if (key == "class") {
++      node.className = value;
++    } else if (key == "dataset") {
++      Object.assign(node.dataset, value);
++    } else if (key.startsWith("on")) {
++      node.addEventListener(key.slice(2), value);
++    } else {
++      node[key] = value;
++    }
++  }
++  node.append(...children.filter(Boolean));
++  return node;
++}
++
++function prefValue(pref) {
++  switch (Services.prefs.getPrefType(pref)) {
++    case Services.prefs.PREF_BOOL:
++      return Services.prefs.getBoolPref(pref);
++    case Services.prefs.PREF_INT:
++      return Services.prefs.getIntPref(pref);
++    case Services.prefs.PREF_STRING:
++      return Services.prefs.getStringPref(pref);
++  }
++  return undefined;
++}
++
++function setPref(pref, value) {
++  if (typeof value == "boolean") {
++    Services.prefs.setBoolPref(pref, value);
++  } else if (typeof value == "number") {
++    Services.prefs.setIntPref(pref, value);
++  } else {
++    Services.prefs.setStringPref(pref, value);
++  }
++}
++
++function observePref(pref, refresh) {
++  const observer = { observe: refresh };
++  Services.prefs.addObserver(pref, observer);
++  window.addEventListener("unload", () =>
++    Services.prefs.removeObserver(pref, observer)
++  );
++}
++
++function label(row) {
++  return el(
++    "div",
++    { class: "text" },
++    el("div", { class: "title", textContent: row.label }),
++    row.desc && el("div", { class: "desc", textContent: row.desc })
++  );
++}
++
++const builders = {
++  toggle(row) {
++    let input = el("input", { type: "checkbox", class: "switch" });
++    let refresh = () => {
++      let value = prefValue(row.pref);
++      input.checked = row.invert ? !value : !!value;
++    };
++    input.addEventListener("change", () =>
++      setPref(row.pref, row.invert ? !input.checked : input.checked)
++    );
++    refresh();
++    observePref(row.pref, refresh);
++    return [label(row), input];
++  },
++
++  select(row) {
++    let menu = el("select");
++    for (let [value, text] of row.options) {
++      menu.append(el("option", { value: String(value), textContent: text }));
++    }
++    let refresh = () => {
++      menu.value = String(prefValue(row.pref));
++    };
++    menu.addEventListener("change", () =>
++      setPref(row.pref, Number(menu.value))
++    );
++    refresh();
++    observePref(row.pref, refresh);
++    return [label(row), menu];
++  },
++
++  text(row) {
++    let input = el("input", { type: "text" });
++    let refresh = () => {
++      input.value = prefValue(row.pref) ?? "";
++    };
++    input.addEventListener("change", () => setPref(row.pref, input.value));
++    refresh();
++    observePref(row.pref, refresh);
++    return [label(row), input];
++  },
++
++  button(row) {
++    return [
++      label(row),
++      el("button", { textContent: row.button, onclick: row.run }),
++    ];
++  },
++
++  info(row) {
++    return [label(row), el("span", { textContent: row.value })];
++  },
++
++  defaultBrowser(row) {
++    let shell = window.browsingContext.topChromeWindow?.getShellService?.();
++    let button = el("button", { class: "primary", textContent: "Make default" });
++    let desc = el("div", { class: "desc" });
++    let refresh = () => {
++      let isDefault = !!shell?.isDefaultBrowser(false, true);
++      desc.textContent = isDefault
++        ? "Opz Browser is your default browser."
++        : "Opz Browser is not your default browser.";
++      button.hidden = isDefault || !shell;
++    };
++    button.addEventListener("click", async () => {
++      try {
++        await shell.setAsDefault();
++      } catch (e) {
++        console.error(e);
++      }
++      refresh();
++    });
++    refresh();
++    window.addEventListener("focus", refresh);
++    return [
++      el("div", { class: "text" }, el("div", { textContent: row.label }), desc),
++      button,
++    ];
++  },
++
++  folder(row) {
++    let desc = el("div", { class: "desc" });
++    let refresh = async () => {
++      desc.textContent = (await downloadFolder.current()) ?? "";
++    };
++    refresh();
++    observePref("browser.download.dir", refresh);
++    observePref("browser.download.folderList", refresh);
++    return [
++      el("div", { class: "text" }, el("div", { textContent: row.label }), desc),
++      el("button", {
++        textContent: "Choose…",
++        onclick: () => downloadFolder.choose(),
++      }),
++    ];
++  },
++
++  engine(row) {
++    let menu = el("select");
++    SearchService.init().then(async () => {
++      let engines = await SearchService.getVisibleEngines();
++      for (let engine of engines) {
++        menu.append(el("option", { value: engine.id, textContent: engine.name }));
++      }
++      menu.value = SearchService.defaultEngine?.id;
++    });
++    menu.addEventListener("change", async () => {
++      let engine = SearchService.getEngineById(menu.value);
++      if (engine) {
++        await SearchService.setDefault(
++          engine,
++          Ci.nsISearchService.CHANGE_REASON_USER
++        );
++      }
++    });
++    return [label(row), menu];
++  },
++};
++
++function render() {
++  let content = $("content");
++  let nav = $("nav-list");
++  for (let section of SECTIONS) {
++    nav.append(
++      el(
++        "li",
++        {},
++        el(
++          "a",
++          { href: `#${section.id}`, dataset: { section: section.id } },
++          el("img", { src: section.icon, alt: "" }),
++          section.title
++        )
++      )
++    );
++    let node = el("section", { id: section.id }, el("h2", { textContent: section.title }));
++    for (let group of section.groups) {
++      let box = el("div", { class: "group" }, el("h3", { textContent: group.title }));
++      for (let row of group.rows) {
++        let rowNode = el("div", { class: "row" });
++        rowNode.append(...builders[row.type](row));
++        rowNode.dataset.search = [row.label, row.desc, group.title]
++          .join(" ")
++          .toLowerCase();
++        box.append(rowNode);
++      }
++      node.append(box);
++    }
++    content.append(node);
++  }
++}
++
++function showSection() {
++  let id = location.hash.slice(1);
++  if (!SECTIONS.some(s => s.id == id)) {
++    id = SECTIONS[0].id;
++  }
++  for (let section of document.querySelectorAll("section")) {
++    section.hidden = section.id != id;
++  }
++  for (let a of document.querySelectorAll("#nav-list a")) {
++    if (a.dataset.section == id) {
++      a.setAttribute("aria-current", "page");
++    } else {
++      a.removeAttribute("aria-current");
++    }
++  }
++}
++
++function filter() {
++  let query = $("search").value.trim().toLowerCase();
++  if (!query) {
++    for (let node of document.querySelectorAll(".row, .group")) {
++      node.hidden = false;
++    }
++    $("empty").hidden = true;
++    showSection();
++    return;
++  }
++  let any = false;
++  for (let section of document.querySelectorAll("section")) {
++    let sectionHit = false;
++    for (let group of section.querySelectorAll(".group")) {
++      let groupHit = false;
++      for (let row of group.querySelectorAll(".row")) {
++        let hit = row.dataset.search.includes(query);
++        row.hidden = !hit;
++        groupHit ||= hit;
++      }
++      group.hidden = !groupHit;
++      sectionHit ||= groupHit;
++    }
++    section.hidden = !sectionHit;
++    any ||= sectionHit;
++  }
++  $("empty").hidden = any;
++}
++
++render();
++showSection();
++window.addEventListener("hashchange", () => {
++  $("search").value = "";
++  filter();
++});
++$("search").addEventListener("input", filter);
+diff --git a/browser/base/content/opz/settings.xhtml b/browser/base/content/opz/settings.xhtml
+new file mode 100644
+index 0000000000..a455aaeb1d
+--- /dev/null
++++ b/browser/base/content/opz/settings.xhtml
+@@ -0,0 +1,41 @@
++<?xml version="1.0" encoding="UTF-8"?>
++
++<!-- This Source Code Form is subject to the terms of the Mozilla Public
++   - License, v. 2.0. If a copy of the MPL was not distributed with this
++   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
++
++<html xmlns="http://www.w3.org/1999/xhtml">
++  <head>
++    <meta
++      http-equiv="Content-Security-Policy"
++      content="default-src chrome:; img-src chrome: data:; object-src 'none'"
++    />
++    <meta name="color-scheme" content="light dark" />
++    <title>Settings</title>
++    <link rel="icon" href="chrome://browser/skin/preferences/category-general.svg" />
++    <link rel="stylesheet" href="chrome://global/skin/global.css" />
++    <link rel="stylesheet" href="chrome://global/skin/in-content/common.css" />
++    <link rel="stylesheet" href="chrome://browser/content/opz/settings.css" />
++    <script src="chrome://browser/content/opz/settings.mjs" type="module"></script>
++  </head>
++  <body>
++    <nav id="nav">
++      <div id="brand">
++        <img src="chrome://branding/content/about-logo.svg" alt="" />
++        <h1>Settings</h1>
++      </div>
++      <ul id="nav-list"></ul>
++      <a id="classic" href="about:preferences">
++        <strong>Classic Firefox settings</strong>
++        <span>Every Firefox option, including new ones</span>
++      </a>
++    </nav>
++    <main>
++      <input id="search" type="search" placeholder="Find in Settings" />
++      <div id="content"></div>
++      <p id="empty" hidden="hidden">
++        Nothing matches. <a href="about:preferences">Try the classic settings</a>.
++      </p>
++    </main>
++  </body>
++</html>
+diff --git a/browser/base/jar.mn b/browser/base/jar.mn
+index 858db4cbc3..9881c7b0b1 100644
+--- a/browser/base/jar.mn
++++ b/browser/base/jar.mn
+@@ -16,6 +16,9 @@ browser.jar:
+         content/browser/opz/welcome.xhtml             (content/opz/welcome.xhtml)
+         content/browser/opz/welcome.mjs               (content/opz/welcome.mjs)
+         content/browser/opz/welcome.css               (content/opz/welcome.css)
++        content/browser/opz/settings.xhtml            (content/opz/settings.xhtml)
++        content/browser/opz/settings.mjs              (content/opz/settings.mjs)
++        content/browser/opz/settings.css              (content/opz/settings.css)
+         content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
+         content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
+         content/browser/logos/monitor.svg             (content/logos/monitor.svg)
+diff --git a/browser/components/about/AboutRedirector.cpp b/browser/components/about/AboutRedirector.cpp
+index 09da0b67b9..df3666a928 100644
+--- a/browser/components/about/AboutRedirector.cpp
++++ b/browser/components/about/AboutRedirector.cpp
+@@ -133,7 +133,7 @@ static const RedirEntry kRedirMap[] = {
+     {"sessionrestore", "chrome://browser/content/aboutSessionRestore.xhtml",
+      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::HIDE_FROM_ABOUTABOUT |
+          nsIAboutModule::IS_SECURE_CHROME_UI},
+-    {"settings", "chrome://browser/content/preferences/preferences.xhtml",
++    {"settings", "chrome://browser/content/opz/settings.xhtml",
+      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI |
+          nsIAboutModule::HIDE_FROM_ABOUTABOUT},
+     {"smartformfillreview",
