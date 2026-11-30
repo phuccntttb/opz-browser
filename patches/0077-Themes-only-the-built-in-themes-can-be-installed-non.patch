@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 30 Nov 2026 09:32:24 +0700
+Subject: [PATCH] Themes: only the built-in themes can be installed, none from
+ the store, a file or a web page
+
+---
+ .../extensions/internal/XPIInstall.sys.mjs        | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
+index ca1a16c6da..b312c17837 100644
+--- a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
++++ b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
+@@ -1688,6 +1688,21 @@ class AddonInstall {
+         ]);
+       }
+ 
++      // Opz: themes only come built in. A theme package from the add-ons
++      // site, a local file, a web page or drag and drop is refused; the
++      // built-in themes are installed through installBuiltinAddon and never
++      // get here.
++      if (
++        this.addon.type === "theme" &&
++        !Services.policies?.isAddonRequiredByPolicy(this.addon.id)
++      ) {
++        this.addon = null;
++        return Promise.reject([
++          AddonManager.ERROR_ADMIN_INSTALL_ONLY,
++          "Only the built-in themes can be used",
++        ]);
++      }
++
+       if (XPIExports.XPIDatabase.mustSign(this.addon.type)) {
+         if (this.addon.signedState <= AddonManager.SIGNEDSTATE_MISSING) {
+           // This add-on isn't properly signed by a signature that chains to the
