@@ -1,0 +1,124 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 30 Nov 2026 15:41:22 +0700
+Subject: [PATCH] Sidebar: the hidden tab column opens the moment the pointer
+ reaches the edge and stays a moment after it leaves
+
+---
+ browser/base/content/main-popupset.js | 69 +++++++++++++++++++++++++++
+ browser/themes/shared/sidebar.css     |  5 +-
+ 2 files changed, 72 insertions(+), 2 deletions(-)
+
+diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
+index 079035acef..71691f1802 100644
+--- a/browser/base/content/main-popupset.js
++++ b/browser/base/content/main-popupset.js
+@@ -896,6 +896,69 @@ window.addEventListener(
+   { once: true }
+ );
+ 
++// Opz: with the tab column hidden, reaching the window edge brings it out
++// at once, even when the pointer only passes by, and it stays for a moment
++// after the pointer has left (opz-sidebar-peek; CSS in sidebar.css).
++const OPZ_SIDEBAR_PEEK_EDGE = 6;
++const OPZ_SIDEBAR_PEEK_DELAY_PREF = "opz.sidebar.autoHideDelay";
++let opzSidebarPeekTimer = 0;
++function opzSidebarPeekCancel() {
++  clearTimeout(opzSidebarPeekTimer);
++  opzSidebarPeekTimer = 0;
++}
++function opzSidebarPeekSchedule() {
++  opzSidebarPeekCancel();
++  opzSidebarPeekTimer = setTimeout(() => {
++    opzSidebarPeekTimer = 0;
++    let sidebar = document.getElementById("sidebar-container");
++    // Still in use: the pointer is over the column, or a popup from it shows.
++    // The popup closing schedules this again.
++    if (sidebar?.matches(":hover") || opzSidebarPopups.size) {
++      return;
++    }
++    document.documentElement.removeAttribute("opz-sidebar-peek");
++  }, Services.prefs.getIntPref(OPZ_SIDEBAR_PEEK_DELAY_PREF, 1200));
++}
++window.addEventListener(
++  "load",
++  () => {
++    let root = document.documentElement;
++    let sidebar = document.getElementById("sidebar-container");
++    if (!sidebar) {
++      return;
++    }
++    let atEdge = event => {
++      let x = event.clientX;
++      let rtl = window.getComputedStyle(root).direction == "rtl";
++      let onRight = rtl != sidebar.hasAttribute("sidebar-positionend");
++      return onRight
++        ? x >= window.innerWidth - OPZ_SIDEBAR_PEEK_EDGE
++        : x <= OPZ_SIDEBAR_PEEK_EDGE;
++    };
++    let onEdge = event => {
++      if (
++        !root.hasAttribute("opz-autohide-sidebar") ||
++        // Dragging something (a tab, a selection) is not asking for the column.
++        event.buttons ||
++        !atEdge(event)
++      ) {
++        return;
++      }
++      root.setAttribute("opz-sidebar-peek", "");
++      opzSidebarPeekSchedule();
++    };
++    window.addEventListener("mousemove", onEdge, true);
++    root.addEventListener("mouseleave", onEdge);
++    sidebar.addEventListener("mouseenter", opzSidebarPeekCancel);
++    sidebar.addEventListener("mouseleave", () => {
++      if (root.hasAttribute("opz-sidebar-peek")) {
++        opzSidebarPeekSchedule();
++      }
++    });
++  },
++  { once: true }
++);
++
+ // Opz: the hidden toolbar slides down over the content area only, so it
+ // never covers the tab column (browser-shared.css reads these offsets).
+ window.addEventListener(
+@@ -1018,6 +1081,12 @@ function opzTrackToolbarPopup(event) {
+     "opz-sidebar-reveal",
+     opzSidebarPopups.size > 0
+   );
++  if (
++    !opzSidebarPopups.size &&
++    document.documentElement.hasAttribute("opz-sidebar-peek")
++  ) {
++    opzSidebarPeekSchedule();
++  }
+ }
+ window.addEventListener("popupshown", opzTrackToolbarPopup);
+ window.addEventListener("popuphidden", opzTrackToolbarPopup);
+diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
+index 7c23af0dc4..2dd9fa8bc0 100644
+--- a/browser/themes/shared/sidebar.css
++++ b/browser/themes/shared/sidebar.css
+@@ -629,7 +629,8 @@ sidebar-main,
+       transition:
+         inset-inline-start 150ms ease,
+         opacity 150ms ease;
+-      transition-delay: 400ms;
++      /* No delay here: main-popupset.js keeps opz-sidebar-peek for a while
++       * after the pointer has left. */
+ 
+       &[sidebar-positionend] {
+         inset-inline-start: auto !important;
+@@ -642,10 +643,10 @@ sidebar-main,
+       }
+ 
+       &:hover,
++      :root[opz-sidebar-peek] &,
+       :root[opz-sidebar-reveal] & {
+         inset-inline-start: 0 !important;
+         opacity: 1;
+-        transition-delay: 100ms;
+ 
+         &[sidebar-positionend] {
+           inset-inline-start: auto !important;
