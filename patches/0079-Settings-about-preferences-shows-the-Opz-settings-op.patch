@@ -1,0 +1,197 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 30 Nov 2026 15:18:15 +0700
+Subject: [PATCH] Settings: about:preferences shows the Opz settings,
+ opz.settings.ui off or ?ui=classic shows Firefox's
+
+---
+ browser/base/content/opz/settings-switch.js   | 55 +++++++++++++++++++
+ browser/base/content/opz/settings.mjs         | 14 ++---
+ browser/base/content/opz/settings.xhtml       |  4 +-
+ browser/base/jar.mn                           |  1 +
+ browser/components/about/AboutRedirector.cpp  |  2 +-
+ .../components/preferences/preferences.xhtml  |  1 +
+ 6 files changed, 67 insertions(+), 10 deletions(-)
+ create mode 100644 browser/base/content/opz/settings-switch.js
+
+diff --git a/browser/base/content/opz/settings-switch.js b/browser/base/content/opz/settings-switch.js
+new file mode 100644
+index 0000000000..9b16f32be0
+--- /dev/null
++++ b/browser/base/content/opz/settings-switch.js
+@@ -0,0 +1,55 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++// Loaded by preferences.xhtml. With opz.settings.ui on (the default) the page
++// shows the Opz settings over the Firefox ones; ?ui=classic in the URL shows
++// the Firefox settings once, and with the pref off they always show.
++(function () {
++  const PREF = "opz.settings.ui";
++  const root = document.documentElement;
++  const classicRequested =
++    new URLSearchParams(location.search).get("ui") == "classic";
++  const enabled = Services.prefs.getBoolPref(PREF, true);
++
++  function addStyle(css) {
++    let style = document.createElement("style");
++    style.textContent = css;
++    document.head.append(style);
++  }
++
++  if (enabled && !classicRequested) {
++    root.classList.add("opz-ui");
++    addStyle(`
++      :root.opz-ui body > :not(#opz-settings-frame) { display: none !important; }
++      #opz-settings-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
++    `);
++    window.addEventListener(
++      "DOMContentLoaded",
++      () => {
++        let frame = document.createElement("iframe");
++        frame.id = "opz-settings-frame";
++        frame.src =
++          "chrome://browser/content/opz/settings.xhtml" + location.hash;
++        document.body.append(frame);
++      },
++      { once: true }
++    );
++  } else if (enabled) {
++    addStyle(`
++      #opz-settings-back { position: fixed; z-index: 10; inset-block-end: 16px; inset-inline-start: 16px;
++        padding: 10px 16px; border-radius: 999px; background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; }
++    `);
++    window.addEventListener(
++      "DOMContentLoaded",
++      () => {
++        let link = document.createElement("a");
++        link.id = "opz-settings-back";
++        link.textContent = "Back to Opz settings";
++        link.href = "about:preferences" + location.hash;
++        document.body.append(link);
++      },
++      { once: true }
++    );
++  }
++})();
+diff --git a/browser/base/content/opz/settings.mjs b/browser/base/content/opz/settings.mjs
+index b5a6afcd25..01cf3aab30 100644
+--- a/browser/base/content/opz/settings.mjs
++++ b/browser/base/content/opz/settings.mjs
+@@ -60,7 +60,7 @@ const link = (label, desc, url, button = "Open") => ({
+ });
+ 
+ function openUrl(url) {
+-  window.location.href = url;
++  window.top.location.href = url;
+ }
+ 
+ const SECTIONS = [
+@@ -210,7 +210,7 @@ const SECTIONS = [
+           link(
+             "Clear data now",
+             "Cookies, cache, history and site data.",
+-            "about:preferences#privacy",
++            "about:preferences?ui=classic#privacy",
+             "Open"
+           ),
+         ],
+@@ -221,7 +221,7 @@ const SECTIONS = [
+           link(
+             "Tracking protection, permissions, certificates",
+             "These are in the classic Firefox settings.",
+-            "about:preferences#privacy"
++            "about:preferences?ui=classic#privacy"
+           ),
+         ],
+       },
+@@ -273,7 +273,7 @@ const SECTIONS = [
+           link(
+             "Containers",
+             "Keep sites in separate containers.",
+-            "about:preferences#containers"
++            "about:preferences?ui=classic#containers"
+           ),
+         ],
+       },
+@@ -290,7 +290,7 @@ const SECTIONS = [
+           link(
+             "Account and sync",
+             "Sign in, choose what syncs, manage devices.",
+-            "about:preferences#sync"
++            "about:preferences?ui=classic#sync"
+           ),
+         ],
+       },
+@@ -309,9 +309,9 @@ const SECTIONS = [
+             label: "Version",
+             value: AppConstants.MOZ_APP_VERSION_DISPLAY,
+           },
+-          link("Accessibility and languages", null, "about:preferences#accessibility"),
++          link("Accessibility and languages", null, "about:preferences?ui=classic#accessibility"),
+           link("Advanced settings (about:config)", null, "about:config", "Open"),
+-          link("AI controls", null, "about:preferences#ai"),
++          link("AI controls", null, "about:preferences?ui=classic#ai"),
+         ],
+       },
+     ],
+diff --git a/browser/base/content/opz/settings.xhtml b/browser/base/content/opz/settings.xhtml
+index a455aaeb1d..637df46297 100644
+--- a/browser/base/content/opz/settings.xhtml
++++ b/browser/base/content/opz/settings.xhtml
+@@ -25,7 +25,7 @@
+         <h1>Settings</h1>
+       </div>
+       <ul id="nav-list"></ul>
+-      <a id="classic" href="about:preferences">
++      <a id="classic" href="about:preferences?ui=classic" target="_top">
+         <strong>Classic Firefox settings</strong>
+         <span>Every Firefox option, including new ones</span>
+       </a>
+@@ -34,7 +34,7 @@
+       <input id="search" type="search" placeholder="Find in Settings" />
+       <div id="content"></div>
+       <p id="empty" hidden="hidden">
+-        Nothing matches. <a href="about:preferences">Try the classic settings</a>.
++        Nothing matches. <a href="about:preferences?ui=classic" target="_top">Try the classic settings</a>.
+       </p>
+     </main>
+   </body>
+diff --git a/browser/base/jar.mn b/browser/base/jar.mn
+index 9881c7b0b1..7e36c0433c 100644
+--- a/browser/base/jar.mn
++++ b/browser/base/jar.mn
+@@ -19,6 +19,7 @@ browser.jar:
+         content/browser/opz/settings.xhtml            (content/opz/settings.xhtml)
+         content/browser/opz/settings.mjs              (content/opz/settings.mjs)
+         content/browser/opz/settings.css              (content/opz/settings.css)
++        content/browser/opz/settings-switch.js        (content/opz/settings-switch.js)
+         content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
+         content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
+         content/browser/logos/monitor.svg             (content/logos/monitor.svg)
+diff --git a/browser/components/about/AboutRedirector.cpp b/browser/components/about/AboutRedirector.cpp
+index df3666a928..09da0b67b9 100644
+--- a/browser/components/about/AboutRedirector.cpp
++++ b/browser/components/about/AboutRedirector.cpp
+@@ -133,7 +133,7 @@ static const RedirEntry kRedirMap[] = {
+     {"sessionrestore", "chrome://browser/content/aboutSessionRestore.xhtml",
+      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::HIDE_FROM_ABOUTABOUT |
+          nsIAboutModule::IS_SECURE_CHROME_UI},
+-    {"settings", "chrome://browser/content/opz/settings.xhtml",
++    {"settings", "chrome://browser/content/preferences/preferences.xhtml",
+      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI |
+          nsIAboutModule::HIDE_FROM_ABOUTABOUT},
+     {"smartformfillreview",
+diff --git a/browser/components/preferences/preferences.xhtml b/browser/components/preferences/preferences.xhtml
+index e8da75f2c2..e49a73b0ec 100644
+--- a/browser/components/preferences/preferences.xhtml
++++ b/browser/components/preferences/preferences.xhtml
+@@ -79,6 +79,7 @@
+ 
+   <link rel="shortcut icon" href="chrome://global/skin/icons/settings.svg"/>
+ 
++  <script src="chrome://browser/content/opz/settings-switch.js"/>
+   <script src="chrome://browser/content/utilityOverlay.js"/>
+   <script src="chrome://global/content/preferencesBindings.js"/>
+   <script src="chrome://browser/content/preferences/preferences.js"/>
