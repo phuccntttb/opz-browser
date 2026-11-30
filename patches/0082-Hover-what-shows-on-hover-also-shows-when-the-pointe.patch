@@ -1,0 +1,383 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 30 Nov 2026 15:51:24 +0700
+Subject: [PATCH] Hover: what shows on hover also shows when the pointer only
+ passes, and stays a moment after it leaves
+
+---
+ browser/base/content/main-popupset.js         | 138 +++++++++++-------
+ browser/components/sidebar/browser-sidebar.js |  48 ++++--
+ browser/themes/shared/browser-shared.css      |  10 +-
+ browser/themes/shared/sidebar.css             |  14 +-
+ browser/themes/shared/toolbarbuttons.css      |  17 +++
+ browser/themes/shared/urlbar.css              |   3 +-
+ 6 files changed, 158 insertions(+), 72 deletions(-)
+
+diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
+index 71691f1802..b021fbae4a 100644
+--- a/browser/base/content/main-popupset.js
++++ b/browser/base/content/main-popupset.js
+@@ -896,65 +896,101 @@ window.addEventListener(
+   { once: true }
+ );
+ 
+-// Opz: with the tab column hidden, reaching the window edge brings it out
+-// at once, even when the pointer only passes by, and it stays for a moment
+-// after the pointer has left (opz-sidebar-peek; CSS in sidebar.css).
+-const OPZ_SIDEBAR_PEEK_EDGE = 6;
+-const OPZ_SIDEBAR_PEEK_DELAY_PREF = "opz.sidebar.autoHideDelay";
+-let opzSidebarPeekTimer = 0;
+-function opzSidebarPeekCancel() {
+-  clearTimeout(opzSidebarPeekTimer);
+-  opzSidebarPeekTimer = 0;
+-}
+-function opzSidebarPeekSchedule() {
+-  opzSidebarPeekCancel();
+-  opzSidebarPeekTimer = setTimeout(() => {
+-    opzSidebarPeekTimer = 0;
+-    let sidebar = document.getElementById("sidebar-container");
+-    // Still in use: the pointer is over the column, or a popup from it shows.
+-    // The popup closing schedules this again.
+-    if (sidebar?.matches(":hover") || opzSidebarPopups.size) {
+-      return;
+-    }
+-    document.documentElement.removeAttribute("opz-sidebar-peek");
+-  }, Services.prefs.getIntPref(OPZ_SIDEBAR_PEEK_DELAY_PREF, 1200));
++// Opz: what shows on hover (the tab column and toolbar that hide until the
++// pointer reaches the window edge, the toolbar's buttons) shows the moment
++// the pointer touches it, even when it only passes by, and stays for a moment
++// after the pointer has left. CSS reads the attribute on :root. The wait is
++// opz.hover.lingerMs.
++const OPZ_EDGE_PX = 6;
++function opzLinger(attr, isBusy) {
++  let root = document.documentElement;
++  let timer = 0;
++  let release = () => {
++    clearTimeout(timer);
++    timer = setTimeout(() => {
++      timer = 0;
++      // Hovered again, or a popup from it is open; leaving or closing it
++      // releases again.
++      if (!isBusy()) {
++        root.removeAttribute(attr);
++      }
++    }, Services.prefs.getIntPref("opz.hover.lingerMs", 1200));
++  };
++  return {
++    // The pointer touched it: show now, hide later.
++    show() {
++      root.setAttribute(attr, "");
++      release();
++    },
++    // The pointer left it, or a popup from it closed.
++    release() {
++      if (root.hasAttribute(attr)) {
++        release();
++      }
++    },
++  };
+ }
++
++let opzSidebarLinger;
++let opzToolbarLinger;
+ window.addEventListener(
+   "load",
+   () => {
+     let root = document.documentElement;
+     let sidebar = document.getElementById("sidebar-container");
+-    if (!sidebar) {
+-      return;
+-    }
+-    let atEdge = event => {
+-      let x = event.clientX;
++    let toolbox = document.getElementById("navigator-toolbox");
++    let navBar = document.getElementById("nav-bar");
++    let tabbox = document.getElementById("tabbrowser-tabbox");
++    opzSidebarLinger = opzLinger(
++      "opz-sidebar-peek",
++      () => sidebar.matches(":hover") || opzSidebarPopups.size > 0
++    );
++    opzToolbarLinger = opzLinger(
++      "opz-toolbar-peek",
++      () => toolbox.matches(":hover") || opzToolbarPopups.size > 0
++    );
++    let navLinger = opzLinger("opz-nav-hover", () => navBar.matches(":hover"));
++
++    let atSidebarEdge = x => {
+       let rtl = window.getComputedStyle(root).direction == "rtl";
+-      let onRight = rtl != sidebar.hasAttribute("sidebar-positionend");
+-      return onRight
+-        ? x >= window.innerWidth - OPZ_SIDEBAR_PEEK_EDGE
+-        : x <= OPZ_SIDEBAR_PEEK_EDGE;
++      return rtl != sidebar.hasAttribute("sidebar-positionend")
++        ? x >= window.innerWidth - OPZ_EDGE_PX
++        : x <= OPZ_EDGE_PX;
+     };
+-    let onEdge = event => {
++    let onMove = event => {
++      // Dragging something (a tab, a selection) is not asking for anything.
++      if (event.buttons) {
++        return;
++      }
+       if (
+-        !root.hasAttribute("opz-autohide-sidebar") ||
+-        // Dragging something (a tab, a selection) is not asking for the column.
+-        event.buttons ||
+-        !atEdge(event)
++        root.hasAttribute("opz-autohide-sidebar") &&
++        atSidebarEdge(event.clientX)
+       ) {
+-        return;
++        opzSidebarLinger.show();
+       }
+-      root.setAttribute("opz-sidebar-peek", "");
+-      opzSidebarPeekSchedule();
+-    };
+-    window.addEventListener("mousemove", onEdge, true);
+-    root.addEventListener("mouseleave", onEdge);
+-    sidebar.addEventListener("mouseenter", opzSidebarPeekCancel);
+-    sidebar.addEventListener("mouseleave", () => {
+-      if (root.hasAttribute("opz-sidebar-peek")) {
+-        opzSidebarPeekSchedule();
++      // Like the edges, by position: a pointer that only crosses the bar
++      // does not always get a mouseenter before it is gone.
++      let bar = navBar.getBoundingClientRect();
++      if (event.clientY >= bar.top && event.clientY <= bar.bottom) {
++        navLinger.show();
+       }
+-    });
++      if (root.hasAttribute(opzAutoHideFor(window).attr)) {
++        let rect = tabbox.getBoundingClientRect();
++        if (
++          event.clientY <= OPZ_EDGE_PX &&
++          event.clientX >= rect.left &&
++          event.clientX <= rect.right
++        ) {
++          opzToolbarLinger.show();
++        }
++      }
++    };
++    window.addEventListener("mousemove", onMove, true);
++    root.addEventListener("mouseleave", onMove);
++
++    sidebar.addEventListener("mouseleave", () => opzSidebarLinger.release());
++    toolbox.addEventListener("mouseleave", () => opzToolbarLinger.release());
++    navBar.addEventListener("mouseleave", () => navLinger.release());
+   },
+   { once: true }
+ );
+@@ -1081,11 +1117,9 @@ function opzTrackToolbarPopup(event) {
+     "opz-sidebar-reveal",
+     opzSidebarPopups.size > 0
+   );
+-  if (
+-    !opzSidebarPopups.size &&
+-    document.documentElement.hasAttribute("opz-sidebar-peek")
+-  ) {
+-    opzSidebarPeekSchedule();
++  if (event.type != "popupshown") {
++    opzSidebarLinger?.release();
++    opzToolbarLinger?.release();
+   }
+ }
+ window.addEventListener("popupshown", opzTrackToolbarPopup);
+diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
+index 1983471150..eb46cc2ca8 100644
+--- a/browser/components/sidebar/browser-sidebar.js
++++ b/browser/components/sidebar/browser-sidebar.js
+@@ -22,7 +22,6 @@ const toolsNameMap = {
+   viewCPMSidebar: "passwords",
+   viewResourceMonitorSidebar: "resourcemonitor",
+ };
+-const EXPAND_ON_HOVER_DEBOUNCE_TIMEOUT_MS = 1000;
+ const LAUNCHER_SPLITTER_WIDTH = 4;
+ 
+ var SidebarController = {
+@@ -1746,7 +1745,7 @@ var SidebarController = {
+    * to recover transitions that were ignored while suppressed (during an
+    * animation or while a popup was open).
+    */
+-  _reconcileHoverState() {
++  _reconcileHoverState(collapseNow = false) {
+     if (this._ongoingAnimations.length || this._isMenuPopupOpen()) {
+       return;
+     }
+@@ -1754,7 +1753,13 @@ var SidebarController = {
+     if (isHovered && !this._state.launcherExpanded) {
+       this.onMouseEnter();
+     } else if (!isHovered && this._state.launcherExpanded) {
+-      this._collapseLauncher();
++      // Opz: the pointer left while the column was animating; it collapses a
++      // moment later, like when it leaves afterwards (onMouseLeave).
++      if (collapseNow) {
++        this._collapseLauncher();
++      } else if (!this._opzCollapseTimer) {
++        this.opzScheduleCollapse();
++      }
+     }
+   },
+ 
+@@ -2596,7 +2601,23 @@ var SidebarController = {
+     this._mouseEnterDeferred.resolve();
+   },
+ 
++  // Opz: the pointer leaving the expanded column does not collapse it at
++  // once (see onMouseLeave).
++  opzCancelCollapse() {
++    clearTimeout(this._opzCollapseTimer);
++    this._opzCollapseTimer = 0;
++  },
++
++  opzScheduleCollapse() {
++    this.opzCancelCollapse();
++    this._opzCollapseTimer = setTimeout(() => {
++      this._opzCollapseTimer = 0;
++      this._reconcileHoverState(true);
++    }, Services.prefs.getIntPref("opz.hover.lingerMs", 1200));
++  },
++
+   _collapseLauncher() {
++    this.opzCancelCollapse();
+     this.mouseEnterTask?.disarm();
+     this._mouseEnterDeferred?.resolve();
+     const contentArea = document.getElementById("tabbrowser-tabbox");
+@@ -2634,10 +2655,14 @@ var SidebarController = {
+     if (!this._state.launcherExpanded) {
+       return;
+     }
+-    this._collapseLauncher();
++    // Opz: it collapses a moment after the pointer has left, so passing over
++    // the column that has just expanded does not snap it shut. Coming back
++    // before then cancels it (onMouseEnter).
++    this.opzScheduleCollapse();
+   },
+ 
+   onMouseEnter() {
++    this.opzCancelCollapse();
+     if (this._state.launcherExpanded) {
+       return;
+     }
+@@ -2657,19 +2682,10 @@ var SidebarController = {
+         return;
+       }
+     }
++    // Opz: expand at once, even when the pointer only passes over the
++    // collapsed column, instead of after it has rested there.
+     this._mouseEnterDeferred = Promise.withResolvers();
+-    this.mouseEnterTask = new DeferredTask(
+-      () => {
+-        let isHovered = this._checkIsHoveredOverLauncher();
+-        // Only expand sidebar if mouse is still hovering over sidebar launcher
+-        if (isHovered) {
+-          this.debouncedMouseEnter();
+-        }
+-      },
+-      this._animationExpandOnHoverDelayDurationMs,
+-      EXPAND_ON_HOVER_DEBOUNCE_TIMEOUT_MS
+-    );
+-    this.mouseEnterTask?.arm();
++    this.debouncedMouseEnter();
+   },
+ 
+   get expandOnHoverComplete() {
+diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
+index 7339fc16bf..f20ccfd6fc 100644
+--- a/browser/themes/shared/browser-shared.css
++++ b/browser/themes/shared/browser-shared.css
+@@ -1713,17 +1713,23 @@ popupnotificationcontent {
+   transition:
+     top 150ms ease,
+     opacity 150ms ease;
+-  transition-delay: 400ms;
++  /* No delay: main-popupset.js keeps opz-toolbar-peek for a while after the
++   * pointer has touched the edge or left the toolbar. */
+ 
+   &:hover,
+   &:has(#urlbar:is([focused], [open], :focus-within)),
+   :root[opz-toolbar-reveal] & {
+     top: 0;
+     opacity: 1;
+-    transition-delay: 100ms;
+   }
+ 
+   @media (prefers-reduced-motion: reduce) {
+     transition-property: opacity;
+   }
+ }
++/* The pointer touched the top edge a moment ago (opz-toolbar-peek). */
++:root[opz-toolbar-peek]:is([taskbartab][opz-autohide-toolbar], :not([taskbartab], [popup-window])[opz-autohide-browser-toolbar]):not([inFullscreen]) #navigator-toolbox {
++  top: 0;
++  opacity: 1;
++}
++
+diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
+index 2dd9fa8bc0..68c1807f7d 100644
+--- a/browser/themes/shared/sidebar.css
++++ b/browser/themes/shared/sidebar.css
+@@ -643,7 +643,6 @@ sidebar-main,
+       }
+ 
+       &:hover,
+-      :root[opz-sidebar-peek] &,
+       :root[opz-sidebar-reveal] & {
+         inset-inline-start: 0 !important;
+         opacity: 1;
+@@ -659,6 +658,19 @@ sidebar-main,
+       }
+     }
+ 
++    /* The pointer touched the edge a moment ago (opz-sidebar-peek,
++     * main-popupset.js): the column is out, and stays a moment after the
++     * pointer has left. */
++    &[opz-sidebar-peek] #sidebar-container {
++      inset-inline-start: 0 !important;
++      opacity: 1;
++
++      &[sidebar-positionend] {
++        inset-inline-start: auto !important;
++        inset-inline-end: 0 !important;
++      }
++    }
++
+     /* A theme that paints the whole window (see above): the column sits at
+      * the window edge when it shows, whatever its offset while hidden. */
+     &[lwtheme]:not([theme-image-in-toolbox], [lwtheme-image]) #sidebar-container {
+diff --git a/browser/themes/shared/toolbarbuttons.css b/browser/themes/shared/toolbarbuttons.css
+index 48d3f37eb9..1c394d3307 100644
+--- a/browser/themes/shared/toolbarbuttons.css
++++ b/browser/themes/shared/toolbarbuttons.css
+@@ -922,3 +922,20 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+   padding-block: 2px;
+   padding-inline-start: 4px;
+ }
++
++/* The pointer touched the toolbar a moment ago (opz-nav-hover,
++ * main-popupset.js): its hover-only buttons show, and stay a moment after the
++ * pointer has left. */
++:root[opz-nav-hover]:not([customizing]) #nav-bar {
++  & .webextension-browser-action,
++  & #unified-extensions-button,
++  & #PanelUI-button,
++  & #nav-bar-customization-target > :where(:not(#urlbar-container)),
++  & > :where(:not(#nav-bar-customization-target)),
++  & #back-button,
++  & #forward-button,
++  & #stop-reload-button,
++  & .titlebar-buttonbox-container {
++    opacity: 1;
++  }
++}
+diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
+index 261ca5d732..a244b60272 100644
+--- a/browser/themes/shared/urlbar.css
++++ b/browser/themes/shared/urlbar.css
+@@ -1860,7 +1860,8 @@ toolbar[inactive="true"] .urlbar,
+   }
+ }
+ 
+-:root:not([customizing]) #nav-bar:hover #urlbar {
++:root:not([customizing]) #nav-bar:hover #urlbar,
++:root[opz-nav-hover]:not([customizing]) #nav-bar #urlbar {
+   & #trust-icon-container,
+   & #identity-box,
+   & #page-action-buttons {
