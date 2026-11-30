@@ -1,0 +1,91 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 30 Nov 2026 15:34:07 +0700
+Subject: [PATCH] Settings: remove the Classic Firefox settings card, the way
+ back is opz.settings.ui in about:config
+
+---
+ browser/base/content/opz/settings-switch.js | 16 ----------------
+ browser/base/content/opz/settings.css       | 20 --------------------
+ browser/base/content/opz/settings.xhtml     |  6 +-----
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+
+diff --git a/browser/base/content/opz/settings-switch.js b/browser/base/content/opz/settings-switch.js
+index 9b16f32be0..5195b9b106 100644
+--- a/browser/base/content/opz/settings-switch.js
++++ b/browser/base/content/opz/settings-switch.js
+@@ -35,21 +35,5 @@
+       },
+       { once: true }
+     );
+-  } else if (enabled) {
+-    addStyle(`
+-      #opz-settings-back { position: fixed; z-index: 10; inset-block-end: 16px; inset-inline-start: 16px;
+-        padding: 10px 16px; border-radius: 999px; background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; }
+-    `);
+-    window.addEventListener(
+-      "DOMContentLoaded",
+-      () => {
+-        let link = document.createElement("a");
+-        link.id = "opz-settings-back";
+-        link.textContent = "Back to Opz settings";
+-        link.href = "about:preferences" + location.hash;
+-        document.body.append(link);
+-      },
+-      { once: true }
+-    );
+   }
+ })();
+diff --git a/browser/base/content/opz/settings.css b/browser/base/content/opz/settings.css
+index 4470df45ff..b0f2239b8b 100644
+--- a/browser/base/content/opz/settings.css
++++ b/browser/base/content/opz/settings.css
+@@ -93,26 +93,6 @@ body {
+   fill: currentColor;
+ }
+ 
+-#classic {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 2px;
+-  padding: 12px;
+-  border: 1px solid var(--line);
+-  border-radius: 12px;
+-  color: inherit;
+-  text-decoration: none;
+-}
+-
+-#classic:hover {
+-  background: var(--hover);
+-}
+-
+-#classic span {
+-  color: var(--muted);
+-  font-size: 12px;
+-}
+-
+ main {
+   flex: 1;
+   max-width: 680px;
+diff --git a/browser/base/content/opz/settings.xhtml b/browser/base/content/opz/settings.xhtml
+index 637df46297..7093ba867d 100644
+--- a/browser/base/content/opz/settings.xhtml
++++ b/browser/base/content/opz/settings.xhtml
+@@ -25,16 +25,12 @@
+         <h1>Settings</h1>
+       </div>
+       <ul id="nav-list"></ul>
+-      <a id="classic" href="about:preferences?ui=classic" target="_top">
+-        <strong>Classic Firefox settings</strong>
+-        <span>Every Firefox option, including new ones</span>
+-      </a>
+     </nav>
+     <main>
+       <input id="search" type="search" placeholder="Find in Settings" />
+       <div id="content"></div>
+       <p id="empty" hidden="hidden">
+-        Nothing matches. <a href="about:preferences?ui=classic" target="_top">Try the classic settings</a>.
++        Nothing matches.
+       </p>
+     </main>
+   </body>
