@@ -212,3 +212,8 @@ pref("opz.sidebar.autoHide", false);
 // Toolbar buttons and address bar icons always show; the toolbar context
 // menu's "Show buttons only on hover" hides them until the pointer is over it.
 pref("opz.toolbar.alwaysShowButtons", true);
+
+// --- Settings page ---------------------------------------------------------------
+// about:preferences shows the Opz settings (patch 0079). Turn this off to get
+// the Firefox settings there; ?ui=classic in the URL shows them once.
+pref("opz.settings.ui", true);
