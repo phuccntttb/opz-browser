@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Tue, 1 Dec 2026 17:26:25 +0700
+Subject: [PATCH] Tabs: the selected private tab has a border, dark in the
+ light theme and white in the dark theme
+
+---
+ browser/themes/shared/tabbrowser/tabs.css | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
+index 20aae2289b..829e9d72bd 100644
+--- a/browser/themes/shared/tabbrowser/tabs.css
++++ b/browser/themes/shared/tabbrowser/tabs.css
+@@ -3584,6 +3584,8 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+     &[selected] {
+       --opz-private-tint: inset 0 0 0 100vw light-dark(rgb(0 0 0 / 0.07), color-mix(in srgb, var(--opz-private-color) 32%, transparent));
+       box-shadow: var(--opz-private-tint), var(--tab-box-shadow-selected);
++      outline: 2px solid light-dark(#1c1b22, #fff);
++      outline-offset: -2px;
+ 
+       @media -moz-pref("browser.nova.enabled") {
+         box-shadow: var(--opz-private-tint);

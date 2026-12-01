@@ -1,0 +1,113 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Tue, 1 Dec 2026 17:11:48 +0700
+Subject: [PATCH] Sidebar: a popup from the hidden tab column or toolbar keeps
+ it out, selectors that never matched are written in full
+
+---
+ browser/base/content/main-popupset.js    | 15 +++++++++++++--
+ browser/themes/shared/browser-shared.css |  9 +++++----
+ browser/themes/shared/sidebar.css        | 12 ++++++------
+ 3 files changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
+index b021fbae4a..a07d27d31c 100644
+--- a/browser/base/content/main-popupset.js
++++ b/browser/base/content/main-popupset.js
+@@ -1094,7 +1094,7 @@ function opzTrackToolbarPopup(event) {
+   if (!popup.matches?.("menupopup, panel")) {
+     return;
+   }
+-  if (event.type == "popupshown") {
++  if (event.type != "popuphidden") {
+     let anchor = popup.anchorNode || popup.triggerNode;
+     // Nodes in sidebar-main's shadow tree, like its tool buttons.
+     let host = anchor?.getRootNode?.().host || anchor;
+@@ -1105,6 +1105,16 @@ function opzTrackToolbarPopup(event) {
+     } else {
+       return;
+     }
++    // A popup that takes a while to show (the bookmarks panel loads a page)
++    // must keep its toolbar or tab column out from the start; one whose
++    // showing is cancelled never gets popuphidden.
++    if (event.type == "popupshowing") {
++      setTimeout(() => {
++        if (popup.state == "closed") {
++          opzTrackToolbarPopup({ type: "popuphidden", target: popup });
++        }
++      }, 0);
++    }
+   } else {
+     opzToolbarPopups.delete(popup);
+     opzSidebarPopups.delete(popup);
+@@ -1117,11 +1127,12 @@ function opzTrackToolbarPopup(event) {
+     "opz-sidebar-reveal",
+     opzSidebarPopups.size > 0
+   );
+-  if (event.type != "popupshown") {
++  if (event.type == "popuphidden") {
+     opzSidebarLinger?.release();
+     opzToolbarLinger?.release();
+   }
+ }
++window.addEventListener("popupshowing", opzTrackToolbarPopup);
+ window.addEventListener("popupshown", opzTrackToolbarPopup);
+ window.addEventListener("popuphidden", opzTrackToolbarPopup);
+ 
+diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
+index f20ccfd6fc..a61855ec20 100644
+--- a/browser/themes/shared/browser-shared.css
++++ b/browser/themes/shared/browser-shared.css
+@@ -1717,8 +1717,7 @@ popupnotificationcontent {
+    * pointer has touched the edge or left the toolbar. */
+ 
+   &:hover,
+-  &:has(#urlbar:is([focused], [open], :focus-within)),
+-  :root[opz-toolbar-reveal] & {
++  &:has(#urlbar:is([focused], [open], :focus-within)) {
+     top: 0;
+     opacity: 1;
+   }
+@@ -1727,8 +1726,10 @@ popupnotificationcontent {
+     transition-property: opacity;
+   }
+ }
+-/* The pointer touched the top edge a moment ago (opz-toolbar-peek). */
+-:root[opz-toolbar-peek]:is([taskbartab][opz-autohide-toolbar], :not([taskbartab], [popup-window])[opz-autohide-browser-toolbar]):not([inFullscreen]) #navigator-toolbox {
++/* The pointer touched the top edge a moment ago (opz-toolbar-peek) or a popup
++ * from the toolbar is showing (opz-toolbar-reveal). */
++:root[opz-toolbar-peek]:is([taskbartab][opz-autohide-toolbar], :not([taskbartab], [popup-window])[opz-autohide-browser-toolbar]):not([inFullscreen]) #navigator-toolbox,
++:root[opz-toolbar-reveal]:is([taskbartab][opz-autohide-toolbar], :not([taskbartab], [popup-window])[opz-autohide-browser-toolbar]):not([inFullscreen]) #navigator-toolbox {
+   top: 0;
+   opacity: 1;
+ }
+diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
+index 68c1807f7d..3d4787da37 100644
+--- a/browser/themes/shared/sidebar.css
++++ b/browser/themes/shared/sidebar.css
+@@ -642,8 +642,7 @@ sidebar-main,
+         transition-property: inset-inline-end, opacity;
+       }
+ 
+-      &:hover,
+-      :root[opz-sidebar-reveal] & {
++      &:hover {
+         inset-inline-start: 0 !important;
+         opacity: 1;
+ 
+@@ -658,10 +657,11 @@ sidebar-main,
+       }
+     }
+ 
+-    /* The pointer touched the edge a moment ago (opz-sidebar-peek,
+-     * main-popupset.js): the column is out, and stays a moment after the
+-     * pointer has left. */
+-    &[opz-sidebar-peek] #sidebar-container {
++    /* The pointer touched the edge a moment ago (opz-sidebar-peek) or a popup
++     * from the column is showing (opz-sidebar-reveal), both set by
++     * main-popupset.js: the column is out. */
++    &[opz-sidebar-peek] #sidebar-container,
++    &[opz-sidebar-reveal] #sidebar-container {
+       inset-inline-start: 0 !important;
+       opacity: 1;
+ 
