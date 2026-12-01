@@ -70,12 +70,6 @@
   footer .src { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
   footer .src:hover { color: var(--text); }
   footer .src svg { width: 15px; height: 15px; }
-  .lang {
-    background: none; border: 0; padding: 6px 4px; cursor: pointer;
-    font: 500 13px/1 "Be Vietnam Pro", sans-serif; letter-spacing: .04em;
-    color: var(--muted);
-  }
-  .lang:hover { color: var(--text); }
 
   /* ---------- hero ---------- */
   .hero { text-align: center; padding: 120px 0 72px; }
@@ -296,25 +290,24 @@
   <nav>
     <a class="brand" href="#"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%0A  %3Cdefs%3E%0A    %3Cmask id='rim'%3E%3Cpath fill='%23fff' d='M 256 100 C 360 98 422 168 418 262 C 414 360 350 416 250 412 C 150 408 94 350 96 254 C 98 160 160 102 256 100 Z'/%3E%3Cpath d='M 238 82 C 342 80 404 150 400 244 C 396 342 332 398 232 394 C 132 390 76 332 78 236 C 80 142 142 84 238 82 Z'/%3E%3C/mask%3E%0A    %3Cmask id='hole'%3E%3Cpath fill='%23fff' d='M 286 176 C 326 176 348 206 346 240 C 344 278 316 300 280 298 C 244 296 222 268 224 236 C 226 200 252 176 286 176 Z'/%3E%3C/mask%3E%0A  %3C/defs%3E%0A  %3Crect width='512' height='512' rx='115' fill='%232563eb'/%3E%0A  %3Cpath fill='%23fff' d='M 256 100 C 360 98 422 168 418 262 C 414 360 350 416 250 412 C 150 408 94 350 96 254 C 98 160 160 102 256 100 Z'/%3E%0A  %3Cpath fill='%23bfdbfe' mask='url%28%23rim%29' d='M 256 100 C 360 98 422 168 418 262 C 414 360 350 416 250 412 C 150 408 94 350 96 254 C 98 160 160 102 256 100 Z'/%3E%0A  %3Cpath fill='%23bfdbfe' d='M 286 176 C 326 176 348 206 346 240 C 344 278 316 300 280 298 C 244 296 222 268 224 236 C 226 200 252 176 286 176 Z'/%3E%0A  %3Cpath fill='%232563eb' mask='url%28%23hole%29' d='M 304 194 C 344 194 366 224 364 258 C 362 296 334 318 298 316 C 262 314 240 286 242 254 C 244 218 270 194 304 194 Z'/%3E%0A%3C/svg%3E" alt="">Opz</a>
     <div class="links">
-      <a href="#why" data-i18n="nav.feat">Features</a>
-      <a href="#less" data-i18n="nav.priv">Privacy</a>
-      <a class="gh" href="https://github.com/phuccntttb/opz-browser" aria-label="Source code on GitHub" data-i18n-aria="aria.gh"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
-      <button class="lang" id="lang" type="button" aria-label="Tiếng Việt" lang="vi">VI</button>
-      <a class="pill" href="#download" data-i18n="nav.dl">Download</a>
+      <a href="#why">Features</a>
+      <a href="#less">Privacy</a>
+      <a class="gh" href="https://github.com/phuccntttb/opz-browser" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <a class="pill" href="#download">Download</a>
     </div>
   </nav>
 
   <header class="hero">
-    <h1 data-i18n="h1">One browser,<br>zero distractions.</h1>
-    <p class="lede" data-i18n="lede">Like a pebble beneath the stream.<br>The web flows by. Opz stays put.</p>
+    <h1>One browser<br>Zero distractions</h1>
+    <p class="lede">Like a pebble beneath the stream.</p>
     <div class="cta">
       <a class="btn dark" id="dlbtn" href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-mac.dmg" download>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
-        <span data-for="mac" data-i18n="cta.dl">Download for macOS</span>
-        <span data-for="win" data-i18n="cta.win" hidden>Download for Windows</span>
-        <span data-for="linux" data-i18n="cta.linux" hidden>Download for Linux</span>
+        <span data-for="mac">Download for macOS</span>
+        <span data-for="win" hidden>Download for Windows</span>
+        <span data-for="linux" hidden>Download for Linux</span>
       </a>
-      <a class="btn ghost" href="#why" data-i18n="cta.more">See what’s different</a>
+      <a class="btn ghost" href="#why">See what’s different</a>
     </div>
   </header>
 </div>
@@ -328,163 +321,163 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5V5h-2.5"/></svg>
       </div>
-      <button class="url" id="url" type="button" aria-label="Open the address bar" data-i18n-aria="aria.url">
+      <button class="url" id="url" type="button" aria-label="Open the address bar">
         <svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 5V4a3 3 0 0 1 6 0v1h.5a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-5a.5.5 0 0 1 .5-.5H3Zm1.2 0h3.6V4a1.8 1.8 0 0 0-3.6 0v1Z"/></svg>
         journal.example
       </button>
     </div>
 
     <div class="tabs">
-      <div class="tab on"><span class="fav" style="background:#2563eb">J</span><span data-i18n="tab.1">On stillness</span></div>
-      <div class="tab"><span class="fav" style="background:#16a34a">M</span><span data-i18n="tab.2">Inbox · 3 unread</span></div>
-      <div class="tab"><span class="fav" style="background:#ea580c">D</span><span data-i18n="r.1">Project docs</span></div>
-      <div class="tab"><span class="fav" style="background:#9333ea">M</span><span data-i18n="tab.4">Morning music</span></div>
-      <div class="tab"><span class="fav" style="background:#0891b2">M</span><span data-i18n="tab.5">Map of Hanoi</span></div>
+      <div class="tab on"><span class="fav" style="background:#2563eb">J</span><span>On stillness</span></div>
+      <div class="tab"><span class="fav" style="background:#16a34a">M</span><span>Inbox · 3 unread</span></div>
+      <div class="tab"><span class="fav" style="background:#ea580c">D</span><span>Project docs</span></div>
+      <div class="tab"><span class="fav" style="background:#9333ea">M</span><span>Morning music</span></div>
+      <div class="tab"><span class="fav" style="background:#0891b2">M</span><span>Map of Hanoi</span></div>
       <div class="sp"></div>
-      <div class="tab new"><span class="fav">+</span><span data-i18n="tab.new">New tab</span></div>
+      <div class="tab new"><span class="fav">+</span><span>New tab</span></div>
     </div>
 
     <div class="page">
       <div class="article">
-        <small data-i18n="art.meta">Journal · 6 min read</small>
-        <h4 data-i18n="art.h">On stillness in a world of too many buttons</h4>
-        <p data-i18n="art.p1">Every time we open a browser, we’re met with toolbars, icons, suggestions, news, and a search box eager to know what we want. Most of it is never clicked.</p>
-        <p data-i18n="art.p2">Perhaps a good tool is one that knows when to disappear, so that what’s left on the screen is the thing we actually came to read.</p>
+        <small>Journal · 6 min read</small>
+        <h4>On stillness in a world of too many buttons</h4>
+        <p>Every time we open a browser, we’re met with toolbars, icons, suggestions, news, and a search box eager to know what we want. Most of it is never clicked.</p>
+        <p>Perhaps a good tool is one that knows when to disappear, so that what’s left on the screen is the thing we actually came to read.</p>
       </div>
     </div>
 
     <div class="cover" id="cover">
-      <div class="card" role="dialog" aria-label="Address bar" data-i18n-aria="aria.card">
+      <div class="card" role="dialog" aria-label="Address bar">
         <div class="in">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-          <b data-i18n="q" style="font-weight:400">docs</b><span></span>
+          <b style="font-weight:400">docs</b><span></span>
         </div>
-        <div class="r sel"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg><span data-i18n="r.1">Project docs</span><u>Bookmark</u></div>
-        <div class="r"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg><span data-i18n="r.2">Docs — CSS reference</span><u>Bookmark</u></div>
-        <div class="r"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span data-i18n="q">docs</span><u data-i18n="r.search">Search</u></div>
+        <div class="r sel"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg><span>Project docs</span><u>Bookmark</u></div>
+        <div class="r"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg><span>Docs — CSS reference</span><u>Bookmark</u></div>
+        <div class="r"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span>docs</span><u>Search</u></div>
       </div>
     </div>
   </div>
-  <div class="hint"><span data-i18n="hint.1">Hover the tab strip on the left</span><span data-i18n="hint.2">Click the address bar</span></div>
+  <div class="hint"><span>Hover the tab strip on the left</span><span>Click the address bar</span></div>
 </div>
 
 <div class="wrap">
   <section class="sec" id="why">
     <div class="sec-head">
-      <div><span class="label" data-i18n="nav.feat">Features</span><h2 data-i18n="feat.h">Everything is still there. It just waits its turn.</h2></div>
-      <p data-i18n="feat.p">Opz takes nothing away from Firefox. It only decides what belongs in front of you, and what can wait.</p>
+      <div><span class="label">Features</span><h2>Everything is still there. It just waits its turn.</h2></div>
+      <p>Opz takes nothing away from Firefox. It only decides what belongs in front of you, and what can wait.</p>
     </div>
     <div class="feats">
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M6.5 4v12"/></svg></div>
-        <h3 data-i18n="f1.h">Vertical, collapsed tabs</h3>
-        <p data-i18n="f1.p">Just a slim column of icons. Hover to expand, move away and it folds back.</p>
+        <h3>Vertical, collapsed tabs</h3>
+        <p>Just a slim column of icons. Hover to expand, move away and it folds back.</p>
       </div>
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="14" height="6" rx="3"/><path d="M8 3.5h4M8 16.5h4"/></svg></div>
-        <h3 data-i18n="f2.h">A floating address bar</h3>
-        <p data-i18n="f2.p">Small and centered while you read. Click it and it rises into a card, with your bookmarks first as you type.</p>
+        <h3>A floating address bar</h3>
+        <p>Small and centered while you read. Click it and it rises into a card, with your bookmarks first as you type.</p>
       </div>
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 4 5v4.5c0 4 2.6 6.6 6 8 3.4-1.4 6-4 6-8V5l-6-2.5Z"/></svg></div>
-        <h3 data-i18n="f3.h">Private by default</h3>
-        <p data-i18n="f3.p">Private tabs and containers live right in the tab menu. No telemetry, no account required.</p>
+        <h3>Private by default</h3>
+        <p>Private tabs and containers live right in the tab menu. No telemetry, no account required.</p>
       </div>
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10l1-6.5Z"/></svg></div>
-        <h3 data-i18n="f4.h">Firefox underneath</h3>
-        <p data-i18n="f4.p">Same engine, same extensions, same security fixes. Its profile stays separate from your Firefox.</p>
+        <h3>Firefox underneath</h3>
+        <p>Same engine, same extensions, same security fixes. Its profile stays separate from your Firefox.</p>
       </div>
     </div>
   </section>
 
   <section class="sec" id="less">
     <div class="sec-head">
-      <div><span class="label" data-i18n="nav.priv">Privacy</span><h2 data-i18n="priv.h">What Opz <em>doesn’t</em> have.</h2></div>
-      <p data-i18n="priv.p">A browser should do one thing: open the web. Everything else is switched off before you launch it for the first time.</p>
+      <div><span class="label">Privacy</span><h2>What Opz <em>doesn’t</em> have.</h2></div>
+      <p>A browser should do one thing: open the web. Everything else is switched off before you launch it for the first time.</p>
     </div>
     <div class="zero">
-      <div><b>0</b><span data-i18n="z1">usage data sent home</span></div>
-      <div><b>0</b><span data-i18n="z2">sponsored items on New Tab</span></div>
-      <div><b>0</b><span data-i18n="z3">AI features running in the background</span></div>
+      <div><b>0</b><span>usage data sent home</span></div>
+      <div><b>0</b><span>sponsored items on New Tab</span></div>
+      <div><b>0</b><span>AI features running in the background</span></div>
     </div>
     <ul class="gone">
       <li><s>Telemetry</s></li>
-      <li><s data-i18n="g2">Remote studies</s></li>
-      <li><s data-i18n="g3">Sponsored Top Sites</s></li>
-      <li><s data-i18n="g4">New Tab stories</s></li>
-      <li><s data-i18n="g5">VPN, Monitor &amp; Relay promos</s></li>
-      <li><s data-i18n="g6">Extension recommendations</s></li>
+      <li><s>Remote studies</s></li>
+      <li><s>Sponsored Top Sites</s></li>
+      <li><s>New Tab stories</s></li>
+      <li><s>VPN, Monitor &amp; Relay promos</s></li>
+      <li><s>Extension recommendations</s></li>
       <li><s>Firefox View</s></li>
-      <li><s data-i18n="g8">Default browser nags</s></li>
-      <li><s data-i18n="g9">Default bookmarks</s></li>
+      <li><s>Default browser nags</s></li>
+      <li><s>Default bookmarks</s></li>
     </ul>
-    <p class="note" data-i18n="note">Most of it is only off by default. Turn anything back on in <code>about:config</code>.</p>
+    <p class="note">Most of it is only off by default. Turn anything back on in <code>about:config</code>.</p>
   </section>
 
   <section class="sec" id="download">
     <div class="dl">
       <div>
-        <span class="label" data-i18n="nav.dl">Download</span>
-        <h2 data-i18n="dl.h">Installed in three commands.</h2>
-        <div class="os" role="tablist" aria-label="Platform" data-i18n-aria="fact.plat">
+        <span class="label">Download</span>
+        <h2>Installed in three commands.</h2>
+        <div class="os" role="tablist" aria-label="Platform">
           <button type="button" role="tab" data-os="mac" aria-selected="true">macOS</button>
           <button type="button" role="tab" data-os="win" aria-selected="false">Windows</button>
           <button type="button" role="tab" data-os="linux" aria-selected="false">Linux</button>
         </div>
         <div data-for="mac">
           <ul class="facts">
-            <li><span data-i18n="fact.ver">Version</span> <b>159.0.1</b></li>
-            <li><span data-i18n="fact.plat">Platform</span> <b>macOS · Apple Silicon</b></li>
-            <li><span data-i18n="fact.size">Size</span> <b>120 MB</b></li>
-            <li><span data-i18n="fact.upd">Auto-updates</span> <b data-i18n="yes">Yes</b></li>
+            <li><span>Version</span> <b>159.0.1</b></li>
+            <li><span>Platform</span> <b>macOS · Apple Silicon</b></li>
+            <li><span>Size</span> <b>120 MB</b></li>
+            <li><span>Auto-updates</span> <b>Yes</b></li>
           </ul>
-          <p class="note" data-i18n="dl.note">Or open the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-mac.dmg" download>.dmg</a> and drag Opz into Applications. Signed and notarized by Apple.</p>
+          <p class="note">Or open the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-mac.dmg" download>.dmg</a> and drag Opz into Applications. Signed and notarized by Apple.</p>
         </div>
         <div data-for="win" hidden>
           <ul class="facts">
-            <li><span data-i18n="fact.ver">Version</span> <b>159.0.1</b></li>
-            <li><span data-i18n="fact.plat">Platform</span> <b>Windows 10 / 11 · x64</b></li>
-            <li><span data-i18n="fact.size">Size</span> <b>86 MB</b></li>
-            <li><span data-i18n="fact.upd">Auto-updates</span> <b data-i18n="yes">Yes</b></li>
+            <li><span>Version</span> <b>159.0.1</b></li>
+            <li><span>Platform</span> <b>Windows 10 / 11 · x64</b></li>
+            <li><span>Size</span> <b>86 MB</b></li>
+            <li><span>Auto-updates</span> <b>Yes</b></li>
           </ul>
-          <p class="note" data-i18n="dl.win">Run the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64-setup.exe" download>installer</a>: it installs Opz into your user folder, with no admin rights, and Opz updates itself. Or, with no installer, extract the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64.zip" download>.zip</a> into your user folder with the commands shown. Not code-signed yet: the first time, SmartScreen asks; choose <b>More info → Run anyway</b>.</p>
+          <p class="note">Run the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64-setup.exe" download>installer</a>: it installs Opz into your user folder, with no admin rights, and Opz updates itself. Or, with no installer, extract the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64.zip" download>.zip</a> into your user folder with the commands shown. Not code-signed yet: the first time, SmartScreen asks; choose <b>More info → Run anyway</b>.</p>
         </div>
         <div data-for="linux" hidden>
           <ul class="facts">
-            <li><span data-i18n="fact.ver">Version</span> <b>159.0.1</b></li>
-            <li><span data-i18n="fact.plat">Platform</span> <b>Linux · x86_64</b></li>
-            <li><span data-i18n="fact.size">Size</span> <b>82 MB</b></li>
-            <li><span data-i18n="fact.upd">Auto-updates</span> <b data-i18n="yes">Yes</b></li>
+            <li><span>Version</span> <b>159.0.1</b></li>
+            <li><span>Platform</span> <b>Linux · x86_64</b></li>
+            <li><span>Size</span> <b>82 MB</b></li>
+            <li><span>Auto-updates</span> <b>Yes</b></li>
           </ul>
-          <p class="note" data-i18n="dl.linux">Or download the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-linux-x86_64.tar.xz" download>.tar.xz</a> and extract it anywhere you can write to. <code>install-desktop.sh</code> adds Opz to your app menu, no root needed.</p>
+          <p class="note">Or download the <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-linux-x86_64.tar.xz" download>.tar.xz</a> and extract it anywhere you can write to. <code>install-desktop.sh</code> adds Opz to your app menu, no root needed.</p>
         </div>
       </div>
       <div class="term">
         <div class="top"><span><i></i><i></i><i></i></span><button class="copy" id="copy" type="button">Copy</button></div>
-<pre class="cmd" data-for="mac"><span class="c" data-i18n="c1"># download</span>
+<pre class="cmd" data-for="mac"><span class="c"># download</span>
 <span class="p">$ </span>curl -LO https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-mac.dmg
 
-<span class="c" data-i18n="c2"># copy into Applications</span>
+<span class="c"># copy into Applications</span>
 <span class="p">$ </span>hdiutil attach -quiet opz-mac.dmg &amp;&amp; ditto /Volumes/Opz/Opz.app /Applications/Opz.app &amp;&amp; hdiutil detach -quiet /Volumes/Opz
 
-<span class="c" data-i18n="c3"># launch Opz</span>
+<span class="c"># launch Opz</span>
 <span class="p">$ </span>open -a Opz</pre>
-<pre class="cmd" data-for="win" hidden><span class="c" data-i18n="c1w"># no installer: download the .zip (PowerShell)</span>
+<pre class="cmd" data-for="win" hidden><span class="c"># no installer: download the .zip (PowerShell)</span>
 <span class="p">&gt; </span>curl.exe -LO https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64.zip
 
-<span class="c" data-i18n="c2w"># extract into your user folder</span>
+<span class="c"># extract into your user folder</span>
 <span class="p">&gt; </span>Expand-Archive opz-win64.zip $env:LOCALAPPDATA -Force
 
-<span class="c" data-i18n="c3"># launch Opz</span>
+<span class="c"># launch Opz</span>
 <span class="p">&gt; </span>&amp; "$env:LOCALAPPDATA\Opz\firefox.exe"</pre>
-<pre class="cmd" data-for="linux" hidden><span class="c" data-i18n="c1"># download</span>
+<pre class="cmd" data-for="linux" hidden><span class="c"># download</span>
 <span class="p">$ </span>curl -LO https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-linux-x86_64.tar.xz
 
-<span class="c" data-i18n="c2l"># extract and add to the app menu</span>
+<span class="c"># extract and add to the app menu</span>
 <span class="p">$ </span>mkdir -p ~/Apps &amp;&amp; tar -xJf opz-linux-x86_64.tar.xz -C ~/Apps &amp;&amp; ~/Apps/opz/install-desktop.sh
 
-<span class="c" data-i18n="c3"># launch Opz</span>
+<span class="c"># launch Opz</span>
 <span class="p">$ </span>~/Apps/opz/opz</pre>
       </div>
     </div>
@@ -492,113 +485,13 @@
 
   <footer>
     <a class="brand" href="#"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%0A  %3Cdefs%3E%0A    %3Cmask id='rim'%3E%3Cpath fill='%23fff' d='M 256 100 C 360 98 422 168 418 262 C 414 360 350 416 250 412 C 150 408 94 350 96 254 C 98 160 160 102 256 100 Z'/%3E%3Cpath d='M 238 82 C 342 80 404 150 400 244 C 396 342 332 398 232 394 C 132 390 76 332 78 236 C 80 142 142 84 238 82 Z'/%3E%3C/mask%3E%0A    %3Cmask id='hole'%3E%3Cpath fill='%23fff' d='M 286 176 C 326 176 348 206 346 240 C 344 278 316 300 280 298 C 244 296 222 268 224 236 C 226 200 252 176 286 176 Z'/%3E%3C/mask%3E%0A  %3C/defs%3E%0A  %3Crect width='512' height='512' rx='115' fill='%232563eb'/%3E%0A  %3Cpath fill='%23fff' d='M 256 100 C 360 98 422 168 418 262 C 414 360 350 416 250 412 C 150 408 94 350 96 254 C 98 160 160 102 256 100 Z'/%3E%0A  %3Cpath fill='%23bfdbfe' mask='url%28%23rim%29' d='M 256 100 C 360 98 422 168 418 262 C 414 360 350 416 250 412 C 150 408 94 350 96 254 C 98 160 160 102 256 100 Z'/%3E%0A  %3Cpath fill='%23bfdbfe' d='M 286 176 C 326 176 348 206 346 240 C 344 278 316 300 280 298 C 244 296 222 268 224 236 C 226 200 252 176 286 176 Z'/%3E%0A  %3Cpath fill='%232563eb' mask='url%28%23hole%29' d='M 304 194 C 344 194 366 224 364 258 C 362 296 334 318 298 316 C 262 314 240 286 242 254 C 244 218 270 194 304 194 Z'/%3E%0A%3C/svg%3E" alt="">Opz Browser</a>
-    <span data-i18n="foot">Built on Firefox. Firefox is a trademark of the Mozilla Foundation.</span>
-    <a class="src" href="https://github.com/phuccntttb/opz-browser"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span data-i18n="foot.src">Source code on GitHub</span></a>
+    <span>Built on Firefox. Firefox is a trademark of the Mozilla Foundation.</span>
+    <a class="src" href="https://github.com/phuccntttb/opz-browser"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Source code on GitHub</span></a>
   </footer>
 </div>
 
 <script>
-  const VI = {
-    'nav.feat': 'Tính năng',
-    'nav.priv': 'Riêng tư',
-    'nav.dl': 'Tải về',
-    'h1': 'Một trình duyệt,<br>không chút xao nhãng.',
-    'lede': 'Như viên sỏi dưới dòng nước.<br>Trang web chảy qua, Opz vẫn nằm yên.',
-    'cta.dl': 'Tải cho macOS',
-    'cta.more': 'Xem có gì khác',
-    'aria.url': 'Mở thanh địa chỉ',
-    'aria.card': 'Thanh địa chỉ',
-    'tab.1': 'Về sự tĩnh lặng',
-    'tab.2': 'Hộp thư · 3 chưa đọc',
-    'tab.4': 'Nhạc buổi sáng',
-    'tab.5': 'Bản đồ Hà Nội',
-    'tab.new': 'Tab mới',
-    'art.meta': 'Tạp chí · 6 phút đọc',
-    'art.h': 'Về sự tĩnh lặng trong một thế giới quá nhiều nút bấm',
-    'art.p1': 'Mỗi lần mở trình duyệt, ta nhìn thấy thanh công cụ, biểu tượng, gợi ý, tin tức, và một ô tìm kiếm muốn biết ta cần gì. Phần lớn trong số đó chưa bao giờ được bấm tới.',
-    'art.p2': 'Có lẽ một công cụ tốt là công cụ biết khi nào nên biến mất, để thứ còn lại trên màn hình là điều ta thật sự muốn đọc.',
-    'q': 'tài liệu',
-    'r.1': 'Tài liệu dự án',
-    'r.2': 'Tài liệu tham khảo — CSS',
-    'r.search': 'Tìm kiếm',
-    'hint.1': 'Rê chuột vào cột tab bên trái',
-    'hint.2': 'Bấm vào thanh địa chỉ',
-    'feat.h': 'Mọi thứ vẫn ở đó. Chỉ là không chen lên.',
-    'feat.p': 'Opz không bớt đi khả năng nào của Firefox. Nó chỉ quyết định cái gì nên nằm trước mắt bạn, và cái gì nên đợi.',
-    'f1.h': 'Tab dọc, thu gọn',
-    'f1.p': 'Chỉ một cột biểu tượng mảnh. Rê chuột tới thì mở rộng, rời đi thì gọn lại.',
-    'f2.h': 'Thanh địa chỉ nổi',
-    'f2.p': 'Nhỏ gọn ở giữa khi bạn đọc. Bấm vào thì nổi lên thành một tấm thẻ, gõ là thấy bookmark trước.',
-    'f3.h': 'Riêng tư mặc định',
-    'f3.p': 'Tab riêng tư và container nằm ngay trong menu tab. Không telemetry, không tài khoản bắt buộc.',
-    'f4.h': 'Firefox bên dưới',
-    'f4.p': 'Cùng engine, cùng tiện ích, cùng bản vá bảo mật. Profile tách riêng khỏi Firefox của bạn.',
-    'priv.h': 'Những gì <em>không</em> có trong Opz.',
-    'priv.p': 'Trình duyệt chỉ nên làm một việc: mở trang web. Mọi thứ khác đã được tắt từ trước khi bạn mở nó lần đầu.',
-    'z1': 'dữ liệu sử dụng gửi đi',
-    'z2': 'nội dung tài trợ trên New Tab',
-    'z3': 'tính năng AI chạy ngầm',
-    'g2': 'Thử nghiệm từ xa',
-    'g3': 'Top Sites tài trợ',
-    'g4': 'Tin tức trên New Tab',
-    'g5': 'Quảng cáo VPN, Monitor, Relay',
-    'g6': 'Gợi ý tiện ích',
-    'g8': 'Lời nhắc trình duyệt mặc định',
-    'g9': 'Bookmark mặc định',
-    'note': 'Phần lớn chỉ là tắt mặc định. Cần thì bật lại trong <code>about:config</code>.',
-    'dl.h': 'Cài trong ba dòng lệnh.',
-    'fact.ver': 'Phiên bản',
-    'fact.plat': 'Nền tảng',
-    'fact.size': 'Dung lượng',
-    'fact.upd': 'Tự cập nhật',
-    'yes': 'Có',
-    'dl.note': 'Hoặc mở file <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-mac.dmg" download>.dmg</a> và kéo Opz vào Applications. Đã được Apple ký và notarize.',
-    'dl.win': 'Chạy <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64-setup.exe" download>bộ cài</a>: Opz được cài vào thư mục của bạn, không cần quyền admin, và tự cập nhật. Hoặc không cần cài: giải nén file <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-win64.zip" download>.zip</a> vào thư mục của bạn theo các lệnh trong khung. Bản này chưa ký mã: lần đầu mở, SmartScreen sẽ hỏi, chọn <b>More info → Run anyway</b>.',
-    'dl.linux': 'Hoặc tải file <a href="https://github.com/phuccntttb/opz-browser/releases/latest/download/opz-linux-x86_64.tar.xz" download>.tar.xz</a> và giải nén vào thư mục bất kỳ bạn ghi được. <code>install-desktop.sh</code> thêm Opz vào menu ứng dụng, không cần root.',
-    'cta.win': 'Tải cho Windows',
-    'foot.src': 'Mã nguồn trên GitHub',
-    'aria.gh': 'Mã nguồn trên GitHub',
-    'cta.linux': 'Tải cho Linux',
-    'c1w': '# không cần cài: tải file .zip (PowerShell)',
-    'c2w': '# giải nén vào thư mục của bạn',
-    'c2l': '# giải nén và thêm vào menu ứng dụng',
-    'c1': '# tải về',
-    'c2': '# chép vào Applications',
-    'c3': '# mở Opz',
-    'foot': 'Dựa trên Firefox. Firefox là thương hiệu của Mozilla Foundation.',
-  };
-  const T = {
-    en: { copy: 'Copy', copied: 'Copied', fail: 'Couldn’t copy', other: 'VI', otherName: 'Tiếng Việt', otherCode: 'vi',
-          desc: 'Opz is a quiet browser built on Firefox. The interface steps back so the web can speak. No telemetry, no sponsored content, no ads.' },
-    vi: { copy: 'Sao chép', copied: 'Đã chép', fail: 'Không chép được', other: 'EN', otherName: 'English', otherCode: 'en',
-          desc: 'Opz là trình duyệt dựa trên Firefox, giao diện lùi lại để trang web lên tiếng. Không telemetry, không tài trợ, không quảng cáo.' },
-  };
-
-  const texts = [...document.querySelectorAll('[data-i18n]')].map(el => [el, el.innerHTML]);
-  const arias = [...document.querySelectorAll('[data-i18n-aria]')].map(el => [el, el.getAttribute('aria-label')]);
-  const langBtn = document.getElementById('lang');
   const copy = document.getElementById('copy');
-  const descMeta = document.querySelector('meta[name="description"]');
-  let lang = 'en';
-
-  function setLang(l) {
-    lang = l;
-    document.documentElement.lang = l;
-    for (const [el, en] of texts) el.innerHTML = l === 'vi' ? VI[el.dataset.i18n] : en;
-    for (const [el, en] of arias) el.setAttribute('aria-label', l === 'vi' ? VI[el.dataset.i18nAria] : en);
-    copy.textContent = T[l].copy;
-    descMeta.content = T[l].desc;
-    langBtn.textContent = T[l].other;
-    langBtn.lang = T[l].otherCode;
-    langBtn.setAttribute('aria-label', T[l].otherName);
-    try { localStorage.setItem('opz-lang', l); } catch {}
-  }
-
-  let saved = null;
-  try { saved = localStorage.getItem('opz-lang'); } catch {}
-  const initial = saved || (/^vi\b/i.test(navigator.language || '') ? 'vi' : 'en');
-  if (initial !== 'en') setLang(initial);
-  langBtn.addEventListener('click', () => setLang(lang === 'en' ? 'vi' : 'en'));
 
   const win = document.getElementById('win');
   document.getElementById('url').addEventListener('click', () => win.classList.add('open'));
@@ -638,9 +531,9 @@
   copy.addEventListener('click', async () => {
     const text = document.querySelector('pre.cmd:not([hidden])').innerText
       .split('\n').filter(l => /^[$>] /.test(l)).map(l => l.slice(2)).join('\n');
-    try { await navigator.clipboard.writeText(text); copy.textContent = T[lang].copied; }
-    catch { copy.textContent = T[lang].fail; }
-    setTimeout(() => copy.textContent = T[lang].copy, 1600);
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Couldn’t copy'; }
+    setTimeout(() => copy.textContent = 'Copy', 1600);
   });
 </script>
 </body>
