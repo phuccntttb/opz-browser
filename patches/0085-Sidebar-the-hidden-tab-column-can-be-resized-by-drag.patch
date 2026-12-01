@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Tue, 1 Dec 2026 17:39:47 +0700
+Subject: [PATCH] Sidebar: the hidden tab column can be resized by dragging its
+ inner edge
+
+---
+ browser/base/content/main-popupset.js | 35 ++++++++++++++++++++++++++-
+ browser/themes/shared/sidebar.css     | 25 +++++++++++++++++--
+ 2 files changed, 57 insertions(+), 3 deletions(-)
+
+diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
+index a07d27d31c..df3b76cd73 100644
+--- a/browser/base/content/main-popupset.js
++++ b/browser/base/content/main-popupset.js
+@@ -941,9 +941,14 @@ window.addEventListener(
+     let toolbox = document.getElementById("navigator-toolbox");
+     let navBar = document.getElementById("nav-bar");
+     let tabbox = document.getElementById("tabbrowser-tabbox");
++    let splitter = document.getElementById("sidebar-launcher-splitter");
+     opzSidebarLinger = opzLinger(
+       "opz-sidebar-peek",
+-      () => sidebar.matches(":hover") || opzSidebarPopups.size > 0
++      () =>
++        sidebar.matches(":hover") ||
++        splitter.matches(":hover") ||
++        splitter.getAttribute("state") == "dragging" ||
++        opzSidebarPopups.size > 0
+     );
+     opzToolbarLinger = opzLinger(
+       "opz-toolbar-peek",
+@@ -989,6 +994,34 @@ window.addEventListener(
+     root.addEventListener("mouseleave", onMove);
+ 
+     sidebar.addEventListener("mouseleave", () => opzSidebarLinger.release());
++    splitter.addEventListener("mouseleave", () => opzSidebarLinger.release());
++
++    // The splitter is out of the column's flow, where the native splitter finds
++    // nothing to resize, so it resizes the column itself while the column
++    // hides.
++    splitter.addEventListener("mousedown", event => {
++      if (event.button || !root.hasAttribute("opz-autohide-sidebar")) {
++        return;
++      }
++      let rtl = window.getComputedStyle(root).direction == "rtl";
++      let sign = rtl != sidebar.hasAttribute("sidebar-positionend") ? -1 : 1;
++      let startX = event.screenX;
++      let startWidth = sidebar.getBoundingClientRect().width;
++      splitter.setAttribute("state", "dragging");
++      let onMouseMove = e => {
++        sidebar.style.width = `${Math.max(0, startWidth + sign * (e.screenX - startX))}px`;
++      };
++      let onMouseUp = () => {
++        window.removeEventListener("mousemove", onMouseMove, true);
++        window.removeEventListener("mouseup", onMouseUp, true);
++        splitter.removeAttribute("state");
++        SidebarController._state.launcherDragActive = false;
++        opzSidebarLinger.release();
++      };
++      window.addEventListener("mousemove", onMouseMove, true);
++      window.addEventListener("mouseup", onMouseUp, true);
++      event.preventDefault();
++    });
+     toolbox.addEventListener("mouseleave", () => opzToolbarLinger.release());
+     navBar.addEventListener("mouseleave", () => navLinger.release());
+   },
+diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
+index 3d4787da37..ddf7ba1630 100644
+--- a/browser/themes/shared/sidebar.css
++++ b/browser/themes/shared/sidebar.css
+@@ -689,9 +689,30 @@ sidebar-main,
+       }
+     }
+ 
+-    /* The column takes no room, so nothing makes room for it. */
++    /* The column takes no room, so nothing makes room for it. Its splitter
++     * (a pinned column can be resized) sits on the column's inner edge, over
++     * the page, and only while the column is out. */
+     #sidebar-launcher-splitter {
+-      display: none !important;
++      position: absolute !important;
++      inset-block: 0 !important;
++      inset-inline-start: var(--opz-sidebar-width, 300px) !important;
++      inset-inline-end: auto !important;
++      height: 100% !important;
++      margin: 0 !important;
++      z-index: calc(var(--browser-area-z-index-sidebar-expand-on-hover) + 1);
++      visibility: hidden;
++    }
++
++    #sidebar-container[sidebar-positionend] + #sidebar-launcher-splitter {
++      inset-inline-start: auto !important;
++      inset-inline-end: var(--opz-sidebar-width, 300px) !important;
++    }
++
++    &[opz-sidebar-peek] #sidebar-launcher-splitter,
++    &[opz-sidebar-reveal] #sidebar-launcher-splitter,
++    #sidebar-container:hover + #sidebar-launcher-splitter,
++    #sidebar-launcher-splitter:is(:hover, [state="dragging"]) {
++      visibility: visible;
+     }
+ 
+     #tabbrowser-tabbox,

@@ -1,0 +1,444 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Tue, 1 Dec 2026 22:54:28 +0700
+Subject: [PATCH] Settings: the Hide to save space options show a looping
+ mini-window animation of what they do
+
+Each of the four hover options (toolbar, toolbar buttons, tab column,
+expand on hover) gets a small window drawn in SVG: the pointer moves to
+the trigger spot, the hidden part slides or fades in, then it goes away.
+A caption under it changes to match. With reduced motion the window stays
+in the shown state with the caption for it. Rows take an optional
+`figure` entry in SECTIONS; `miniWindow` and `figure` in settings.mjs
+build it, CSS at the end of the row rules in settings.css.
+---
+ browser/base/content/opz/settings.css | 221 ++++++++++++++++++++++++++
+ browser/base/content/opz/settings.mjs | 162 ++++++++++++++++++-
+ 2 files changed, 379 insertions(+), 4 deletions(-)
+
+diff --git a/browser/base/content/opz/settings.css b/browser/base/content/opz/settings.css
+index b0f2239b8b..4002f213f8 100644
+--- a/browser/base/content/opz/settings.css
++++ b/browser/base/content/opz/settings.css
+@@ -144,6 +144,227 @@ section > h2 {
+   border-top: 1px solid var(--line);
+ }
+ 
++.row:has(.figure) {
++  flex-wrap: wrap;
++}
++
++.figure {
++  flex: 0 0 100%;
++}
++
++.figure figure {
++  margin: 0;
++  max-width: 300px;
++}
++
++.figure figcaption {
++  display: grid;
++  margin-top: 6px;
++  color: var(--muted);
++  font-size: 12px;
++}
++
++.figure figcaption span {
++  grid-area: 1 / 1;
++}
++
++.cap-off {
++  opacity: 0;
++}
++
++.mini {
++  display: block;
++  width: 100%;
++  height: auto;
++}
++
++.mini .frame {
++  fill: var(--page);
++  stroke: var(--line);
++}
++
++.mini .page {
++  fill: var(--card);
++  stroke: var(--line);
++}
++
++.mini .line {
++  fill: var(--line);
++}
++
++.mini .bar {
++  fill: light-dark(#e4e7ee, #3a3a3e);
++  stroke: var(--line);
++}
++
++.mini .over .bar {
++  fill: light-dark(#dbe6fd, #31405f);
++  stroke: var(--accent);
++}
++
++.mini .url {
++  fill: var(--card);
++}
++
++.mini .btn {
++  fill: var(--muted);
++}
++
++.mini .pointer {
++  fill: var(--text);
++  stroke: var(--page);
++  stroke-width: 0.8;
++  transform: translate(var(--tx), var(--ty));
++}
++
++@media (prefers-reduced-motion: no-preference) {
++  .mini .pointer {
++    animation: pointer-move 8s ease-in-out infinite;
++  }
++
++  .mini .reveal {
++    animation: 8s ease-in-out infinite;
++  }
++
++  .mini .slide-down {
++    animation-name: slide-down;
++  }
++
++  .mini .slide-right {
++    animation-name: slide-right;
++  }
++
++  .mini .fade-right {
++    animation-name: fade-right;
++  }
++
++  .mini .fade {
++    animation-name: fade;
++  }
++
++  .cap-off {
++    animation: cap-off 8s infinite;
++  }
++
++  .cap-on {
++    animation: cap-on 8s infinite;
++  }
++}
++
++@keyframes pointer-move {
++  0%,
++  12% {
++    transform: translate(var(--fx), var(--fy));
++  }
++  28%,
++  66% {
++    transform: translate(var(--tx), var(--ty));
++  }
++  82%,
++  100% {
++    transform: translate(var(--fx), var(--fy));
++  }
++}
++
++@keyframes slide-down {
++  0%,
++  24% {
++    transform: translateY(-14px);
++    opacity: 0;
++  }
++  32%,
++  64% {
++    transform: none;
++    opacity: 1;
++  }
++  72%,
++  100% {
++    transform: translateY(-14px);
++    opacity: 0;
++  }
++}
++
++@keyframes slide-right {
++  0%,
++  24% {
++    transform: translateX(-14px);
++    opacity: 0;
++  }
++  32%,
++  64% {
++    transform: none;
++    opacity: 1;
++  }
++  72%,
++  100% {
++    transform: translateX(-14px);
++    opacity: 0;
++  }
++}
++
++@keyframes fade-right {
++  0%,
++  24% {
++    transform: translateX(-6px);
++    opacity: 0;
++  }
++  32%,
++  64% {
++    transform: none;
++    opacity: 1;
++  }
++  72%,
++  100% {
++    transform: translateX(-6px);
++    opacity: 0;
++  }
++}
++
++@keyframes fade {
++  0%,
++  24% {
++    opacity: 0;
++  }
++  32%,
++  64% {
++    opacity: 1;
++  }
++  72%,
++  100% {
++    opacity: 0;
++  }
++}
++
++@keyframes cap-off {
++  0%,
++  26% {
++    opacity: 1;
++  }
++  30%,
++  70% {
++    opacity: 0;
++  }
++  74%,
++  100% {
++    opacity: 1;
++  }
++}
++
++@keyframes cap-on {
++  0%,
++  26% {
++    opacity: 0;
++  }
++  30%,
++  70% {
++    opacity: 1;
++  }
++  74%,
++  100% {
++    opacity: 0;
++  }
++}
++
+ .row .text {
+   flex: 1;
+   min-width: 0;
+diff --git a/browser/base/content/opz/settings.mjs b/browser/base/content/opz/settings.mjs
+index 01cf3aab30..1376b90fad 100644
+--- a/browser/base/content/opz/settings.mjs
++++ b/browser/base/content/opz/settings.mjs
+@@ -140,17 +140,51 @@ const SECTIONS = [
+       {
+         title: "Hide to save space",
+         rows: [
+-          toggle("opz.toolbar.autoHide", "Show the toolbar only on hover"),
++          toggle("opz.toolbar.autoHide", "Show the toolbar only on hover", null, {
++            figure: {
++              captions: ["Pointer away: the page fills the window", "Pointer at the top edge: the toolbar slides down"],
++              reveal: "toolbar",
++              from: [70, 50],
++              to: [60, 3],
++            },
++          }),
+           toggle(
+             "opz.toolbar.alwaysShowButtons",
+             "Always show the toolbar buttons",
+-            "Turn off to show the buttons only when the pointer is over the toolbar."
++            "Turn off to show the buttons only when the pointer is over the toolbar.",
++            {
++              figure: {
++                captions: ["Off, pointer away: only the address bar", "Off, pointer on the toolbar: the buttons appear"],
++                toolbar: true,
++                reveal: "buttons",
++                from: [70, 50],
++                to: [50, 4],
++              },
++            }
+           ),
+-          toggle("opz.sidebar.autoHide", "Show the tab column only on hover"),
++          toggle("opz.sidebar.autoHide", "Show the tab column only on hover", null, {
++            figure: {
++              captions: ["Pointer away: the page fills the window", "Pointer at the left edge: the tab column slides out"],
++              toolbar: true,
++              reveal: "column",
++              from: [70, 50],
++              to: [2, 40],
++            },
++          }),
+           toggle(
+             "opz.sidebar.expandOnHover",
+             "Expand the tab column on hover",
+-            "The collapsed tab column opens over the page when the pointer is on it."
++            "The collapsed tab column opens over the page when the pointer is on it.",
++            {
++              figure: {
++                captions: ["Pointer away: a narrow column of icons", "On, pointer on the column: it opens over the page"],
++                toolbar: true,
++                column: true,
++                reveal: "wide",
++                from: [70, 50],
++                to: [6, 40],
++              },
++            }
+           ),
+         ],
+       },
+@@ -376,6 +410,123 @@ function label(row) {
+   );
+ }
+ 
++const SVG_NS = "http://www.w3.org/2000/svg";
++
++function svgEl(tag, attrs = {}) {
++  let node = document.createElementNS(SVG_NS, tag);
++  for (let [key, value] of Object.entries(attrs)) {
++    node.setAttribute(key, value);
++  }
++  return node;
++}
++
++function toolbarShape(buttons) {
++  let g = svgEl("g");
++  g.append(svgEl("rect", { class: "bar", x: 1, y: 1, width: 118, height: 11, rx: 5 }));
++  g.append(svgEl("rect", { class: "url", x: 40, y: 4, width: 40, height: 5, rx: 2.5 }));
++  if (buttons) {
++    let b = svgEl("g", { class: buttons == "reveal" ? "reveal fade" : "" });
++    for (let x of [10, 18, 26, 108]) {
++      b.append(svgEl("circle", { class: "btn", cx: x, cy: 6.5, r: 2.2 }));
++    }
++    g.append(b);
++  }
++  return g;
++}
++
++function columnShape(wide, top) {
++  let g = svgEl("g");
++  g.append(
++    svgEl("rect", {
++      class: "bar",
++      x: 1,
++      y: top,
++      width: wide ? 31 : 11,
++      height: 75 - top,
++      rx: 4,
++    })
++  );
++  for (let i = 0; i < 4; i++) {
++    let y = top + 6 + i * 10;
++    g.append(svgEl("circle", { class: "btn", cx: 6.5, cy: y, r: 2.6 }));
++    if (wide) {
++      g.append(svgEl("rect", { class: "btn", x: 12, y: y - 1.5, width: 16, height: 3, rx: 1.5 }));
++    }
++  }
++  return g;
++}
++
++// A loop of one window: the pointer goes from `from` to `to`, and the part named by `reveal` appears while it is there.
++function miniWindow({ toolbar, column, reveal, from, to }) {
++  let top = toolbar ? 12 : 0;
++  let left = column ? 12 : 0;
++  let svg = svgEl("svg", { viewBox: "0 0 120 76", class: "mini", "aria-hidden": "true" });
++  svg.append(svgEl("rect", { class: "frame", x: 0.5, y: 0.5, width: 119, height: 75, rx: 6 }));
++  svg.append(
++    svgEl("rect", { class: "page", x: left + 3, y: top + 3, width: 114 - left, height: 70 - top, rx: 3 })
++  );
++  for (let i = 0; i < 3; i++) {
++    svg.append(
++      svgEl("rect", {
++        class: "line",
++        x: left + 10,
++        y: top + 12 + i * 9,
++        width: i == 1 ? 40 : 60,
++        height: 3,
++        rx: 1.5,
++      })
++    );
++  }
++  if (column) {
++    svg.append(columnShape(false, 12));
++  }
++  if (toolbar) {
++    svg.append(toolbarShape(reveal == "buttons" ? "reveal" : "all"));
++  }
++  let shown = null;
++  if (reveal == "toolbar") {
++    shown = svgEl("g", { class: "reveal over slide-down" });
++    shown.append(toolbarShape("all"));
++  } else if (reveal == "column") {
++    shown = svgEl("g", { class: "reveal over slide-right" });
++    shown.append(columnShape(false, 12));
++  } else if (reveal == "wide") {
++    shown = svgEl("g", { class: "reveal over fade-right" });
++    shown.append(columnShape(true, 12));
++  }
++  if (shown) {
++    svg.append(shown);
++  }
++  let pointer = svgEl("path", {
++    class: "pointer",
++    d: "M0 0 L0 10 L2.8 7.4 L4.8 11.6 L6.6 10.8 L4.6 6.8 L8.4 6.8 Z",
++  });
++  pointer.style.setProperty("--fx", `${from[0]}px`);
++  pointer.style.setProperty("--fy", `${from[1]}px`);
++  pointer.style.setProperty("--tx", `${to[0]}px`);
++  pointer.style.setProperty("--ty", `${to[1]}px`);
++  svg.append(pointer);
++  return svg;
++}
++
++function figure({ captions, ...state }) {
++  return el(
++    "div",
++    { class: "figure" },
++    el(
++      "figure",
++      {},
++      miniWindow(state),
++      el(
++        "figcaption",
++        {},
++        el("span", { class: "cap-off", textContent: captions[0] }),
++        el("span", { class: "cap-on", textContent: captions[1] })
++      )
++    )
++  );
++}
++
+ const builders = {
+   toggle(row) {
+     let input = el("input", { type: "checkbox", class: "switch" });
+@@ -517,6 +668,9 @@ function render() {
+       for (let row of group.rows) {
+         let rowNode = el("div", { class: "row" });
+         rowNode.append(...builders[row.type](row));
++        if (row.figure) {
++          rowNode.append(figure(row.figure));
++        }
+         rowNode.dataset.search = [row.label, row.desc, group.title]
+           .join(" ")
+           .toLowerCase();
