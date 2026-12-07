@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: in the expanded column the container icon sits where
  1 file changed, 28 insertions(+)
 
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index 26adccd28e..9861a3fece 100644
+index 3dae5a180a..d0f448f55a 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3629,3 +3629,31 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3754,3 +3754,31 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
      pointer-events: none;
    }
  }

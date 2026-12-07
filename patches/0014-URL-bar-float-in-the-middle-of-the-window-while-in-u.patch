@@ -10,10 +10,10 @@ Subject: [PATCH] URL bar: float in the middle of the window while in use, over
  2 files changed, 60 insertions(+), 1 deletion(-)
 
 diff --git a/browser/components/urlbar/content/UrlbarView.mjs b/browser/components/urlbar/content/UrlbarView.mjs
-index 625b58d963..b6884a52be 100644
+index 414e5be810..7c5127f53a 100644
 --- a/browser/components/urlbar/content/UrlbarView.mjs
 +++ b/browser/components/urlbar/content/UrlbarView.mjs
-@@ -4103,7 +4103,8 @@ export class UrlbarView {
+@@ -4112,7 +4112,8 @@ export class UrlbarView {
    }
  
    #enableOrDisableRowWrap() {
@@ -24,10 +24,10 @@ index 625b58d963..b6884a52be 100644
      this.oneOffSearchButtons?.container.toggleAttribute("wrap", wrap);
    }
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 4918ed5f12..b94bebc45b 100644
+index 86e54a5a12..5044fdc1fd 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1715,3 +1715,61 @@ toolbar[inactive="true"] .urlbar,
+@@ -1745,3 +1745,61 @@ toolbar[inactive="true"] .urlbar,
  :root[uidensity] {
    --urlbar-container-padding-block: 0px;
  }

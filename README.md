@@ -1,6 +1,6 @@
 # Opz Browser
 
-Trình duyệt dựa trên Firefox (kênh Release, hiện là **Firefox 159.0.1**).
+Trình duyệt dựa trên Firefox (kênh Release, hiện là **Firefox 161.0.1**).
 
 Repo này **không chứa source Firefox**. Nó chỉ gồm patch, branding, prefs và script.
 Source Firefox được tải vào `engine/` (gitignore) theo tag ghi trong `upstream.env`,

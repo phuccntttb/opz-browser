@@ -19,10 +19,10 @@ TaskbarTabs.setStartUrl patches the registry's startUrl.
  4 files changed, 142 insertions(+)
 
 diff --git a/browser/components/taskbartabs/TaskbarTabs.sys.mjs b/browser/components/taskbartabs/TaskbarTabs.sys.mjs
-index aa395b25ed..728c89fbe4 100644
+index d6accedc50..1e2e012392 100644
 --- a/browser/components/taskbartabs/TaskbarTabs.sys.mjs
 +++ b/browser/components/taskbartabs/TaskbarTabs.sys.mjs
-@@ -220,6 +220,33 @@ export const TaskbarTabs = new (class {
+@@ -225,6 +225,33 @@ export const TaskbarTabs = new (class {
      };
    }
  

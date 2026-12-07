@@ -17,7 +17,7 @@ Subject: [PATCH] Menus: no Open in New Window; Open in New Private Tab instead
  10 files changed, 75 insertions(+), 34 deletions(-)
 
 diff --git a/browser/base/content/browser-context.js b/browser/base/content/browser-context.js
-index 2e617f91b9..11f70bca99 100644
+index 66ccc43307..e8956d1211 100644
 --- a/browser/base/content/browser-context.js
 +++ b/browser/base/content/browser-context.js
 @@ -50,7 +50,7 @@ document.addEventListener(
@@ -30,10 +30,10 @@ index 2e617f91b9..11f70bca99 100644
          case "context-openlinksmartwindow":
            gContextMenu.openLinkInSmartWindow();
 diff --git a/browser/base/content/nsContextMenu.sys.mjs b/browser/base/content/nsContextMenu.sys.mjs
-index ce9e92b961..b1214962d0 100644
+index ae8a166493..15b59a29dc 100644
 --- a/browser/base/content/nsContextMenu.sys.mjs
 +++ b/browser/base/content/nsContextMenu.sys.mjs
-@@ -533,7 +533,10 @@ export class nsContextMenu {
+@@ -523,7 +523,10 @@ export class nsContextMenu {
            this.contentData.userContextId
          )
        ) {
@@ -45,7 +45,7 @@ index ce9e92b961..b1214962d0 100644
        }
      }
  
-@@ -547,16 +550,15 @@ export class nsContextMenu {
+@@ -537,16 +540,15 @@ export class nsContextMenu {
        "browser.tabs.splitView.enabled"
      );
      let currentTabInSplitView = !!window.gBrowser?.selectedTab?.splitview;
@@ -71,7 +71,7 @@ index ce9e92b961..b1214962d0 100644
      this.showItem("context-openlinkintab", shouldShow && !inContainer);
      this.showItem("context-openlinkincontainertab", shouldShow && inContainer);
      this.showItem(
-@@ -967,7 +969,7 @@ export class nsContextMenu {
+@@ -966,7 +968,7 @@ export class nsContextMenu {
      // submenu.
      this.showItem("context-showonlythisframe", !this.inSrcdocFrame);
      this.showItem("context-openframeintab", !this.inSrcdocFrame);
@@ -80,7 +80,7 @@ index ce9e92b961..b1214962d0 100644
      this.showItem("context-bookmarkframe", !this.inSrcdocFrame);
      this.showItem("context-printframe", lazy.gPrintEnabled);
      this.showItem("print-frame-sep", lazy.gPrintEnabled);
-@@ -1596,6 +1598,16 @@ export class nsContextMenu {
+@@ -1585,6 +1587,16 @@ export class nsContextMenu {
      );
    }
  
@@ -98,7 +98,7 @@ index ce9e92b961..b1214962d0 100644
    openLinkInSmartWindow() {
      const params = this._getGlobalHistoryOptions();
 diff --git a/browser/components/places/PlacesUIUtils.sys.mjs b/browser/components/places/PlacesUIUtils.sys.mjs
-index 16b4b7bf0e..5418223999 100644
+index 41ce69a8b3..07a2320936 100644
 --- a/browser/components/places/PlacesUIUtils.sys.mjs
 +++ b/browser/components/places/PlacesUIUtils.sys.mjs
 @@ -20,6 +20,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
@@ -109,7 +109,7 @@ index 16b4b7bf0e..5418223999 100644
    PlacesTransactions: "resource://gre/modules/PlacesTransactions.sys.mjs",
    PlacesUtils: "resource://gre/modules/PlacesUtils.sys.mjs",
    PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
-@@ -1409,8 +1410,7 @@ export var PlacesUIUtils = {
+@@ -1435,8 +1436,7 @@ export var PlacesUIUtils = {
        for (let id of [
          "placesContext_open:newtab",
          "placesContext_open:newcontainertab",
@@ -119,7 +119,7 @@ index 16b4b7bf0e..5418223999 100644
        ]) {
          let item = document.getElementById(id);
          item.hidden = this.shouldHideOpenMenuItem(item);
-@@ -1540,6 +1540,26 @@ export var PlacesUIUtils = {
+@@ -1566,6 +1566,26 @@ export var PlacesUIUtils = {
      );
    },
  
@@ -147,10 +147,10 @@ index 16b4b7bf0e..5418223999 100644
      let isManaged =
        !!event.target.parentNode.triggerNode.closest("#managed-bookmarks");
 diff --git a/browser/components/places/content/browserPlacesViews.js b/browser/components/places/content/browserPlacesViews.js
-index 968c6ed81b..b14e3cad67 100644
+index 6bdcf60fba..1b92bc8387 100644
 --- a/browser/components/places/content/browserPlacesViews.js
 +++ b/browser/components/places/content/browserPlacesViews.js
-@@ -2343,6 +2343,7 @@ this.PlacesPanelview = class PlacesPanelview extends PlacesViewBase {
+@@ -2547,6 +2547,7 @@ this.PlacesPanelview = class PlacesPanelview extends PlacesViewBase {
        // placesCmd_open:newcontainertab is not a placesCommand but it
        // is set by PlacesUIUtils.openInContainerTab to close the panel.
        case "placesCmd_open:newcontainertab":
@@ -198,10 +198,10 @@ index b353f722d5..a4cdc10141 100644
            PlacesUIUtils.shareBookmarkFolder();
            break;
 diff --git a/browser/components/urlbar/content/UrlbarView.mjs b/browser/components/urlbar/content/UrlbarView.mjs
-index b6884a52be..88488e6233 100644
+index 7c5127f53a..2a1490bafe 100644
 --- a/browser/components/urlbar/content/UrlbarView.mjs
 +++ b/browser/components/urlbar/content/UrlbarView.mjs
-@@ -4298,16 +4298,7 @@ export class UrlbarView {
+@@ -4307,16 +4307,7 @@ export class UrlbarView {
          l10n: { id: "urlbar-view-context-menu-open-in-container-tab2" },
        });
      }
@@ -245,10 +245,10 @@ index a2e67f97c2..c40439082a 100644
  places-empty-bookmarks-folder =
    .label = (Empty)
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index a717b8cc13..babcf5ca67 100644
+index 6ca16f4757..1a49b2fb0f 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -1675,3 +1675,18 @@ popupnotificationcontent {
+@@ -1791,3 +1791,18 @@ popupnotificationcontent {
  #bookmarksToolbarFolderMenu {
    --menuitem-icon: url("chrome://browser/skin/places/bookmarksToolbar.svg");
  }

@@ -32,7 +32,7 @@ index 25d5ed59e0..5c41c82304 100644
        // Hidden until its results are in, so the bar and the results appear
        // together; the timeout covers a query with nothing to show.
 diff --git a/browser/base/content/browser.js b/browser/base/content/browser.js
-index 94177d2385..a801f6b0c4 100644
+index 36d37456e7..04973adfd9 100644
 --- a/browser/base/content/browser.js
 +++ b/browser/base/content/browser.js
 @@ -1964,12 +1964,43 @@ let gFileMenu = {

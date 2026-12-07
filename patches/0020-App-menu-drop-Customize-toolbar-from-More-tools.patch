@@ -8,7 +8,7 @@ Subject: [PATCH] App menu: drop Customize toolbar from More tools
  1 file changed, 1 insertion(+)
 
 diff --git a/browser/base/content/appmenu-viewcache.inc.xhtml b/browser/base/content/appmenu-viewcache.inc.xhtml
-index b978a5dd3d..526c0345a4 100644
+index f4d86bd78f..e65a349a7d 100644
 --- a/browser/base/content/appmenu-viewcache.inc.xhtml
 +++ b/browser/base/content/appmenu-viewcache.inc.xhtml
 @@ -491,6 +491,7 @@

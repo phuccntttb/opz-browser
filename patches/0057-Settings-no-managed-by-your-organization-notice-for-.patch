@@ -9,10 +9,10 @@ Subject: [PATCH] Settings: no "managed by your organization" notice for Opz's
  1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/browser/components/preferences/preferences.js b/browser/components/preferences/preferences.js
-index 8b3acf475a..ae1a9e4827 100644
+index df1663c5a7..5ca84c09d1 100644
 --- a/browser/components/preferences/preferences.js
 +++ b/browser/components/preferences/preferences.js
-@@ -1171,13 +1171,11 @@ function appendSearchKeywords(aId, keywords) {
+@@ -1199,13 +1199,11 @@ function appendSearchKeywords(aId, keywords) {
    element.setAttribute("searchkeywords", keywords.join(" "));
  }
  

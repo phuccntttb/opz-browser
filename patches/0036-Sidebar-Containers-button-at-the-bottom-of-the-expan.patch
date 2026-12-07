@@ -362,7 +362,7 @@ index a62ea46b32..6c261fe0fa 100644
  % resource usercontext-content %content/usercontext/ contentaccessible=yes
      content/usercontext/briefcase.svg     (content/briefcase.svg)
 diff --git a/browser/components/sidebar/sidebar-main.css b/browser/components/sidebar/sidebar-main.css
-index e5e842e25c..985e1206cf 100644
+index 8888a17a0e..9298518ab4 100644
 --- a/browser/components/sidebar/sidebar-main.css
 +++ b/browser/components/sidebar/sidebar-main.css
 @@ -238,13 +238,25 @@
@@ -418,7 +418,7 @@ index e5e842e25c..985e1206cf 100644
 +  background-image: url("resource://usercontext-content/fence.svg");
 +}
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index 062ac7cbb2..6b06774b58 100644
+index e9349f785c..5541cf1d3d 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
 @@ -55,7 +55,12 @@ export default class SidebarMain extends MozLitElement {
@@ -435,7 +435,7 @@ index 062ac7cbb2..6b06774b58 100644
          true
        );
      }
-@@ -981,19 +986,37 @@ export default class SidebarMain extends MozLitElement {
+@@ -1003,19 +1008,37 @@ export default class SidebarMain extends MozLitElement {
              const label = pinned
                ? "Turn on auto-collapse"
                : "Turn off auto-collapse";

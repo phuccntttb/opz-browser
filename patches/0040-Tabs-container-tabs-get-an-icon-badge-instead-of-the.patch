@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: container tabs get an icon badge instead of the stroke
  1 file changed, 23 insertions(+)
 
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index 3c8851bbe2..26adccd28e 100644
+index 6064fbd603..3dae5a180a 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3606,3 +3606,26 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3731,3 +3731,26 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
      pointer-events: none;
    }
  }

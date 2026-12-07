@@ -12,10 +12,10 @@ Subject: [PATCH] Toolbar: right-click its empty space to keep the hover-only
  4 files changed, 104 insertions(+), 13 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 5a60f8415d..ea31a7ce48 100644
+index b2dc906def..809fdf0bd7 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -652,13 +652,16 @@ document.addEventListener(
+@@ -677,13 +677,16 @@ document.addEventListener(
            CreateContainerTabMenu(event);
            break;
          case "toolbar-context-menu":
@@ -36,7 +36,7 @@ index 5a60f8415d..ea31a7ce48 100644
              break;
            }
            ToolbarContextMenu.onViewToolbarsPopupShowing(
-@@ -779,3 +782,48 @@ document.addEventListener(
+@@ -804,3 +807,48 @@ document.addEventListener(
    },
    { once: true }
  );
@@ -86,10 +86,10 @@ index 5a60f8415d..ea31a7ce48 100644
 +  );
 +}
 diff --git a/browser/locales/en-US/browser/tabbrowser.ftl b/browser/locales/en-US/browser/tabbrowser.ftl
-index 9b3d5d53e9..734e9b3aca 100644
+index 3cd0ad92b3..5c9431b3df 100644
 --- a/browser/locales/en-US/browser/tabbrowser.ftl
 +++ b/browser/locales/en-US/browser/tabbrowser.ftl
-@@ -524,3 +524,9 @@ split-view-menuitem-close-both-tabs =
+@@ -543,3 +543,9 @@ split-view-menuitem-close-both-tabs =
  opz-tab-context-turn-off-auto-collapse =
      .label = Turn off auto-collapse
      .accesskey = T
@@ -100,10 +100,10 @@ index 9b3d5d53e9..734e9b3aca 100644
 +    .label = Show buttons only on hover
 +    .accesskey = h
 diff --git a/browser/themes/shared/toolbarbuttons.css b/browser/themes/shared/toolbarbuttons.css
-index 9f265e8ce8..99e3828127 100644
+index dd67a6e044..e743e052b6 100644
 --- a/browser/themes/shared/toolbarbuttons.css
 +++ b/browser/themes/shared/toolbarbuttons.css
-@@ -829,14 +829,16 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -867,14 +867,16 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
    }
  }
  
@@ -125,7 +125,7 @@ index 9f265e8ce8..99e3828127 100644
      opacity: 0;
      transition: opacity 150ms ease;
    }
-@@ -846,7 +848,9 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -884,7 +886,9 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
    &:has(toolbarbutton[open], toolbarbutton[checked]) {
      & .webextension-browser-action,
      & #unified-extensions-button,
@@ -136,7 +136,7 @@ index 9f265e8ce8..99e3828127 100644
        opacity: 1;
      }
    }
-@@ -879,3 +883,32 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -917,3 +921,32 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
      }
    }
  }
@@ -170,10 +170,10 @@ index 9f265e8ce8..99e3828127 100644
 +  }
 +}
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index acac5a41ab..0d848a0845 100644
+index c486f7aacd..1960071f2a 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1829,11 +1829,13 @@ toolbar[inactive="true"] .urlbar,
+@@ -1859,11 +1859,13 @@ toolbar[inactive="true"] .urlbar,
    }
  }
  
@@ -189,7 +189,7 @@ index acac5a41ab..0d848a0845 100644
    & #identity-box,
    & #page-action-buttons {
      opacity: 0;
-@@ -1841,7 +1843,8 @@ toolbar[inactive="true"] .urlbar,
+@@ -1871,7 +1873,8 @@ toolbar[inactive="true"] .urlbar,
    }
  
    &:hover,
@@ -199,7 +199,7 @@ index acac5a41ab..0d848a0845 100644
      & #identity-box,
      & #page-action-buttons {
        opacity: 1;
-@@ -1850,6 +1853,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1880,6 +1883,7 @@ toolbar[inactive="true"] .urlbar,
  }
  
  :root:not([customizing]) #nav-bar:hover #urlbar {

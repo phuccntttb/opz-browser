@@ -19,7 +19,7 @@ Shown once per profile (opz.welcome.shown) from a BrowserGlue startup idle task,
  create mode 100644 browser/locales/en-US/browser/opzWelcome.ftl
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index d1e5aa5145..704f579a92 100644
+index 427ce1700f..915eadc296 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
 @@ -111,6 +111,7 @@ var gBrowserInit = {
@@ -843,7 +843,7 @@ index 0000000000..84335c4c24
 +  </body>
 +</html>
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index b2b5db6040..858db4cbc3 100644
+index 1583e51907..935597c928 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
 @@ -13,6 +13,9 @@ browser.jar:
@@ -854,13 +854,13 @@ index b2b5db6040..858db4cbc3 100644
 +        content/browser/opz/welcome.mjs               (content/opz/welcome.mjs)
 +        content/browser/opz/welcome.css               (content/opz/welcome.css)
          content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
+         content/browser/logos/firefox-enterprise.svg  (content/logos/firefox-enterprise.svg)
          content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
-         content/browser/logos/monitor.svg             (content/logos/monitor.svg)
 diff --git a/browser/components/BrowserGlue.sys.mjs b/browser/components/BrowserGlue.sys.mjs
-index 59c2edf7d3..f0c9dbb7bb 100644
+index 169d1d5fd8..a65c5bda2d 100644
 --- a/browser/components/BrowserGlue.sys.mjs
 +++ b/browser/components/BrowserGlue.sys.mjs
-@@ -1606,6 +1606,12 @@ BrowserGlue.prototype = {
+@@ -1581,6 +1581,12 @@ BrowserGlue.prototype = {
      }
    },
  

@@ -12,7 +12,7 @@ the app's AppUserModelID (Windows taskbar), like the app's own windows.
  1 file changed, 34 insertions(+)
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index 5c16ea235b..476188baba 100644
+index 10c7a802cb..3102293d16 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
 @@ -190,6 +190,40 @@ var gBrowserInit = {

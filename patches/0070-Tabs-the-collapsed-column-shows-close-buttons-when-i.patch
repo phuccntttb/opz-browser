@@ -10,10 +10,10 @@ Subject: [PATCH] Tabs: the collapsed column shows close buttons when it does
  2 files changed, 15 insertions(+)
 
 diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
-index 17d316f817..1983471150 100644
+index 7dc2fca7e8..ebd933ec9c 100644
 --- a/browser/components/sidebar/browser-sidebar.js
 +++ b/browser/components/sidebar/browser-sidebar.js
-@@ -2879,8 +2879,17 @@ XPCOMUtils.defineLazyPreferenceGetter(
+@@ -2905,8 +2905,17 @@ XPCOMUtils.defineLazyPreferenceGetter(
        // Expand right away if the pointer is already over the column.
        SidebarController._reconcileHoverState();
      }
@@ -32,10 +32,10 @@ index 17d316f817..1983471150 100644
  // Add getters related to the position here, since we will want them
  // available for both startDelayedLoad and init.
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index dd8eaf4048..20aae2289b 100644
+index 177bfb6e68..85b94a34b5 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3664,3 +3664,9 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3789,3 +3789,9 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
      visibility: collapse;
    }
  }

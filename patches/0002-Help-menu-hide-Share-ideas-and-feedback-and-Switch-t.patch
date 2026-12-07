@@ -9,7 +9,7 @@ Subject: [PATCH] Help menu: hide 'Share ideas and feedback' and 'Switch to a
  1 file changed, 4 insertions(+)
 
 diff --git a/browser/base/content/browser-menubar.inc.xhtml b/browser/base/content/browser-menubar.inc.xhtml
-index b36b57dc08..db2d3bd1b6 100644
+index 4c0f4eb017..a6d5b781eb 100644
 --- a/browser/base/content/browser-menubar.inc.xhtml
 +++ b/browser/base/content/browser-menubar.inc.xhtml
 @@ -440,7 +440,9 @@
@@ -31,4 +31,4 @@ index b36b57dc08..db2d3bd1b6 100644
 +                hidden="true"
                  data-l10n-id="menu-help-switch-device"
                  appmenu-data-l10n-id="appmenu-help-switch-device"/>
-       <menuseparator id="aboutSeparator"/>
+ #ifndef XP_MACOSX

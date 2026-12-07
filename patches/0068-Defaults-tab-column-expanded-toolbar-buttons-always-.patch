@@ -9,10 +9,10 @@ Subject: [PATCH] Defaults: tab column expanded, toolbar buttons always shown
  2 files changed, 3 insertions(+), 24 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 453e4de3b4..0eaed42043 100644
+index 1e24c46fa7..4dc82ce4b0 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -792,7 +792,7 @@ const OPZ_ALWAYS_SHOW_PREF = "opz.toolbar.alwaysShowButtons";
+@@ -817,7 +817,7 @@ const OPZ_ALWAYS_SHOW_PREF = "opz.toolbar.alwaysShowButtons";
  function opzSyncAlwaysShowButtons() {
    document.documentElement.toggleAttribute(
      "opz-always-show-buttons",
@@ -21,7 +21,7 @@ index 453e4de3b4..0eaed42043 100644
    );
  }
  opzSyncAlwaysShowButtons();
-@@ -1021,6 +1021,6 @@ function opzUpdateToolbarOptions(popup) {
+@@ -1046,6 +1046,6 @@ function opzUpdateToolbarOptions(popup) {
    }
    item.toggleAttribute(
      "checked",
@@ -30,7 +30,7 @@ index 453e4de3b4..0eaed42043 100644
    );
  }
 diff --git a/browser/components/sidebar/SidebarManager.sys.mjs b/browser/components/sidebar/SidebarManager.sys.mjs
-index 1eb89bfbd1..2d983ac28a 100644
+index bb65bc0c08..64aab9c545 100644
 --- a/browser/components/sidebar/SidebarManager.sys.mjs
 +++ b/browser/components/sidebar/SidebarManager.sys.mjs
 @@ -20,11 +20,7 @@ const VERTICAL_VISIBILITIES = [

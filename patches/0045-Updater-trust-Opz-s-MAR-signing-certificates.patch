@@ -11,7 +11,7 @@ opz-certs is an overlay of <repo>/updates/certs made by scripts/apply.sh.
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/toolkit/mozapps/update/updater/moz.build b/toolkit/mozapps/update/updater/moz.build
-index 1f997ef0ca..339d455cd7 100644
+index ddffad4673..48cd35e71c 100644
 --- a/toolkit/mozapps/update/updater/moz.build
 +++ b/toolkit/mozapps/update/updater/moz.build
 @@ -107,7 +107,14 @@ xpcshell_cert.script = "gen_cert_header.py:create_header"

@@ -35,7 +35,7 @@ Private tabs keep no global history (disableglobalhistory on their browser), are
  create mode 100644 browser/modules/OpzPrivateTabs.sys.mjs
 
 diff --git a/browser/actors/ContentSearchParent.sys.mjs b/browser/actors/ContentSearchParent.sys.mjs
-index 60758375a7..c2a8e73895 100644
+index 4e2920d002..829961a834 100644
 --- a/browser/actors/ContentSearchParent.sys.mjs
 +++ b/browser/actors/ContentSearchParent.sys.mjs
 @@ -14,6 +14,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
@@ -46,7 +46,7 @@ index 60758375a7..c2a8e73895 100644
    PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
    SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
    SearchSuggestionController:
-@@ -323,7 +324,10 @@ export let ContentSearch = {
+@@ -329,7 +330,10 @@ export let ContentSearch = {
        // isBrowserPrivate assumes that the passed-in browser has all the normal
        // properties, which won't be true if the browser has been destroyed.
        // That may be the case here due to the asynchronous nature of messaging.
@@ -59,7 +59,7 @@ index 60758375a7..c2a8e73895 100644
        return false;
      }
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index a483f190e8..5c16ea235b 100644
+index 7e74bd7be6..10c7a802cb 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
 @@ -403,6 +403,8 @@ var gBrowserInit = {
@@ -72,7 +72,7 @@ index a483f190e8..5c16ea235b 100644
        FullPageTranslationsPanel.onLocationChange(gBrowser.selectedBrowser);
      });
 diff --git a/browser/base/content/browser.js b/browser/base/content/browser.js
-index 7ce8e235dd..ba9a601b03 100644
+index 439c7dcfe5..08693a9dba 100644
 --- a/browser/base/content/browser.js
 +++ b/browser/base/content/browser.js
 @@ -55,6 +55,7 @@ ChromeUtils.defineESModuleGetters(this, {
@@ -105,7 +105,7 @@ index fcd68d653e..963e59a5a7 100644
    "PageThumbs",
    "PanelMultiView",
 diff --git a/browser/base/content/nsContextMenu.sys.mjs b/browser/base/content/nsContextMenu.sys.mjs
-index bdf2c9c292..ce9e92b961 100644
+index 243667f0e1..ae8a166493 100644
 --- a/browser/base/content/nsContextMenu.sys.mjs
 +++ b/browser/base/content/nsContextMenu.sys.mjs
 @@ -5,6 +5,7 @@
@@ -115,8 +115,8 @@ index bdf2c9c292..ce9e92b961 100644
 +  OpzPrivateTabs: "resource:///modules/OpzPrivateTabs.sys.mjs",
    AIWindow:
      "moz-src:///browser/components/aiwindow/ui/modules/AIWindow.sys.mjs",
-   BrowserSearchTelemetry:
-@@ -526,6 +527,14 @@ export class nsContextMenu {
+   AIWindowMenu:
+@@ -516,6 +517,14 @@ export class nsContextMenu {
            containerName: label,
          }
        );
@@ -132,7 +132,7 @@ index bdf2c9c292..ce9e92b961 100644
  
      var shouldShow =
 diff --git a/browser/components/search/content/searchbar.js b/browser/components/search/content/searchbar.js
-index bebd239f31..55e76b6041 100644
+index b819df2f75..8a3d65b6d6 100644
 --- a/browser/components/search/content/searchbar.js
 +++ b/browser/components/search/content/searchbar.js
 @@ -392,6 +392,10 @@
@@ -147,18 +147,18 @@ index bebd239f31..55e76b6041 100644
          aData.length <=
            lazy.SearchSuggestionController.SEARCH_HISTORY_MAX_VALUE_LENGTH
 diff --git a/browser/components/sessionstore/SessionSaver.sys.mjs b/browser/components/sessionstore/SessionSaver.sys.mjs
-index 1b99e50731..b04b99ce90 100644
+index 325bd818bd..50746f1231 100644
 --- a/browser/components/sessionstore/SessionSaver.sys.mjs
 +++ b/browser/components/sessionstore/SessionSaver.sys.mjs
-@@ -12,6 +12,7 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
- import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
+@@ -34,6 +34,7 @@ const PREF_INTERVAL_IDLE = "browser.sessionstore.interval.idle";
+ const PREF_IDLE_DELAY = "browser.sessionstore.idleDelay";
  
  const lazy = XPCOMUtils.declareLazy({
 +  OpzPrivateTabs: "resource:///modules/OpzPrivateTabs.sys.mjs",
    PrivacyFilter: "resource://gre/modules/sessionstore/PrivacyFilter.sys.mjs",
    PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
    RunState: "moz-src:///browser/components/sessionstore/RunState.sys.mjs",
-@@ -261,6 +262,8 @@ var SessionSaverInternal = {
+@@ -250,6 +251,8 @@ class _SessionSaver {
      let timerId = Glean.sessionRestore.collectData.start();
      let state = lazy.SessionStore.getCurrentState(forceUpdateAllWindows);
      lazy.PrivacyFilter.filterPrivateWindowsAndTabs(state);
@@ -168,10 +168,10 @@ index 1b99e50731..b04b99ce90 100644
      // Make sure we only write worth saving tabs to disk.
      lazy.SessionStore.keepOnlyWorthSavingTabs(state);
 diff --git a/browser/components/sessionstore/SessionStore.sys.mjs b/browser/components/sessionstore/SessionStore.sys.mjs
-index d2675e046a..263e2921fd 100644
+index cbcda3f62a..6aa1a5c7a2 100644
 --- a/browser/components/sessionstore/SessionStore.sys.mjs
 +++ b/browser/components/sessionstore/SessionStore.sys.mjs
-@@ -327,6 +327,7 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
+@@ -331,6 +331,7 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
  import { GlobalState } from "moz-src:///browser/components/sessionstore/GlobalState.sys.mjs";
  
  const lazy = XPCOMUtils.declareLazy({
@@ -179,7 +179,7 @@ index d2675e046a..263e2921fd 100644
    AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
    NimbusFeatures: "resource://nimbus/ExperimentAPI.sys.mjs",
    AIWindow:
-@@ -2246,6 +2247,8 @@ class _SessionStore {
+@@ -2295,6 +2296,8 @@ class _SessionStore {
  
          let savedState = this.getCurrentState(true);
          lazy.PrivacyFilter.filterPrivateWindowsAndTabs(savedState);
@@ -188,7 +188,7 @@ index d2675e046a..263e2921fd 100644
          LastSession.setState(savedState);
          this.#restoreWithoutRestart = true;
        }
-@@ -2371,6 +2374,8 @@ class _SessionStore {
+@@ -2428,6 +2431,8 @@ class _SessionStore {
     *        a window flush).
     */
    #maybeSaveClosedWindow(winData, isLastWindow) {
@@ -197,7 +197,7 @@ index d2675e046a..263e2921fd 100644
      // Make sure SessionStore is still running, and make sure that we
      // haven't chosen to forget this window.
      if (
-@@ -7729,7 +7734,8 @@ class _SessionStore {
+@@ -7833,7 +7838,8 @@ class _SessionStore {
      ) {
        return null;
      }
@@ -207,7 +207,7 @@ index d2675e046a..263e2921fd 100644
      try {
        if (typeof inner == "string") {
          inner = JSON.parse(inner);
-@@ -7818,6 +7824,10 @@ class _SessionStore {
+@@ -7922,6 +7928,10 @@ class _SessionStore {
     *          Whether the tab state is worth saving
     */
    #shouldSaveTabState(aTabState) {
@@ -219,7 +219,7 @@ index d2675e046a..263e2921fd 100644
      // session history, and no userTypedValue, then we don't actually want to
      // store this tab's data.
 diff --git a/browser/components/tabbrowser/Tabbrowser.sys.mjs b/browser/components/tabbrowser/Tabbrowser.sys.mjs
-index 430e1137a1..1bb6975ae7 100644
+index 1350f780c6..ab22325814 100644
 --- a/browser/components/tabbrowser/Tabbrowser.sys.mjs
 +++ b/browser/components/tabbrowser/Tabbrowser.sys.mjs
 @@ -6,6 +6,7 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
@@ -230,7 +230,7 @@ index 430e1137a1..1bb6975ae7 100644
    AIWindow:
      "moz-src:///browser/components/aiwindow/ui/modules/AIWindow.sys.mjs",
    allowTransparentBrowser: {
-@@ -3187,6 +3188,8 @@ export class Tabbrowser {
+@@ -3205,6 +3206,8 @@ export class Tabbrowser {
  
      if (userContextId) {
        b.setAttribute("usercontextid", userContextId);
@@ -240,10 +240,10 @@ index 430e1137a1..1bb6975ae7 100644
  
      if (remoteType) {
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index be3252ae5f..2c8588c2e8 100644
+index 068b070c96..c4a82325e5 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -499,6 +499,8 @@ var TabContextMenu = {
+@@ -529,6 +529,8 @@ var TabContextMenu = {
        aPopupMenu.triggerNode &&
        (aPopupMenu.triggerNode.tab || aPopupMenu.triggerNode.closest("tab"));
      this.contextTab = triggerTab || gBrowser.selectedTab;
@@ -253,18 +253,18 @@ index be3252ae5f..2c8588c2e8 100644
      aPopupMenu.addEventListener("popuphidden", this);
  
 diff --git a/browser/components/urlbar/UrlbarParentController.sys.mjs b/browser/components/urlbar/UrlbarParentController.sys.mjs
-index 7be7375183..df998e9522 100644
+index b53c11464f..b0115862f1 100644
 --- a/browser/components/urlbar/UrlbarParentController.sys.mjs
 +++ b/browser/components/urlbar/UrlbarParentController.sys.mjs
-@@ -19,6 +19,7 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
- const lazy = {};
+@@ -17,6 +17,7 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
+  */
  
- ChromeUtils.defineESModuleGetters(lazy, {
+ const lazy = XPCOMUtils.declareLazy({
 +  OpzPrivateTabs: "resource:///modules/OpzPrivateTabs.sys.mjs",
    AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
    AppProvidedConfigEngine:
      "moz-src:///toolkit/components/search/ConfigSearchEngine.sys.mjs",
-@@ -673,7 +674,10 @@ export class UrlbarParentController {
+@@ -644,7 +645,10 @@ export class UrlbarParentController {
      let engine = lazy.SearchService.getEngineById(engineId);
      if (engine) {
        lazy.UrlbarUtils.addToFormHistory(
@@ -276,7 +276,7 @@ index 7be7375183..df998e9522 100644
          query,
          engine.name
        ).catch(console.error);
-@@ -1191,7 +1195,11 @@ export class UrlbarParentController {
+@@ -1252,7 +1256,11 @@ export class UrlbarParentController {
     *   the navigation right after.
     */
    addToInputHistory(url, input, { whenReady = false } = {}) {
@@ -290,7 +290,7 @@ index 7be7375183..df998e9522 100644
      }
      let promise = whenReady
 diff --git a/browser/components/urlbar/content/UrlbarChildController.mjs b/browser/components/urlbar/content/UrlbarChildController.mjs
-index bca976567f..31433add67 100644
+index 86c74ed7bc..3f988c434d 100644
 --- a/browser/components/urlbar/content/UrlbarChildController.mjs
 +++ b/browser/components/urlbar/content/UrlbarChildController.mjs
 @@ -838,6 +838,8 @@ export class UrlbarChildController {
@@ -299,7 +299,7 @@ index bca976567f..31433add67 100644
        reuseEmpty &&
 +      // Opz: a private pick never goes into an empty normal tab.
 +      !this.#input.opzPrivateUserContextId &&
-       this.window.gBrowser?.selectedTab.isEmpty
+       this.#input.browserWindow?.gBrowser?.selectedTab.isEmpty
      ) {
        where = "current";
 diff --git a/browser/locales/en-US/browser/opzPrivateTabs.ftl b/browser/locales/en-US/browser/opzPrivateTabs.ftl
@@ -885,10 +885,10 @@ index 66306f218d..bb2ea0bf02 100644
      "PermissionPromptTargeting.sys.mjs",
      "PermissionUI.sys.mjs",
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index 4508084ee9..3c8851bbe2 100644
+index ba9b80e057..6064fbd603 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3547,3 +3547,62 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3672,3 +3672,62 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
    white-space: nowrap;
    width: 100%;
  }
@@ -987,7 +987,7 @@ index df76b97d4d..86937fada9 100644
          this._log.trace("Ignoring tab event from private browsing.");
          return;
 diff --git a/toolkit/components/downloads/DownloadHistory.sys.mjs b/toolkit/components/downloads/DownloadHistory.sys.mjs
-index 30c9959a56..ad0ab458b9 100644
+index ad33d99642..04641c8348 100644
 --- a/toolkit/components/downloads/DownloadHistory.sys.mjs
 +++ b/toolkit/components/downloads/DownloadHistory.sys.mjs
 @@ -17,6 +17,7 @@ import { DownloadError } from "resource://gre/modules/DownloadCore.sys.mjs";
@@ -1028,7 +1028,7 @@ index 30c9959a56..ad0ab458b9 100644
      }
      const sourceUrl = getHistorySourceUrl(download);
 diff --git a/toolkit/components/downloads/DownloadIntegration.sys.mjs b/toolkit/components/downloads/DownloadIntegration.sys.mjs
-index bf4595f0dd..4f3d000bd4 100644
+index 3bc1fec6f3..13a3fe15de 100644
 --- a/toolkit/components/downloads/DownloadIntegration.sys.mjs
 +++ b/toolkit/components/downloads/DownloadIntegration.sys.mjs
 @@ -16,6 +16,7 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
@@ -1039,7 +1039,7 @@ index bf4595f0dd..4f3d000bd4 100644
    AsyncShutdown: "resource://gre/modules/AsyncShutdown.sys.mjs",
    ContentAnalysisUtils: "resource://gre/modules/ContentAnalysisUtils.sys.mjs",
    DeferredTask: "resource://gre/modules/DeferredTask.sys.mjs",
-@@ -245,6 +246,12 @@ export var DownloadIntegration = {
+@@ -252,6 +253,12 @@ export var DownloadIntegration = {
     * @return True to save the download, false otherwise.
     */
    shouldPersistDownload(aDownload) {
@@ -1080,7 +1080,7 @@ index b3d67d689b..4f2ff49b0a 100644
      const changes = entries
        .filter(entry => lazy.FormHistory.isAllowedEntry(entry.name, entry.value))
 diff --git a/toolkit/components/thumbnails/PageThumbs.sys.mjs b/toolkit/components/thumbnails/PageThumbs.sys.mjs
-index eb95016608..cbb3d534e6 100644
+index e552492527..108da77269 100644
 --- a/toolkit/components/thumbnails/PageThumbs.sys.mjs
 +++ b/toolkit/components/thumbnails/PageThumbs.sys.mjs
 @@ -259,6 +259,10 @@ export var PageThumbs = {

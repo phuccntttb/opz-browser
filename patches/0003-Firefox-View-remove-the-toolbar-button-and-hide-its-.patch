@@ -11,7 +11,7 @@ Subject: [PATCH] Firefox View: remove the toolbar button and hide its menu
  3 files changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/browser/base/content/browser-menubar.inc.xhtml b/browser/base/content/browser-menubar.inc.xhtml
-index db2d3bd1b6..4576140416 100644
+index a6d5b781eb..a7d141c83a 100644
 --- a/browser/base/content/browser-menubar.inc.xhtml
 +++ b/browser/base/content/browser-menubar.inc.xhtml
 @@ -381,7 +381,9 @@
@@ -25,10 +25,10 @@ index db2d3bd1b6..4576140416 100644
        <menuitem id="menu_editPDF"
                  command="cmd_editPDF" data-l10n-id="menu-tools-edit-pdf"/>
 diff --git a/browser/components/customizableui/CustomizableWidgets.sys.mjs b/browser/components/customizableui/CustomizableWidgets.sys.mjs
-index 488c6036dd..b0b752236a 100644
+index 3df47e9121..db2222b2d3 100644
 --- a/browser/components/customizableui/CustomizableWidgets.sys.mjs
 +++ b/browser/components/customizableui/CustomizableWidgets.sys.mjs
-@@ -820,14 +820,8 @@ if (Services.prefs.getBoolPref("browser.tabs.groups.alternateMenu", false)) {
+@@ -1125,14 +1125,8 @@ if (Services.prefs.getBoolPref("browser.toolbars.tab-groups.enabled", false)) {
    });
  }
  
@@ -46,13 +46,13 @@ index 488c6036dd..b0b752236a 100644
  if (Services.prefs.getBoolPref("browser.mini-window.enabled", false)) {
    CustomizableWidgets.push({
 diff --git a/browser/components/tabbrowser/content/browser-allTabsMenu.inc.xhtml b/browser/components/tabbrowser/content/browser-allTabsMenu.inc.xhtml
-index 99098c976a..4df42990d4 100644
+index 9a07481b87..7f07d5ce57 100644
 --- a/browser/components/tabbrowser/content/browser-allTabsMenu.inc.xhtml
 +++ b/browser/components/tabbrowser/content/browser-allTabsMenu.inc.xhtml
-@@ -30,9 +30,11 @@
-         <vbox id="allTabsMenu-dropIndicator" collapsed="true"/>
-       </vbox>
-       <vbox id="allTabsMenu-allTabsView-tabs" class="panel-subview-body"/>
+@@ -35,9 +35,11 @@
+             class="panel-subview-body"
+             role="group"
+             aria-labelledby="allTabsMenu-currentWindowHeader"/>
 -      <toolbarseparator/>
 +      <!-- Opz: Firefox View is hidden. -->
 +      <toolbarseparator hidden="true"/>

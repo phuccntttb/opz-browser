@@ -10,11 +10,11 @@ Subject: [PATCH] URL bar: a right click opens only the menu, the bar and its
  2 files changed, 18 insertions(+), 7 deletions(-)
 
 diff --git a/browser/components/urlbar/content/UrlbarInputBase.mjs b/browser/components/urlbar/content/UrlbarInputBase.mjs
-index 7062255b05..fe763d41b4 100644
+index fd3e7d3f25..e67e02781c 100644
 --- a/browser/components/urlbar/content/UrlbarInputBase.mjs
 +++ b/browser/components/urlbar/content/UrlbarInputBase.mjs
-@@ -4546,6 +4546,8 @@ ${
-         pasteAndGo.setAttribute("label", label);
+@@ -4578,6 +4578,8 @@ ${
+         pasteAndGo.id = "paste-and-go";
          pasteAndGo.setAttribute("anonid", "paste-and-go");
          pasteAndGo.addEventListener("command", () => {
 +          // Opz: closed here rather than when the menu opens (see onShowing).
@@ -22,10 +22,10 @@ index 7062255b05..fe763d41b4 100644
            this._suppressStartQuery = true;
  
            this.select();
-@@ -4561,10 +4563,10 @@ ${
+@@ -4593,10 +4595,10 @@ ${
          return fragment;
        },
-       onShowing: (input, [pasteAndGo]) => {
+       onShowing: async (input, [pasteAndGo]) => {
 -        // Close the results pane, because paste and go doesn't want a result
 -        // selection. This has to happen before the menu opens: hiding the
 -        // popover once it's open keeps it from showing (bug 2037468).
@@ -37,7 +37,7 @@ index 7062255b05..fe763d41b4 100644
  
          // The edit context menu is shared with other inputs in chrome, and
          // only the items we add here conflict, so mark it for this opening
-@@ -5238,6 +5240,7 @@ ${
+@@ -5277,6 +5279,7 @@ ${
      this._handoffSession = undefined;
      this._isHandoffSession = false;
      this.removeAttribute("focused");
@@ -45,7 +45,7 @@ index 7062255b05..fe763d41b4 100644
      // Reset this, so that it doesn't cause issues with different tests
      // when they focus and select the address bar.
      this.#preventClickSelectsAll = false;
-@@ -5466,6 +5469,13 @@ ${
+@@ -5505,6 +5508,13 @@ ${
            break;
          }
  
@@ -60,10 +60,10 @@ index 7062255b05..fe763d41b4 100644
          this.#preventClickSelectsAll = this.focused;
  
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index b94bebc45b..172202a397 100644
+index 5044fdc1fd..12c4f8ab1c 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1651,7 +1651,8 @@ toolbar[inactive="true"] .urlbar,
+@@ -1681,7 +1681,8 @@ toolbar[inactive="true"] .urlbar,
   * only as wide as the address it shows plus its buttons, instead of filling
   * the toolbar, sits in the middle of it and has no background. It grows back to the full width
   * as soon as it is focused, so typing and the results list keep their room. */
@@ -73,7 +73,7 @@ index b94bebc45b..172202a397 100644
    flex: 0 1 auto;
    margin-inline: auto;
  
-@@ -1720,7 +1721,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1750,7 +1751,7 @@ toolbar[inactive="true"] .urlbar,
   * card, with its results under it, over a dimmed window. Clicks on the dimmed
   * area go through to what is under it, which blurs the bar and closes it. */
  :root:not([customizing]) {
@@ -82,7 +82,7 @@ index b94bebc45b..172202a397 100644
      --urlbar-height: 44px;
      --urlbar-background-overhang-open: 8px;
      /* These are worked out on :root from the values there, so they are
-@@ -1756,7 +1757,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1786,7 +1787,7 @@ toolbar[inactive="true"] .urlbar,
      }
    }
  

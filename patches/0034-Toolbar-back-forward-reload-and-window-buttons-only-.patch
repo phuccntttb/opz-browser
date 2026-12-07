@@ -9,10 +9,10 @@ Subject: [PATCH] Toolbar: back/forward/reload and window buttons only show
  1 file changed, 28 insertions(+)
 
 diff --git a/browser/themes/shared/toolbarbuttons.css b/browser/themes/shared/toolbarbuttons.css
-index 512decc79a..9f265e8ce8 100644
+index 1dea63007f..dd67a6e044 100644
 --- a/browser/themes/shared/toolbarbuttons.css
 +++ b/browser/themes/shared/toolbarbuttons.css
-@@ -851,3 +851,31 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -889,3 +889,31 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
      }
    }
  }

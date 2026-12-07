@@ -15,10 +15,10 @@ offset (main-popupset.js), so the gradient runs on across it.
  2 files changed, 39 insertions(+)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index cc90708252..136d119baf 100644
+index 07267935a8..34c8402c3c 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -871,6 +871,27 @@ window.addEventListener(
+@@ -896,6 +896,27 @@ window.addEventListener(
      new ResizeObserver(update).observe(tabbox);
      window.addEventListener("resize", update);
  
@@ -47,10 +47,10 @@ index cc90708252..136d119baf 100644
      // would become the containing block of the idle address bar, which is
      // fixed to the middle of the window (urlbar.css).
 diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
-index 1efaf7aad8..15877cb7ea 100644
+index 432bd0ac01..cee38cab6d 100644
 --- a/browser/themes/shared/sidebar.css
 +++ b/browser/themes/shared/sidebar.css
-@@ -582,3 +582,21 @@ sidebar-main,
+@@ -872,3 +872,21 @@ menuseparator + #sidebar-extensions-separator {
      display: none;
    }
  }

@@ -10,7 +10,7 @@ Subject: [PATCH] URL bar: the open card stays while a panel opened from its
  2 files changed, 23 insertions(+), 10 deletions(-)
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index efb04e99f0..a483f190e8 100644
+index 2c1a8a889f..7e74bd7be6 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
 @@ -419,13 +419,26 @@ var gBrowserInit = {
@@ -44,10 +44,10 @@ index efb04e99f0..a483f190e8 100644
          }
          if (
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 12de631dfd..bbaa98972f 100644
+index 607d47bc78..b2d1429acb 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1652,7 +1652,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1682,7 +1682,7 @@ toolbar[inactive="true"] .urlbar,
   * the toolbar, sits in the middle of it and has no background. It grows back to the full width
   * as soon as it is focused, so typing and the results list keep their room. */
  /* [context-focus]: focused only by a right click, for the context menu. */
@@ -56,7 +56,7 @@ index 12de631dfd..bbaa98972f 100644
    flex: 0 1 auto;
    margin-inline: auto;
  
-@@ -1721,7 +1721,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1751,7 +1751,7 @@ toolbar[inactive="true"] .urlbar,
   * card, with its results under it, over a dimmed window. Clicks on the dimmed
   * area go through to what is under it, which blurs the bar and closes it. */
  :root:not([customizing]) {
@@ -65,7 +65,7 @@ index 12de631dfd..bbaa98972f 100644
      --urlbar-height: 44px;
      --urlbar-background-overhang-open: 8px;
      /* These are worked out on :root from the values there, so they are
-@@ -1757,7 +1757,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1787,7 +1787,7 @@ toolbar[inactive="true"] .urlbar,
      }
    }
  
@@ -74,7 +74,7 @@ index 12de631dfd..bbaa98972f 100644
      z-index: 10;
  
      /* The bar's own shadow dims the window, so it paints under the bar and
-@@ -1779,7 +1779,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1809,7 +1809,7 @@ toolbar[inactive="true"] .urlbar,
    display: none;
  }
  
@@ -83,7 +83,7 @@ index 12de631dfd..bbaa98972f 100644
    display: block;
    position: fixed;
    inset: 0;
-@@ -1792,7 +1792,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1822,7 +1822,7 @@ toolbar[inactive="true"] .urlbar,
    transition: filter 180ms ease-out;
  }
  
@@ -92,7 +92,7 @@ index 12de631dfd..bbaa98972f 100644
    filter: blur(10px);
  }
  
-@@ -1805,7 +1805,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1835,7 +1835,7 @@ toolbar[inactive="true"] .urlbar,
  /* The card, its dimming shadow and its results fade in. While a New Tab waits
   * for its results the card is hidden and has no animation, which starts when
   * it is shown. */
@@ -101,7 +101,7 @@ index 12de631dfd..bbaa98972f 100644
    animation: opz-urlbar-in 180ms ease-out;
  
    @media (prefers-reduced-motion) {
-@@ -1833,7 +1833,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1863,7 +1863,7 @@ toolbar[inactive="true"] .urlbar,
   * information / permissions on the left, page actions on the right) are
   * invisible until the pointer is over the toolbar. They keep their place, so nothing
   * shifts when they appear. Once the bar is in use they are always shown. */

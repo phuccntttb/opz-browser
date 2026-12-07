@@ -891,7 +891,7 @@ index 0000000000..a455aaeb1d
 +  </body>
 +</html>
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index 858db4cbc3..9881c7b0b1 100644
+index 935597c928..adc653159a 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
 @@ -16,6 +16,9 @@ browser.jar:
@@ -902,10 +902,10 @@ index 858db4cbc3..9881c7b0b1 100644
 +        content/browser/opz/settings.mjs              (content/opz/settings.mjs)
 +        content/browser/opz/settings.css              (content/opz/settings.css)
          content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
+         content/browser/logos/firefox-enterprise.svg  (content/logos/firefox-enterprise.svg)
          content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
-         content/browser/logos/monitor.svg             (content/logos/monitor.svg)
 diff --git a/browser/components/about/AboutRedirector.cpp b/browser/components/about/AboutRedirector.cpp
-index 09da0b67b9..df3666a928 100644
+index 2f6517d7a8..0ac8612b4a 100644
 --- a/browser/components/about/AboutRedirector.cpp
 +++ b/browser/components/about/AboutRedirector.cpp
 @@ -133,7 +133,7 @@ static const RedirEntry kRedirMap[] = {

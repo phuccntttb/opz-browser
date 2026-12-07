@@ -9,10 +9,10 @@ Subject: [PATCH] Toolbar: no right-click toolbar menu (extension buttons keep
  1 file changed, 9 insertions(+)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index e06d8cccd5..5a60f8415d 100644
+index 3df9dea14d..b2dc906def 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -652,6 +652,15 @@ document.addEventListener(
+@@ -677,6 +677,15 @@ document.addEventListener(
            CreateContainerTabMenu(event);
            break;
          case "toolbar-context-menu":

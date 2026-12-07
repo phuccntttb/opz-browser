@@ -36,6 +36,21 @@ Ví dụ nâng từ 159.0.1 lên 159.0.2 (hoặc 160.0):
 
    Chạy lại `apply.sh` ở bước cuối để dựng nhánh sạch từ `patches/` mới và gắn overlay branding.
 
+   **Khi nhảy nhiều bản (vd. 159 → 161), nhiều patch xung đột và `git am --3way` báo
+   "repository lacks the necessary blob"**: clone nông không có blob trung gian của các patch
+   xếp chồng nhau. Cách làm:
+
+   ```bash
+   cd engine
+   git am --quit                                   # giữ lại các patch đã áp
+   git fetch --depth 1 origin tag FIREFOX_<bản cũ>_RELEASE
+   git checkout -B opz-old FIREFOX_<bản cũ>_RELEASE && git am ../patches/*.patch
+   git checkout opz                                # nhánh đang áp dở trên bản mới
+   git cherry-pick opz-old~<số patch còn lại>..opz-old   # merge 3 chiều có đủ base
+   ```
+
+   Giải xung đột từng patch, `git cherry-pick --continue`, rồi `export-patches.sh` và `apply.sh`.
+
 5. **Build và đóng gói:** `scripts/build.sh` (tải artifact của tag mới, ~2 phút),
    rồi `scripts/package.sh`.
 6. **Chạy [checklist](checklist.md).** Bản mới có thể thêm pref, policy hoặc

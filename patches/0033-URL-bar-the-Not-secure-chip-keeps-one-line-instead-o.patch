@@ -9,10 +9,10 @@ Subject: [PATCH] URL bar: the Not secure chip keeps one line instead of
  1 file changed, 13 insertions(+)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index fbcb88f033..e8429fbc4c 100644
+index 3d203249dd..7242772371 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1855,3 +1855,16 @@ toolbar[inactive="true"] .urlbar,
+@@ -1885,3 +1885,16 @@ toolbar[inactive="true"] .urlbar,
      opacity: 1;
    }
  }

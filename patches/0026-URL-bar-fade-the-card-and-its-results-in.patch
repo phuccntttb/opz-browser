@@ -8,10 +8,10 @@ Subject: [PATCH] URL bar: fade the card and its results in
  1 file changed, 30 insertions(+), 2 deletions(-)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 5e4ba2d28d..066bab0721 100644
+index 5bc2d1fab2..8436755583 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1787,7 +1787,35 @@ toolbar[inactive="true"] .urlbar,
+@@ -1817,7 +1817,35 @@ toolbar[inactive="true"] .urlbar,
    -moz-window-dragging: no-drag;
  }
  

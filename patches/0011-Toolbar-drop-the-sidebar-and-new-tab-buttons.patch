@@ -8,10 +8,10 @@ Subject: [PATCH] Toolbar: drop the sidebar and new tab buttons
  1 file changed, 39 insertions(+), 1 deletion(-)
 
 diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
-index 6875e44139..0327af4b82 100644
+index 312f18ba90..4a2ca6bd50 100644
 --- a/browser/components/customizableui/CustomizableUI.sys.mjs
 +++ b/browser/components/customizableui/CustomizableUI.sys.mjs
-@@ -73,6 +73,13 @@ var kVersion = 28;
+@@ -67,6 +67,13 @@ var kVersion = 28;
  // Opz: set once the "List all tabs" button was taken out of a profile.
  const kPrefOpzAllTabsButtonRemoved =
    "opz.customizableui.allTabsButtonRemovedV2";
@@ -25,7 +25,7 @@ index 6875e44139..0327af4b82 100644
  
  /**
   * Buttons removed from built-ins by version they were removed. kVersion must be
-@@ -362,7 +369,8 @@ var CustomizableUIInternal = {
+@@ -363,7 +370,8 @@ var CustomizableUIInternal = {
      );
  
      let navbarPlacements = [
@@ -35,7 +35,7 @@ index 6875e44139..0327af4b82 100644
        "back-button",
        "forward-button",
        "stop-reload-button",
-@@ -534,11 +542,19 @@ var CustomizableUIInternal = {
+@@ -536,11 +544,19 @@ var CustomizableUIInternal = {
     */
    // eslint-disable-next-line complexity
    updateForNewVersion() {
@@ -55,7 +55,7 @@ index 6875e44139..0327af4b82 100644
        // Flip all the prefs so we don't try to re-introduce later:
        for (let [, widget] of gPalette) {
          if (widget.defaultArea && widget._introducedInVersion === "pref") {
-@@ -1081,6 +1097,28 @@ var CustomizableUIInternal = {
+@@ -1083,6 +1099,28 @@ var CustomizableUIInternal = {
        }
        Services.prefs.setBoolPref(kPrefOpzAllTabsButtonRemoved, true);
      }
