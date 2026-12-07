@@ -20,16 +20,16 @@ synced; the order of containers is not synced.
  create mode 100644 browser/modules/OpzContainerSync.sys.mjs
 
 diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
-index 42e3bd8379..f1907ed760 100644
+index 010e84aa2a..763b45c0a9 100644
 --- a/browser/components/BrowserComponents.manifest
 +++ b/browser/components/BrowserComponents.manifest
-@@ -198,6 +198,7 @@ category browser-first-window-ready resource://gre/modules/SandboxUtils.sys.mjs
+@@ -199,6 +199,7 @@ category browser-first-window-ready resource://gre/modules/SandboxUtils.sys.mjs
  category browser-idle-startup moz-src:///browser/components/places/PlacesUIUtils.sys.mjs PlacesUIUtils.unblockToolbars
  category browser-idle-startup resource:///modules/BuiltInThemes.sys.mjs BuiltInThemes.ensureBuiltInThemes
  category browser-idle-startup resource://gre/modules/RFPHelper.sys.mjs RFPHelper.init
 +category browser-idle-startup resource:///modules/OpzContainerSync.sys.mjs OpzContainerSync.init
  category browser-idle-startup resource://gre/modules/Blocklist.sys.mjs Blocklist.loadBlocklistAsync
- category browser-idle-startup resource://gre/modules/psm/RemoteSecuritySettings.sys.mjs RemoteSecuritySettings.init
+ category browser-idle-startup moz-src:///security/manager/ssl/RemoteSecuritySettings.sys.mjs RemoteSecuritySettings.init
  category browser-idle-startup moz-src:///browser/components/tabbrowser/TabUnloader.sys.mjs TabUnloader.init
 diff --git a/browser/modules/OpzContainerSync.sys.mjs b/browser/modules/OpzContainerSync.sys.mjs
 new file mode 100644

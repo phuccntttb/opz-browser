@@ -16,10 +16,10 @@ spacers, like the main window.
  4 files changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
-index 0f4b2915ad..5332911c32 100644
+index aa07213392..6f2ca98dad 100644
 --- a/browser/app/profile/firefox.js
 +++ b/browser/app/profile/firefox.js
-@@ -391,7 +391,7 @@ pref("browser.warnOnQuit", true);
+@@ -394,7 +394,7 @@ pref("browser.warnOnQuit", true);
  
  pref("browser.overlink-delay", 80);
  
@@ -29,10 +29,10 @@ index 0f4b2915ad..5332911c32 100644
  #else
    pref("browser.taskbarTabs.enabled", false);
 diff --git a/browser/components/shell/ShellService.sys.mjs b/browser/components/shell/ShellService.sys.mjs
-index e6b3089bd1..073fb3200a 100644
+index dfd18678e9..5d25844e43 100644
 --- a/browser/components/shell/ShellService.sys.mjs
 +++ b/browser/components/shell/ShellService.sys.mjs
-@@ -1131,6 +1131,8 @@ let ShellServiceInternal = {
+@@ -1145,6 +1145,8 @@ let ShellServiceInternal = {
      ini.setString("Desktop Entry", "Version", "1.5");
      ini.setString("Desktop Entry", "Name", title);
      ini.setString("Desktop Entry", "Icon", iconPath);
@@ -41,7 +41,7 @@ index e6b3089bd1..073fb3200a 100644
  
      // All desktop files made with this must run the Firefox executable.
      argv.unshift(await ShellService._findStartupCommand());
-@@ -1196,6 +1198,13 @@ let ShellServiceInternal = {
+@@ -1210,6 +1212,13 @@ let ShellServiceInternal = {
     * browser.
     */
    async _findStartupCommand() {
@@ -68,7 +68,7 @@ index 72ad9b6cde..ae51b4c608 100644
 +  return name || aUri.host;
  }
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index babcf5ca67..368c691115 100644
+index 1a49b2fb0f..b223cc143c 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
 @@ -466,6 +466,11 @@ body {

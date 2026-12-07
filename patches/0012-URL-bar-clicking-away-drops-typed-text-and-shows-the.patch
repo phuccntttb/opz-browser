@@ -5,14 +5,14 @@ Subject: [PATCH] URL bar: clicking away drops typed text and shows the page
  address again
 
 ---
- .../urlbar/content/UrlbarInputBase.mjs        | 57 ++++++++++++-------
- 1 file changed, 38 insertions(+), 19 deletions(-)
+ .../urlbar/content/UrlbarInputBase.mjs        | 59 ++++++++++++-------
+ 1 file changed, 39 insertions(+), 20 deletions(-)
 
 diff --git a/browser/components/urlbar/content/UrlbarInputBase.mjs b/browser/components/urlbar/content/UrlbarInputBase.mjs
-index 9bf6ad33a0..7062255b05 100644
+index 809e28e2e9..fd3e7d3f25 100644
 --- a/browser/components/urlbar/content/UrlbarInputBase.mjs
 +++ b/browser/components/urlbar/content/UrlbarInputBase.mjs
-@@ -318,6 +318,7 @@ ${
+@@ -315,6 +315,7 @@ ${
    // Bumped on each input-driven search; a deferred-Enter snapshots it so its
    // async keyup can tell whether a fresh search has started since.
    #inputEpoch = 0;
@@ -20,7 +20,7 @@ index 9bf6ad33a0..7062255b05 100644
  
    valueIsTyped = false;
  
-@@ -4277,25 +4278,30 @@ ${
+@@ -4315,26 +4316,31 @@ ${
      // Notify about the start of navigation.
      this.#notifyStartNavigation(resultDetails);
  
@@ -30,6 +30,7 @@ index 9bf6ad33a0..7062255b05 100644
 -      params,
 -      browserId,
 -      userTypedValue,
+-      searchData,
 -    });
 -    // Hand the loaded browser's id to the deferred-Enter key up handler so it
 -    // can focus it parent-side.
@@ -51,6 +52,7 @@ index 9bf6ad33a0..7062255b05 100644
 +        params,
 +        browserId,
 +        userTypedValue,
++        searchData,
 +      });
 +      // Hand the loaded browser's id to the deferred-Enter key up handler so it
 +      // can focus it parent-side.
@@ -70,7 +72,7 @@ index 9bf6ad33a0..7062255b05 100644
      }
    }
  
-@@ -5236,6 +5242,19 @@ ${
+@@ -5275,6 +5281,19 @@ ${
      // when they focus and select the address bar.
      this.#preventClickSelectsAll = false;
  

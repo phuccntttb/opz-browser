@@ -11,10 +11,10 @@ text box now stops at 440px and the rest fades out as usual.
  1 file changed, 6 insertions(+)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 3fe20da557..261ca5d732 100644
+index 42b7a35c47..42f5664740 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1684,6 +1684,12 @@ toolbar[inactive="true"] .urlbar,
+@@ -1714,6 +1714,12 @@ toolbar[inactive="true"] .urlbar,
    > .urlbar-input-container > .urlbar-input-box > #urlbar-input {
      field-sizing: content;
    }

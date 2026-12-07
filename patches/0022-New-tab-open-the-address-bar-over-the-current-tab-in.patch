@@ -37,10 +37,10 @@ index 757c5b1661..5ce9b95352 100644
      // starting as close as is reasonably possible to the time when the user
      // expressed the intent to open a new tab.  Since there are a lot of
 diff --git a/browser/components/urlbar/content/UrlbarChildController.mjs b/browser/components/urlbar/content/UrlbarChildController.mjs
-index a04f963921..9ec7cc7dc9 100644
+index 113ea0175a..49a7a0fd96 100644
 --- a/browser/components/urlbar/content/UrlbarChildController.mjs
 +++ b/browser/components/urlbar/content/UrlbarChildController.mjs
-@@ -813,6 +813,9 @@ export class UrlbarChildController {
+@@ -812,6 +812,9 @@ export class UrlbarChildController {
      } else {
        where = UrlbarContentUtils.whereToOpenLink(event);
      }

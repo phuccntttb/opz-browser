@@ -8,7 +8,7 @@ Subject: [PATCH] URL bar: a click anywhere outside it closes it
  1 file changed, 16 insertions(+)
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index 704f579a92..7be32578e9 100644
+index 915eadc296..3d439af175 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
 @@ -408,6 +408,22 @@ var gBrowserInit = {

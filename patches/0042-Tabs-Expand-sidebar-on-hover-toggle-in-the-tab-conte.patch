@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: Expand sidebar on hover toggle in the tab context menu
  2 files changed, 55 insertions(+)
 
 diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
-index 4a9ba07cd4..c3b4743857 100644
+index fd327e1c49..54488f56f2 100644
 --- a/browser/components/sidebar/browser-sidebar.js
 +++ b/browser/components/sidebar/browser-sidebar.js
-@@ -2629,6 +2629,11 @@ var SidebarController = {
+@@ -2645,6 +2645,11 @@ var SidebarController = {
      if (this._state.launcherExpanded) {
        return;
      }
@@ -21,10 +21,10 @@ index 4a9ba07cd4..c3b4743857 100644
 +    if (!this.opzExpandOnHover) {
 +      return;
 +    }
-     if (this._ongoingAnimations.length || this._isMenuPopupOpen()) {
+     if (this._activeViewTransition || this._isMenuPopupOpen()) {
        return;
      }
-@@ -2845,6 +2850,26 @@ ChromeUtils.defineESModuleGetters(SidebarController, {
+@@ -2871,6 +2876,26 @@ ChromeUtils.defineESModuleGetters(SidebarController, {
      "chrome://browser/content/sidebar/sidebar-permissions.mjs",
  });
  
@@ -52,10 +52,10 @@ index 4a9ba07cd4..c3b4743857 100644
  // available for both startDelayedLoad and init.
  XPCOMUtils.defineLazyPreferenceGetter(
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index 0a4c2dbeb5..d096ae7acc 100644
+index a42a56b5ab..7547b5fa09 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -676,6 +676,8 @@ var TabContextMenu = {
+@@ -706,6 +706,8 @@ var TabContextMenu = {
      OpzPrivateTabs.updateTabContextMenu(window, this.contextTab);
      // Opz: "New Container Tab" under the new tab items.
      this.opzUpdateNewContainerTabMenu();
@@ -64,7 +64,7 @@ index 0a4c2dbeb5..d096ae7acc 100644
      this.contextTab.addEventListener("TabAttrModified", this);
      aPopupMenu.addEventListener("popuphidden", this);
  
-@@ -1349,6 +1351,34 @@ var TabContextMenu = {
+@@ -1454,6 +1456,34 @@ var TabContextMenu = {
      }
    },
  

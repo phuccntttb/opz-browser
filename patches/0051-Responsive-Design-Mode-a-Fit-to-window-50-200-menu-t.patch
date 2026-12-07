@@ -472,7 +472,7 @@ index 8c9902d85d..e35eb95f36 100644
  
  .browserContainer.responsive-mode > .browserStack > browser {
 diff --git a/devtools/client/responsive/ui.js b/devtools/client/responsive/ui.js
-index 5ed6622602..349237bc47 100644
+index 1b1f17b020..f1a3a8aff9 100644
 --- a/devtools/client/responsive/ui.js
 +++ b/devtools/client/responsive/ui.js
 @@ -55,6 +55,7 @@ loader.lazyRequireGetter(
@@ -555,9 +555,9 @@ index 5ed6622602..349237bc47 100644
 -    this.browserStackEl.style.setProperty("--rdm-zoom", zoom);
 +    this.updateViewportScale();
  
-     // This is a bit premature, but we emit a content-resize event here. It
-     // would be preferrable to wait until the viewport is actually resized,
-@@ -1173,6 +1195,41 @@ class ResponsiveUI extends EventEmitter {
+     // This is a bit premature, but we emit a content-resize event here, before
+     // the content has been resized. The testing function setViewportSize waits
+@@ -1170,6 +1192,41 @@ class ResponsiveUI extends EventEmitter {
      });
    }
  

@@ -19,10 +19,10 @@ for the selected tab.
  3 files changed, 305 insertions(+), 3 deletions(-)
 
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index 6b06774b58..e217d23601 100644
+index 5541cf1d3d..6f4393c84f 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
-@@ -331,6 +331,31 @@ export default class SidebarMain extends MozLitElement {
+@@ -345,6 +345,31 @@ export default class SidebarMain extends MozLitElement {
      }
    }
  
@@ -54,7 +54,7 @@ index 6b06774b58..e217d23601 100644
    async onSidebarPopupShowing(event) {
      // Store the context menu target which holds the id required for managing sidebar items
      let targetHost = event.explicitOriginalTarget.getRootNode().host;
-@@ -595,6 +620,10 @@ export default class SidebarMain extends MozLitElement {
+@@ -605,6 +630,10 @@ export default class SidebarMain extends MozLitElement {
          }
          break;
        case "contextmenu":
@@ -66,10 +66,10 @@ index 6b06774b58..e217d23601 100644
            !["tabs-newtab-button", "vertical-tabs-newtab-button"].includes(
              e.target.id
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index 2c8588c2e8..3dbd23bfec 100644
+index c4a82325e5..5149528d69 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -339,6 +339,145 @@ var TabContextMenu = {
+@@ -366,6 +366,145 @@ var TabContextMenu = {
          },
        ],
      },
@@ -215,7 +215,7 @@ index 2c8588c2e8..3dbd23bfec 100644
    },
  
    /* Runtime-inserted menu items, exempt from the layout's coverage check. */
-@@ -372,9 +511,9 @@ var TabContextMenu = {
+@@ -399,9 +538,9 @@ var TabContextMenu = {
       * Reading the pref selects the structure and arms the observer that resets
       * _tabContextMenuArranged when the pref changes.
       */
@@ -228,7 +228,7 @@ index 2c8588c2e8..3dbd23bfec 100644
      // MenuSectionLayout throws if the markup and layout disagree and a menuitem is unaccounted for.
      // Catch these exceptions and log them out.
      try {
-@@ -389,6 +528,40 @@ var TabContextMenu = {
+@@ -417,6 +556,40 @@ var TabContextMenu = {
      this._tabContextMenuArranged = true;
    },
  
@@ -269,7 +269,7 @@ index 2c8588c2e8..3dbd23bfec 100644
    /*
     * Swap in alternate Fluent ids for items that need different wording in the
     * alt layout. We cache the authored id so a pref toggle back to classic can
-@@ -1092,6 +1265,9 @@ var TabContextMenu = {
+@@ -1162,6 +1335,9 @@ var TabContextMenu = {
          .setAttribute("data-l10n-id", "tab-context-send-to-device2");
      }
  

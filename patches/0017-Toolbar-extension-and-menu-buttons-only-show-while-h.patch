@@ -9,10 +9,10 @@ Subject: [PATCH] Toolbar: extension and menu buttons only show while hovering
  1 file changed, 23 insertions(+)
 
 diff --git a/browser/themes/shared/toolbarbuttons.css b/browser/themes/shared/toolbarbuttons.css
-index 9e19abc6fd..512decc79a 100644
+index e0375810dd..1dea63007f 100644
 --- a/browser/themes/shared/toolbarbuttons.css
 +++ b/browser/themes/shared/toolbarbuttons.css
-@@ -828,3 +828,26 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -866,3 +866,26 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
      display: none;
    }
  }

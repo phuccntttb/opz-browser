@@ -159,7 +159,7 @@ index a455aaeb1d..637df46297 100644
      </main>
    </body>
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index 9881c7b0b1..7e36c0433c 100644
+index adc653159a..a9c38559f5 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
 @@ -19,6 +19,7 @@ browser.jar:
@@ -168,10 +168,10 @@ index 9881c7b0b1..7e36c0433c 100644
          content/browser/opz/settings.css              (content/opz/settings.css)
 +        content/browser/opz/settings-switch.js        (content/opz/settings-switch.js)
          content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
+         content/browser/logos/firefox-enterprise.svg  (content/logos/firefox-enterprise.svg)
          content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
-         content/browser/logos/monitor.svg             (content/logos/monitor.svg)
 diff --git a/browser/components/about/AboutRedirector.cpp b/browser/components/about/AboutRedirector.cpp
-index df3666a928..09da0b67b9 100644
+index 0ac8612b4a..2f6517d7a8 100644
 --- a/browser/components/about/AboutRedirector.cpp
 +++ b/browser/components/about/AboutRedirector.cpp
 @@ -133,7 +133,7 @@ static const RedirEntry kRedirMap[] = {
@@ -184,10 +184,10 @@ index df3666a928..09da0b67b9 100644
           nsIAboutModule::HIDE_FROM_ABOUTABOUT},
      {"smartformfillreview",
 diff --git a/browser/components/preferences/preferences.xhtml b/browser/components/preferences/preferences.xhtml
-index e8da75f2c2..e49a73b0ec 100644
+index a91a2b0efd..0d9461bad3 100644
 --- a/browser/components/preferences/preferences.xhtml
 +++ b/browser/components/preferences/preferences.xhtml
-@@ -79,6 +79,7 @@
+@@ -80,6 +80,7 @@
  
    <link rel="shortcut icon" href="chrome://global/skin/icons/settings.svg"/>
  

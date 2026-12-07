@@ -17,10 +17,10 @@ opz.toolbar.autoHide for browser windows (off by default).
  4 files changed, 166 insertions(+), 2 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index ea31a7ce48..3be5a87d27 100644
+index 809fdf0bd7..b6d470569e 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -806,8 +806,132 @@ window.addEventListener(
+@@ -831,8 +831,132 @@ window.addEventListener(
    { once: true }
  );
  
@@ -154,7 +154,7 @@ index ea31a7ce48..3be5a87d27 100644
    if (!item) {
      item = document.createXULElement("menuitem");
      item.className = "opz-toolbar-option";
-@@ -820,7 +944,7 @@ function opzUpdateToolbarOptions(popup) {
+@@ -845,7 +969,7 @@ function opzUpdateToolbarOptions(popup) {
          !item.hasAttribute("checked")
        )
      );
@@ -164,10 +164,10 @@ index ea31a7ce48..3be5a87d27 100644
    item.toggleAttribute(
      "checked",
 diff --git a/browser/locales/en-US/browser/tabbrowser.ftl b/browser/locales/en-US/browser/tabbrowser.ftl
-index 734e9b3aca..72cc6dbc90 100644
+index 5c9431b3df..553951bb81 100644
 --- a/browser/locales/en-US/browser/tabbrowser.ftl
 +++ b/browser/locales/en-US/browser/tabbrowser.ftl
-@@ -530,3 +530,6 @@ opz-tab-context-turn-off-auto-collapse =
+@@ -549,3 +549,6 @@ opz-tab-context-turn-off-auto-collapse =
  opz-toolbar-buttons-on-hover =
      .label = Show buttons only on hover
      .accesskey = h
@@ -175,10 +175,10 @@ index 734e9b3aca..72cc6dbc90 100644
 +    .label = Show toolbar only on hover
 +    .accesskey = t
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index 368c691115..7339fc16bf 100644
+index b223cc143c..334ce8aafb 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -1695,3 +1695,35 @@ popupnotificationcontent {
+@@ -1811,3 +1811,35 @@ popupnotificationcontent {
  #syncedTabsOpenSelectedInPrivateWindow {
    display: none !important;
  }
@@ -215,7 +215,7 @@ index 368c691115..7339fc16bf 100644
 +  }
 +}
 diff --git a/browser/themes/shared/tabbrowser/content-area.css b/browser/themes/shared/tabbrowser/content-area.css
-index e34e94c040..8aa1d5b13c 100644
+index d441131b85..5974d149ef 100644
 --- a/browser/themes/shared/tabbrowser/content-area.css
 +++ b/browser/themes/shared/tabbrowser/content-area.css
 @@ -635,6 +635,11 @@

@@ -19,10 +19,10 @@ and fullscreen are not affected.
  5 files changed, 186 insertions(+), 6 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 0eaed42043..3a4eb4ae2b 100644
+index 4dc82ce4b0..86e25681d6 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -854,6 +854,27 @@ window.addEventListener(
+@@ -879,6 +879,27 @@ window.addEventListener(
    { once: true }
  );
  
@@ -50,7 +50,7 @@ index 0eaed42043..3a4eb4ae2b 100644
  // Opz: the hidden toolbar slides down over the content area only, so it
  // never covers the tab column (browser-shared.css reads these offsets).
  window.addEventListener(
-@@ -888,6 +909,13 @@ window.addEventListener(
+@@ -913,6 +934,13 @@ window.addEventListener(
        root.style.setProperty("--opz-sidebar-bg-x", `${-left}px`);
        root.style.setProperty("--opz-sidebar-bg-y", `${-top}px`);
      };
@@ -64,7 +64,7 @@ index 0eaed42043..3a4eb4ae2b 100644
      let sidebarObserver = new ResizeObserver(updateSidebarBackground);
      sidebarObserver.observe(sidebar);
      sidebarObserver.observe(tabbox);
-@@ -937,7 +965,10 @@ window.addEventListener(
+@@ -962,7 +990,10 @@ window.addEventListener(
    { once: true }
  );
  
@@ -75,7 +75,7 @@ index 0eaed42043..3a4eb4ae2b 100644
  function opzTrackToolbarPopup(event) {
    let popup = event.target;
    if (!popup.matches?.("menupopup, panel")) {
-@@ -945,17 +976,27 @@ function opzTrackToolbarPopup(event) {
+@@ -970,17 +1001,27 @@ function opzTrackToolbarPopup(event) {
    }
    if (event.type == "popupshown") {
      let anchor = popup.anchorNode || popup.triggerNode;
@@ -105,7 +105,7 @@ index 0eaed42043..3a4eb4ae2b 100644
  }
  window.addEventListener("popupshown", opzTrackToolbarPopup);
  window.addEventListener("popuphidden", opzTrackToolbarPopup);
-@@ -1002,8 +1043,31 @@ function opzUpdateToolbarOptions(popup) {
+@@ -1027,8 +1068,31 @@ function opzUpdateToolbarOptions(popup) {
      Services.prefs.getBoolPref(pref, fallback)
    );
  
@@ -139,10 +139,10 @@ index 0eaed42043..3a4eb4ae2b 100644
    if (!item) {
      item = document.createXULElement("menuitem");
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index 194679ec4f..60db006338 100644
+index 16d1ed93c2..488e1e4f1b 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -1371,15 +1371,34 @@ var TabContextMenu = {
+@@ -1476,15 +1476,34 @@ var TabContextMenu = {
            !Services.prefs.getBoolPref("opz.sidebar.expandOnHover", true)
          )
        );
@@ -181,10 +181,10 @@ index 194679ec4f..60db006338 100644
  
    // Opz: a new tab in a container, like the New Tab button's popup.
 diff --git a/browser/locales/en-US/browser/tabbrowser.ftl b/browser/locales/en-US/browser/tabbrowser.ftl
-index a15bbdf92b..1684c39e8c 100644
+index 56be683cee..ce4949fa65 100644
 --- a/browser/locales/en-US/browser/tabbrowser.ftl
 +++ b/browser/locales/en-US/browser/tabbrowser.ftl
-@@ -530,3 +530,6 @@ opz-toolbar-buttons-on-hover =
+@@ -549,3 +549,6 @@ opz-toolbar-buttons-on-hover =
  opz-webapp-toolbar-on-hover =
      .label = Show toolbar only on hover
      .accesskey = t
@@ -192,10 +192,10 @@ index a15bbdf92b..1684c39e8c 100644
 +    .label = Show tab column only on hover
 +    .accesskey = c
 diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
-index 15877cb7ea..7c23af0dc4 100644
+index cee38cab6d..5009166d6b 100644
 --- a/browser/themes/shared/sidebar.css
 +++ b/browser/themes/shared/sidebar.css
-@@ -600,3 +600,90 @@ sidebar-main,
+@@ -890,3 +890,90 @@ menuseparator + #sidebar-extensions-separator {
      background-color: var(--toolbox-background-color-inactive);
    }
  }
@@ -287,7 +287,7 @@ index 15877cb7ea..7c23af0dc4 100644
 +  }
 +}
 diff --git a/browser/themes/shared/tabbrowser/content-area.css b/browser/themes/shared/tabbrowser/content-area.css
-index 8aa1d5b13c..30a76de865 100644
+index 5974d149ef..d926332702 100644
 --- a/browser/themes/shared/tabbrowser/content-area.css
 +++ b/browser/themes/shared/tabbrowser/content-area.css
 @@ -635,6 +635,13 @@

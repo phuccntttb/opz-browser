@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: container icons use the same colors as the tab preview
  1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index 19cb894829..dd8eaf4048 100644
+index e5700cbb3a..177bfb6e68 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3610,6 +3610,9 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3735,6 +3735,9 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
  /* Opz: container tabs get a badge with the container's icon and color on
     the tab icon, like private tabs, instead of the stroke across the tab. */
  .tabbrowser-tab[usercontextid]:not([opz-private]) {
@@ -22,7 +22,7 @@ index 19cb894829..dd8eaf4048 100644
    > .tab-stack > .tab-background > .tab-context-line {
      display: none;
    }
-@@ -3622,9 +3625,9 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3747,9 +3750,9 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
      width: 11px;
      height: 11px;
      border-radius: 50%;
@@ -34,7 +34,7 @@ index 19cb894829..dd8eaf4048 100644
      z-index: 1;
      pointer-events: none;
    }
-@@ -3649,7 +3652,7 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3774,7 +3777,7 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
      margin-inline-end: calc(var(--tab-close-button-padding) / -2);
      background: var(--identity-icon) center / 14px no-repeat;
      -moz-context-properties: fill;

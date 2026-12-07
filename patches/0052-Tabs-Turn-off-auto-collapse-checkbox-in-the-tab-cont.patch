@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: Turn off auto-collapse checkbox in the tab context menu
  2 files changed, 29 insertions(+)
 
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index d096ae7acc..d339cee131 100644
+index 7547b5fa09..f51524abbb 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -1377,6 +1377,29 @@ var TabContextMenu = {
+@@ -1482,6 +1482,29 @@ var TabContextMenu = {
        "checked",
        Services.prefs.getBoolPref("opz.sidebar.expandOnHover", true)
      );
@@ -43,10 +43,10 @@ index d096ae7acc..d339cee131 100644
  
    // Opz: a new tab in a container, like the New Tab button's popup.
 diff --git a/browser/locales/en-US/browser/tabbrowser.ftl b/browser/locales/en-US/browser/tabbrowser.ftl
-index 4f28e62c7b..9b3d5d53e9 100644
+index aa348870d7..3cd0ad92b3 100644
 --- a/browser/locales/en-US/browser/tabbrowser.ftl
 +++ b/browser/locales/en-US/browser/tabbrowser.ftl
-@@ -518,3 +518,9 @@ split-view-menuitem-close-both-tabs =
+@@ -537,3 +537,9 @@ split-view-menuitem-close-both-tabs =
      .label = Close Both Tabs
  
  ##

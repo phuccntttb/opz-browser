@@ -10,10 +10,10 @@ Subject: [PATCH] Sidebar: the hidden tab column can be resized by dragging its
  2 files changed, 57 insertions(+), 3 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index a07d27d31c..df3b76cd73 100644
+index 9a911a650f..7b52344854 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -941,9 +941,14 @@ window.addEventListener(
+@@ -966,9 +966,14 @@ window.addEventListener(
      let toolbox = document.getElementById("navigator-toolbox");
      let navBar = document.getElementById("nav-bar");
      let tabbox = document.getElementById("tabbrowser-tabbox");
@@ -29,7 +29,7 @@ index a07d27d31c..df3b76cd73 100644
      );
      opzToolbarLinger = opzLinger(
        "opz-toolbar-peek",
-@@ -989,6 +994,34 @@ window.addEventListener(
+@@ -1014,6 +1019,34 @@ window.addEventListener(
      root.addEventListener("mouseleave", onMove);
  
      sidebar.addEventListener("mouseleave", () => opzSidebarLinger.release());
@@ -65,10 +65,10 @@ index a07d27d31c..df3b76cd73 100644
      navBar.addEventListener("mouseleave", () => navLinger.release());
    },
 diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
-index 3d4787da37..ddf7ba1630 100644
+index 4eb8ae2dd5..313dcbe0ae 100644
 --- a/browser/themes/shared/sidebar.css
 +++ b/browser/themes/shared/sidebar.css
-@@ -689,9 +689,30 @@ sidebar-main,
+@@ -979,9 +979,30 @@ menuseparator + #sidebar-extensions-separator {
        }
      }
  

@@ -9,10 +9,10 @@ Subject: [PATCH] URL bar: the cover goes under the toolbar's own items, so the
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index bbaa98972f..6a81bfb158 100644
+index b2d1429acb..d9be624b25 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1783,7 +1783,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1813,7 +1813,7 @@ toolbar[inactive="true"] .urlbar,
    display: block;
    position: fixed;
    inset: 0;

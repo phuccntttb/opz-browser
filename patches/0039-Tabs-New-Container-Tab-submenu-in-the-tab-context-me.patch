@@ -8,10 +8,10 @@ Subject: [PATCH] Tabs: New Container Tab submenu in the tab context menu
  1 file changed, 35 insertions(+)
 
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index 00f05167f0..0a4c2dbeb5 100644
+index d25258f1aa..a42a56b5ab 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -674,6 +674,8 @@ var TabContextMenu = {
+@@ -704,6 +704,8 @@ var TabContextMenu = {
      this.contextTab = triggerTab || gBrowser.selectedTab;
      // Opz: "New private tab in this session".
      OpzPrivateTabs.updateTabContextMenu(window, this.contextTab);
@@ -20,7 +20,7 @@ index 00f05167f0..0a4c2dbeb5 100644
      this.contextTab.addEventListener("TabAttrModified", this);
      aPopupMenu.addEventListener("popuphidden", this);
  
-@@ -1347,6 +1349,39 @@ var TabContextMenu = {
+@@ -1452,6 +1454,39 @@ var TabContextMenu = {
      }
    },
  

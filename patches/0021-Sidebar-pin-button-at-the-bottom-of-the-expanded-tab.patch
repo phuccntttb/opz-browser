@@ -10,7 +10,7 @@ Subject: [PATCH] Sidebar: pin button at the bottom of the expanded tab column
  2 files changed, 72 insertions(+)
 
 diff --git a/browser/components/sidebar/sidebar-main.css b/browser/components/sidebar/sidebar-main.css
-index 4547ac44b8..e5e842e25c 100644
+index 9ef5d5c2e7..8888a17a0e 100644
 --- a/browser/components/sidebar/sidebar-main.css
 +++ b/browser/components/sidebar/sidebar-main.css
 @@ -231,3 +231,44 @@
@@ -59,10 +59,10 @@ index 4547ac44b8..e5e842e25c 100644
 +  }
 +}
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index d1576f3d92..062ac7cbb2 100644
+index 30cbf0979e..e9349f785c 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
-@@ -972,9 +972,40 @@ export default class SidebarMain extends MozLitElement {
+@@ -994,9 +994,40 @@ export default class SidebarMain extends MozLitElement {
              </moz-button>
            </button-group>
          </div>

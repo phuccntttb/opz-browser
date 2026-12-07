@@ -10,7 +10,7 @@ Subject: [PATCH] URL bar: a transparent cover over the window while it is
  2 files changed, 18 insertions(+)
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index 7be32578e9..599e5d3708 100644
+index 3d439af175..ae82428520 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
 @@ -408,6 +408,12 @@ var gBrowserInit = {
@@ -27,10 +27,10 @@ index 7be32578e9..599e5d3708 100644
      // of the window that do not take focus (the tab column, empty toolbar).
      window.addEventListener(
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 172202a397..7c35e3d2f6 100644
+index 12c4f8ab1c..127c69256d 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1774,3 +1774,15 @@ toolbar[inactive="true"] .urlbar,
+@@ -1804,3 +1804,15 @@ toolbar[inactive="true"] .urlbar,
      }
    }
  }

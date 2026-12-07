@@ -58,7 +58,7 @@ index bdae08d333..879cddbb96 100755
  
    ${InstallOnInitCommon} "$(WARN_MIN_SUPPORTED_OSVER_CPU_MSG2)"
 diff --git a/toolkit/mozapps/installer/windows/nsis/common.nsh b/toolkit/mozapps/installer/windows/nsis/common.nsh
-index 352600813e..b7dee5ded3 100755
+index f7228a8bc5..fb51ef9351 100755
 --- a/toolkit/mozapps/installer/windows/nsis/common.nsh
 +++ b/toolkit/mozapps/installer/windows/nsis/common.nsh
 @@ -5513,7 +5513,9 @@

@@ -10,7 +10,7 @@ Subject: [PATCH] Sidebar: hide vertical-tabs switches while the new sidebar is
  2 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/browser/components/customizableui/ToolbarContextMenu.sys.mjs b/browser/components/customizableui/ToolbarContextMenu.sys.mjs
-index c87bd45858..c96e1b61a8 100644
+index c536237963..907b71ebf6 100644
 --- a/browser/components/customizableui/ToolbarContextMenu.sys.mjs
 +++ b/browser/components/customizableui/ToolbarContextMenu.sys.mjs
 @@ -252,7 +252,8 @@ export var ToolbarContextMenu = {
@@ -33,10 +33,10 @@ index c87bd45858..c96e1b61a8 100644
        toolbarItem?.id == "tabbrowser-tabs" ||
        (toolbarItem?.localName == "toolbarspring" &&
 diff --git a/browser/components/preferences/config/tabs-browsing.mjs b/browser/components/preferences/config/tabs-browsing.mjs
-index 4f4aa1a0d9..eb84343b91 100644
+index 14e70a6166..73b54c9adc 100644
 --- a/browser/components/preferences/config/tabs-browsing.mjs
 +++ b/browser/components/preferences/config/tabs-browsing.mjs
-@@ -617,6 +617,8 @@ Preferences.addSetting({
+@@ -659,6 +659,8 @@ Preferences.addSetting({
  Preferences.addSetting({
    id: "browserLayoutRadioGroup",
    pref: "sidebar.verticalTabs",

@@ -8,10 +8,10 @@ Subject: [PATCH] Toolbar menu: macOS native menus hide the Firefox items too
  1 file changed, 22 insertions(+)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 136d119baf..453e4de3b4 100644
+index 34c8402c3c..1e24c46fa7 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -660,6 +660,7 @@ document.addEventListener(
+@@ -685,6 +685,7 @@ document.addEventListener(
                ".webextension-browser-action, .unified-extensions-item, #unified-extensions-button"
              )
            );
@@ -19,7 +19,7 @@ index 136d119baf..453e4de3b4 100644
            if (event.target.hasAttribute("opz-toolbar-options")) {
              opzUpdateToolbarOptions(event.target);
              break;
-@@ -959,6 +960,27 @@ function opzTrackToolbarPopup(event) {
+@@ -984,6 +985,27 @@ function opzTrackToolbarPopup(event) {
  window.addEventListener("popupshown", opzTrackToolbarPopup);
  window.addEventListener("popuphidden", opzTrackToolbarPopup);
  

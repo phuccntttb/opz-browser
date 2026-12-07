@@ -13,10 +13,10 @@ covered and blurred the window around a closed bar.
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 6a81bfb158..fbcb88f033 100644
+index d9be624b25..3d203249dd 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1779,7 +1779,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1809,7 +1809,7 @@ toolbar[inactive="true"] .urlbar,
    display: none;
  }
  
@@ -25,7 +25,7 @@ index 6a81bfb158..fbcb88f033 100644
    display: block;
    position: fixed;
    inset: 0;
-@@ -1792,7 +1792,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1822,7 +1822,7 @@ toolbar[inactive="true"] .urlbar,
    transition: filter 180ms ease-out;
  }
  
@@ -34,7 +34,7 @@ index 6a81bfb158..fbcb88f033 100644
    filter: blur(10px);
  }
  
-@@ -1805,7 +1805,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1835,7 +1835,7 @@ toolbar[inactive="true"] .urlbar,
  /* The card, its dimming shadow and its results fade in. While a New Tab waits
   * for its results the card is hidden and has no animation, which starts when
   * it is shown. */
@@ -43,7 +43,7 @@ index 6a81bfb158..fbcb88f033 100644
    animation: opz-urlbar-in 180ms ease-out;
  
    @media (prefers-reduced-motion) {
-@@ -1833,7 +1833,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1863,7 +1863,7 @@ toolbar[inactive="true"] .urlbar,
   * information / permissions on the left, page actions on the right) are
   * invisible until the pointer is over the toolbar. They keep their place, so nothing
   * shifts when they appear. Once the bar is in use they are always shown. */

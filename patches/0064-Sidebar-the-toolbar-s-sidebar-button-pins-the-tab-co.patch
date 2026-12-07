@@ -24,10 +24,10 @@ the close button on the other side.
  7 files changed, 90 insertions(+), 83 deletions(-)
 
 diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
-index f316b6a254..d340dad5e8 100644
+index 4b008c85f0..f049deddf2 100644
 --- a/browser/components/customizableui/CustomizableUI.sys.mjs
 +++ b/browser/components/customizableui/CustomizableUI.sys.mjs
-@@ -79,7 +79,10 @@ const kPrefOpzAllTabsButtonRemoved =
+@@ -73,7 +73,10 @@ const kPrefOpzAllTabsButtonRemoved =
  // appended to the end of the nav-bar again.
  const kPrefOpzNavBarButtonsRemoved =
    "opz.customizableui.navBarButtonsRemovedV2";
@@ -39,7 +39,7 @@ index f316b6a254..d340dad5e8 100644
  
  /**
   * Buttons removed from built-ins by version they were removed. kVersion must be
-@@ -369,11 +372,11 @@ var CustomizableUIInternal = {
+@@ -370,11 +373,11 @@ var CustomizableUIInternal = {
      );
  
      let navbarPlacements = [
@@ -53,7 +53,7 @@ index f316b6a254..d340dad5e8 100644
        Services.policies.isAllowed("removeHomeButtonByDefault")
          ? null
          : "home-button",
-@@ -1120,6 +1123,30 @@ var CustomizableUIInternal = {
+@@ -1122,6 +1125,30 @@ var CustomizableUIInternal = {
        Services.prefs.setBoolPref(kPrefOpzNavBarButtonsRemoved, true);
      }
  
@@ -85,10 +85,10 @@ index f316b6a254..d340dad5e8 100644
      // without it the downloads panel has nothing to open from.
      let placements = gSavedState.placements || {};
 diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
-index c3b4743857..17d316f817 100644
+index 54488f56f2..7dc2fca7e8 100644
 --- a/browser/components/sidebar/browser-sidebar.js
 +++ b/browser/components/sidebar/browser-sidebar.js
-@@ -1543,6 +1543,16 @@ var SidebarController = {
+@@ -1402,6 +1402,16 @@ var SidebarController = {
        return;
      }
  
@@ -104,8 +104,8 @@ index c3b4743857..17d316f817 100644
 +
      const initialExpandedValue = this._state.launcherExpanded;
  
-     // What toggle means depends on the sidebar.visibility pref. Expanding the
-@@ -1626,7 +1636,9 @@ var SidebarController = {
+     // What toggle means depends on the sidebar.visibility pref: where the
+@@ -1485,7 +1495,9 @@ var SidebarController = {
          case "always-show":
          case "expand-on-hover": {
            // Vertical tabs: the toolbar button controls the expanded state.
@@ -117,7 +117,7 @@ index c3b4743857..17d316f817 100644
            toolbarButton.dataset.l10nId = isExpanded
              ? "sidebar-widget-collapse-sidebar2"
 diff --git a/browser/components/sidebar/sidebar-main.css b/browser/components/sidebar/sidebar-main.css
-index 0c936ead84..2743040b04 100644
+index f6fc75d95d..de5008c102 100644
 --- a/browser/components/sidebar/sidebar-main.css
 +++ b/browser/components/sidebar/sidebar-main.css
 @@ -232,16 +232,14 @@
@@ -159,10 +159,10 @@ index 0c936ead84..2743040b04 100644
      background-color: color-mix(in srgb, currentColor 18%, transparent);
    }
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index 0710ade799..437d9e2cd4 100644
+index 353baee48a..770593b891 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
-@@ -1006,44 +1006,28 @@ export default class SidebarMain extends MozLitElement {
+@@ -1028,44 +1028,28 @@ export default class SidebarMain extends MozLitElement {
              </moz-button>
            </button-group>
          </div>
@@ -229,7 +229,7 @@ index 0710ade799..437d9e2cd4 100644
        </div>
      `;
    }
-@@ -1064,14 +1048,14 @@ export default class SidebarMain extends MozLitElement {
+@@ -1086,14 +1070,14 @@ export default class SidebarMain extends MozLitElement {
  
    opzToggleAutoCollapse() {
      const controller = window.SidebarController;
@@ -249,10 +249,10 @@ index 0710ade799..437d9e2cd4 100644
    }
  }
 diff --git a/browser/components/tabbrowser/content/tab-context-menu.js b/browser/components/tabbrowser/content/tab-context-menu.js
-index d339cee131..194679ec4f 100644
+index f51524abbb..16d1ed93c2 100644
 --- a/browser/components/tabbrowser/content/tab-context-menu.js
 +++ b/browser/components/tabbrowser/content/tab-context-menu.js
-@@ -348,7 +348,10 @@ var TabContextMenu = {
+@@ -375,7 +375,10 @@ var TabContextMenu = {
        tabContextMenu: [
          {
            name: "actions-row",
@@ -264,7 +264,7 @@ index d339cee131..194679ec4f 100644
          },
          {
            name: "open-and-organize",
-@@ -1377,29 +1380,6 @@ var TabContextMenu = {
+@@ -1482,29 +1485,6 @@ var TabContextMenu = {
        "checked",
        Services.prefs.getBoolPref("opz.sidebar.expandOnHover", true)
      );
@@ -295,10 +295,10 @@ index d339cee131..194679ec4f 100644
  
    // Opz: a new tab in a container, like the New Tab button's popup.
 diff --git a/browser/locales/en-US/browser/tabbrowser.ftl b/browser/locales/en-US/browser/tabbrowser.ftl
-index 72cc6dbc90..a15bbdf92b 100644
+index 553951bb81..56be683cee 100644
 --- a/browser/locales/en-US/browser/tabbrowser.ftl
 +++ b/browser/locales/en-US/browser/tabbrowser.ftl
-@@ -521,9 +521,6 @@ split-view-menuitem-close-both-tabs =
+@@ -540,9 +540,6 @@ split-view-menuitem-close-both-tabs =
  
  ## Opz: tab context menu
  
@@ -309,10 +309,10 @@ index 72cc6dbc90..a15bbdf92b 100644
  ## Opz: toolbar context menu, on its empty space
  
 diff --git a/browser/themes/shared/toolbarbuttons.css b/browser/themes/shared/toolbarbuttons.css
-index 99e3828127..48d3f37eb9 100644
+index e743e052b6..0da6177bfa 100644
 --- a/browser/themes/shared/toolbarbuttons.css
 +++ b/browser/themes/shared/toolbarbuttons.css
-@@ -845,7 +845,7 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -883,7 +883,7 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
  
    &:hover,
    &:focus-within,
@@ -321,7 +321,7 @@ index 99e3828127..48d3f37eb9 100644
      & .webextension-browser-action,
      & #unified-extensions-button,
      & #PanelUI-button,
-@@ -870,7 +870,7 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -908,7 +908,7 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
  
    &:hover,
    &:focus-within,
@@ -330,7 +330,7 @@ index 99e3828127..48d3f37eb9 100644
      & #back-button,
      & #forward-button,
      & #stop-reload-button,
-@@ -912,3 +912,13 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
+@@ -950,3 +950,13 @@ toolbar[keyNav]:not([collapsed], [customizing]) toolbartabstop,
      }
    }
  }

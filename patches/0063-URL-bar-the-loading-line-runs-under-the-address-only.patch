@@ -11,10 +11,10 @@ the icons beside it.
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 7ad6cb38a4..3fe20da557 100644
+index e51c4efc93..42b7a35c47 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
-@@ -1883,13 +1883,13 @@ toolbar[inactive="true"] .urlbar,
+@@ -1913,13 +1913,13 @@ toolbar[inactive="true"] .urlbar,
  /* Opz: while the page in the current tab loads (the reload button shows
   * stop), a light sweeps along a thin line under the idle address. It is in
   * the address bar's text color, so it follows the theme. */
@@ -30,7 +30,7 @@ index 7ad6cb38a4..3fe20da557 100644
      bottom: 1px;
      height: 2px;
      border-radius: 1px;
-@@ -1910,7 +1910,7 @@ toolbar[inactive="true"] .urlbar,
+@@ -1940,7 +1940,7 @@ toolbar[inactive="true"] .urlbar,
  }
  
  @media (prefers-reduced-motion: reduce) {

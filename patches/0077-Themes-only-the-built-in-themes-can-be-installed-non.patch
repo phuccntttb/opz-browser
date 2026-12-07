@@ -9,7 +9,7 @@ Subject: [PATCH] Themes: only the built-in themes can be installed, none from
  1 file changed, 15 insertions(+)
 
 diff --git a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
-index ca1a16c6da..b312c17837 100644
+index 36d3a68b4c..3724252f8b 100644
 --- a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
 +++ b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
 @@ -1688,6 +1688,21 @@ class AddonInstall {

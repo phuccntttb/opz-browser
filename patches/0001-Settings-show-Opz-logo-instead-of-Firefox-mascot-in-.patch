@@ -5,14 +5,14 @@ Subject: [PATCH] Settings: show Opz logo instead of Firefox mascot in
  default-browser banner
 
 ---
- browser/components/preferences/main.js | 10 ++++++----
+ .../components/preferences/config/default-browser.mjs  | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/browser/components/preferences/main.js b/browser/components/preferences/main.js
-index 6dcfd4bd0e..83718460b6 100644
---- a/browser/components/preferences/main.js
-+++ b/browser/components/preferences/main.js
-@@ -472,8 +472,9 @@ function createDefaultBrowserConfig({
+diff --git a/browser/components/preferences/config/default-browser.mjs b/browser/components/preferences/config/default-browser.mjs
+index b79df14173..6fe09391e3 100644
+--- a/browser/components/preferences/config/default-browser.mjs
++++ b/browser/components/preferences/config/default-browser.mjs
+@@ -80,8 +80,9 @@ export function createDefaultBrowserConfig({
      l10nId: "is-default-browser-2",
      control: "moz-promo",
      controlAttrs: {
@@ -24,7 +24,7 @@ index 6dcfd4bd0e..83718460b6 100644
      },
    };
  
-@@ -494,8 +495,9 @@ function createDefaultBrowserConfig({
+@@ -102,8 +103,9 @@ export function createDefaultBrowserConfig({
        },
      ],
      controlAttrs: {
