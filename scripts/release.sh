@@ -292,7 +292,7 @@ done
 # Complete update package (MAR), then sign it.
 mar="$name.$build_target.complete.mar"
 MAR="$mar_tool" MOZ_PRODUCT_VERSION="$version" MAR_CHANNEL_ID="$mar_channel" \
-    bash "$OPZ_ENGINE/tools/update-packaging/make_full_update.sh" "$stage/unsigned.mar" "$app" \
+    bash "$OPZ_ENGINE/tools/update-packaging/make_full_update.sh" "$stage/unsigned.mar" "$app" firefox \
     > "$stage/make_full_update.log" 2>&1 \
     || { tail -20 "$stage/make_full_update.log" >&2; die "make_full_update.sh failed"; }
 
