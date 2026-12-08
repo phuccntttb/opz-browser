@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Tue, 8 Dec 2026 11:08:59 +0700
+Subject: [PATCH] Tabs: a private tab has no grey background, its icon in the
+ expanded column has a ring
+
+---
+ browser/themes/shared/tabbrowser/tabs.css | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
+index 025c0a6fa7..3fb09cf4ff 100644
+--- a/browser/themes/shared/tabbrowser/tabs.css
++++ b/browser/themes/shared/tabbrowser/tabs.css
+@@ -3699,22 +3699,16 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+   }
+ 
+   > .tab-stack > .tab-background {
+-    --opz-private-tint: inset 0 0 0 100vw light-dark(rgb(0 0 0 / 0.17), color-mix(in srgb, var(--opz-private-color) 20%, transparent));
+-    box-shadow: var(--opz-private-tint);
++    background-color: transparent;
++    box-shadow: none;
+ 
+     > .tab-context-line {
+       display: none;
+     }
+ 
+     &[selected] {
+-      --opz-private-tint: inset 0 0 0 100vw light-dark(rgb(0 0 0 / 0.07), color-mix(in srgb, var(--opz-private-color) 32%, transparent));
+-      box-shadow: var(--opz-private-tint), var(--tab-box-shadow-selected);
+       outline: 2px solid light-dark(#1c1b22, #fff);
+       outline-offset: -2px;
+-
+-      @media -moz-pref("browser.nova.enabled") {
+-        box-shadow: var(--opz-private-tint);
+-      }
+     }
+   }
+ 
+@@ -3769,6 +3763,12 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+ 
+   &[opz-private] {
+     --identity-icon: url("chrome://browser/skin/privateBrowsing.svg");
++
++    > .tab-stack > .tab-content::after {
++      box-sizing: border-box;
++      border: 1.5px solid light-dark(#000, #fff);
++      border-radius: 50%;
++    }
+   }
+ 
+   > .tab-stack > .tab-content::after {
