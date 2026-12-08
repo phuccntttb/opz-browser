@@ -1,0 +1,131 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Mon, 7 Dec 2026 16:08:05 +0700
+Subject: [PATCH] URL bar: the Settings toggles decide what typing searches,
+ bookmarks come first
+
+---
+ .../urlbar/UrlbarMuxerStandard.sys.mjs        | 17 +++++++++
+ .../urlbar/content/UrlbarInputBase.mjs        | 36 -------------------
+ browser/themes/shared/urlbar.css              |  5 ---
+ 3 files changed, 17 insertions(+), 41 deletions(-)
+
+diff --git a/browser/components/urlbar/UrlbarMuxerStandard.sys.mjs b/browser/components/urlbar/UrlbarMuxerStandard.sys.mjs
+index 950e6e4bb1..9184abc383 100644
+--- a/browser/components/urlbar/UrlbarMuxerStandard.sys.mjs
++++ b/browser/components/urlbar/UrlbarMuxerStandard.sys.mjs
+@@ -278,6 +278,23 @@ class MuxerUnifiedComplete extends UrlbarMuxer {
+       );
+     }
+ 
++    // Opz: bookmarks come right after the heuristic result.
++    if (!context.searchMode) {
++      let first = sortedResults[0]?.heuristic ? 1 : 0;
++      let isBookmark = r =>
++        r.source == lazy.UrlbarShared.RESULT_SOURCE.BOOKMARKS &&
++        r.type == lazy.UrlbarShared.RESULT_TYPE.URL &&
++        !r.heuristic &&
++        !r.hasSuggestedIndex;
++      let head = sortedResults.slice(0, first);
++      let rest = sortedResults.slice(first);
++      sortedResults = [
++        ...head,
++        ...rest.filter(isBookmark),
++        ...rest.filter(r => !isBookmark(r)),
++      ];
++    }
++
+     context.results = sortedResults;
+   }
+ 
+diff --git a/browser/components/urlbar/content/UrlbarInputBase.mjs b/browser/components/urlbar/content/UrlbarInputBase.mjs
+index 238c30eaed..e67e02781c 100644
+--- a/browser/components/urlbar/content/UrlbarInputBase.mjs
++++ b/browser/components/urlbar/content/UrlbarInputBase.mjs
+@@ -316,7 +316,6 @@ ${
+   // async keyup can tell whether a fresh search has started since.
+   #inputEpoch = 0;
+   #navigating = false;
+-  #opzBookmarksModeEntered = false;
+ 
+   valueIsTyped = false;
+ 
+@@ -1618,17 +1617,6 @@ ${
+       return;
+     }
+ 
+-    // Opz: the Bookmarks mode entered by typing (see _on_input) doesn't keep
+-    // Enter from loading or searching what was typed.
+-    if (
+-      this.#opzBookmarksModeEntered &&
+-      this.searchMode?.source == UrlbarShared.RESULT_SOURCE.BOOKMARKS &&
+-      !result &&
+-      !oneOffParams
+-    ) {
+-      this.searchMode = null;
+-    }
+-
+     // When the user hits enter in a local search mode and there's no selected
+     // result or one-off, don't do anything.
+     if (
+@@ -2960,13 +2948,6 @@ ${
+    *   Pass the selected browser for the searchbar.
+    */
+   async setSearchMode(searchMode, browser) {
+-    if (
+-      searchMode?.source != UrlbarShared.RESULT_SOURCE.BOOKMARKS ||
+-      searchMode.engineName ||
+-      (searchMode.entry ?? "other") != "other"
+-    ) {
+-      this.removeAttribute("opz-bookmarks-auto");
+-    }
+     let currentSearchMode = this.getSearchMode(browser);
+     let areSearchModesSame =
+       (!currentSearchMode && !searchMode) ||
+@@ -5299,7 +5280,6 @@ ${
+     this._isHandoffSession = false;
+     this.removeAttribute("focused");
+     this.removeAttribute("context-focus");
+-    this.#opzBookmarksModeEntered = false;
+     // Reset this, so that it doesn't cause issues with different tests
+     // when they focus and select the address bar.
+     this.#preventClickSelectsAll = false;
+@@ -5725,22 +5705,6 @@ ${
+       !UrlbarShared.isPasteEvent(event) &&
+       this._maybeAutofillPlaceholder(value);
+ 
+-    // Opz: typing into the address bar searches bookmarks first, without a
+-    // chip. Backspace in the empty bar leaves it until the bar is left.
+-    if (
+-      this.#isAddressbar &&
+-      value &&
+-      !this.searchMode &&
+-      !this.#opzBookmarksModeEntered
+-    ) {
+-      this.#opzBookmarksModeEntered = true;
+-      this.searchMode = {
+-        source: UrlbarShared.RESULT_SOURCE.BOOKMARKS,
+-        isPreview: false,
+-      };
+-      this.toggleAttribute("opz-bookmarks-auto", !!this.searchMode);
+-    }
+-
+     this.startQuery({
+       searchString: value,
+       allowAutofill,
+diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
+index d388fe1d82..f2d8396816 100644
+--- a/browser/themes/shared/urlbar.css
++++ b/browser/themes/shared/urlbar.css
+@@ -1912,11 +1912,6 @@ toolbar[inactive="true"] .urlbar,
+   white-space: nowrap;
+ }
+ 
+-/* Opz: the Bookmarks mode that typing enters has no chip. */
+-#urlbar[opz-bookmarks-auto] > .urlbar-input-container > #urlbar-search-mode-indicator {
+-  display: none;
+-}
+-
+ /* Opz: while the page in the current tab loads (the reload button shows
+  * stop), a light sweeps along a thin line under the idle address. It is in
+  * the address bar's text color, so it follows the theme. */

@@ -69,8 +69,10 @@ pref("sidebar.visibility", "always-show");
 pref("opz.sidebar.expandOnHover", true);
 
 // --- URL bar: no search-engine switcher button (classic URL bar) -------------
-// The engine icons come back as one-off buttons at the bottom of the dropdown.
 pref("browser.urlbar.scotchBonnet.enableOverride", false);
+// The classic URL bar would show the engine icons as one-off buttons at the
+// bottom of the dropdown ("This time, search with:"); they are turned off.
+pref("browser.urlbar.scotchBonnet.disableOneOffs", true);
 
 // --- Bookmarks toolbar hidden, and no "Import bookmarks..." button on it -----
 // Ctrl+Shift+B (Cmd+Shift+B on macOS) still shows the toolbar.
@@ -217,3 +219,7 @@ pref("opz.toolbar.alwaysShowButtons", true);
 // about:preferences shows the Opz settings (patch 0079). Turn this off to get
 // the Firefox settings there; ?ui=classic in the URL shows them once.
 pref("opz.settings.ui", true);
+
+// --- Link preview (patch 0090) ----------------------------------------------
+// Shift+click on a link shows the page in a card over the current page.
+pref("opz.peek.enabled", true);

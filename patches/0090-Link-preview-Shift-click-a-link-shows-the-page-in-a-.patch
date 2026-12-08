@@ -1,0 +1,451 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Opz Browser <opz@localhost>
+Date: Tue, 8 Dec 2026 11:33:37 +0700
+Subject: [PATCH] Link preview: Shift+click a link shows the page in a card
+ over the current page
+
+---
+ browser/actors/ClickHandlerParent.sys.mjs     |   9 +
+ browser/actors/LinkHandlerParent.sys.mjs      |   2 +-
+ .../base/content/browser-context.inc.xhtml    |   4 +
+ browser/base/content/browser-context.js       |   3 +
+ browser/base/content/browser-main.js          |   1 +
+ browser/base/content/main-popupset.js         |   2 +-
+ browser/base/content/nsContextMenu.sys.mjs    |  15 ++
+ browser/base/content/opz/peek.js              | 169 ++++++++++++++++++
+ browser/base/content/opz/settings.mjs         |   5 +
+ browser/base/jar.mn                           |   1 +
+ browser/themes/shared/browser-shared.css      |  99 ++++++++++
+ 11 files changed, 308 insertions(+), 2 deletions(-)
+ create mode 100644 browser/base/content/opz/peek.js
+
+diff --git a/browser/actors/ClickHandlerParent.sys.mjs b/browser/actors/ClickHandlerParent.sys.mjs
+index c06993a8f5..85af8a714b 100644
+--- a/browser/actors/ClickHandlerParent.sys.mjs
++++ b/browser/actors/ClickHandlerParent.sys.mjs
+@@ -98,6 +98,15 @@ export class ClickHandlerParent extends JSWindowActorParent {
+       /* Skip invalid URIs. */
+     }
+ 
++    if (window.opzPeek?.isPeekClick(data)) {
++      window.opzPeek.open(data.href, {
++        triggeringPrincipal: data.triggeringPrincipal,
++        referrerInfo: lazy.E10SUtils.deserializeReferrerInfo(data.referrerInfo),
++        userContextId: data.originAttributes.userContextId,
++      });
++      return;
++    }
++
+     // This part is based on handleLinkClick.
+     var where = lazy.BrowserUtils.whereToOpenLink(data);
+     if (where == "current") {
+diff --git a/browser/actors/LinkHandlerParent.sys.mjs b/browser/actors/LinkHandlerParent.sys.mjs
+index 0bc4b102e4..6d875acee5 100644
+--- a/browser/actors/LinkHandlerParent.sys.mjs
++++ b/browser/actors/LinkHandlerParent.sys.mjs
+@@ -87,7 +87,7 @@ export class LinkHandlerParent extends JSWindowActorParent {
+ 
+   receiveMessage(aMsg) {
+     let browser = this.browsingContext.top.embedderElement;
+-    if (!browser) {
++    if (!browser || browser == browser.documentGlobal?.opzPeek?._browser) {
+       return;
+     }
+ 
+diff --git a/browser/base/content/browser-context.inc.xhtml b/browser/base/content/browser-context.inc.xhtml
+index e4c9273b06..67df0d085c 100644
+--- a/browser/base/content/browser-context.inc.xhtml
++++ b/browser/base/content/browser-context.inc.xhtml
+@@ -87,6 +87,10 @@
+                 data-l10n-id="main-context-menu-open-link-new-tab"
+                 data-usercontextid="0"
+                 />
++      <menuitem id="context-openlinkinpeek"
++                class="context-menu-open-link"
++                label="Open Link in Preview"
++                />
+       <menuitem id="context-openlinkinsplitview"
+                 class="context-menu-open-link"
+                 data-l10n-id="main-context-menu-open-link-split-view"
+diff --git a/browser/base/content/browser-context.js b/browser/base/content/browser-context.js
+index e8956d1211..ec5b7534ea 100644
+--- a/browser/base/content/browser-context.js
++++ b/browser/base/content/browser-context.js
+@@ -43,6 +43,9 @@ document.addEventListener(
+         case "context-openlinkintab":
+           gContextMenu.openLinkInTab(event);
+           break;
++        case "context-openlinkinpeek":
++          gContextMenu.openLinkInPeek();
++          break;
+         case "context-openlink":
+           gContextMenu.openLink();
+           break;
+diff --git a/browser/base/content/browser-main.js b/browser/base/content/browser-main.js
+index c96c05880f..32f2011d89 100644
+--- a/browser/base/content/browser-main.js
++++ b/browser/base/content/browser-main.js
+@@ -15,6 +15,7 @@
+     Services.scriptloader.loadSubScript("chrome://browser/content/browser-development-helpers.js", this);
+   }
+   Services.scriptloader.loadSubScript("chrome://browser/content/browser-pageActions.js", this);
++  Services.scriptloader.loadSubScript("chrome://browser/content/opz/peek.js", this);
+   Services.scriptloader.loadSubScript("chrome://browser/content/sidebar/browser-sidebar.js", this);
+   Services.scriptloader.loadSubScript("chrome://browser/content/browser-customtitlebar.js", this);
+   Services.scriptloader.loadSubScript("chrome://browser/content/browser-unified-extensions.js", this);
+diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
+index 7b52344854..cffcf4e4e6 100644
+--- a/browser/base/content/main-popupset.js
++++ b/browser/base/content/main-popupset.js
+@@ -989,7 +989,7 @@ window.addEventListener(
+     };
+     let onMove = event => {
+       // Dragging something (a tab, a selection) is not asking for anything.
+-      if (event.buttons) {
++      if (event.buttons || root.hasAttribute("opz-peek-open")) {
+         return;
+       }
+       if (
+diff --git a/browser/base/content/nsContextMenu.sys.mjs b/browser/base/content/nsContextMenu.sys.mjs
+index 15b59a29dc..3a3c484799 100644
+--- a/browser/base/content/nsContextMenu.sys.mjs
++++ b/browser/base/content/nsContextMenu.sys.mjs
+@@ -549,6 +549,12 @@ export class nsContextMenu {
+     );
+     this.showItem("context-openlinkprivate", shouldShow && !isWindowPrivate);
+     this.showItem("context-openlinksmartwindow", false);
++    this.showItem(
++      "context-openlinkinpeek",
++      shouldShow &&
++        window.opzPeek?.enabled &&
++        window.opzPeek.canOpen(this.linkURL)
++    );
+     this.showItem("context-openlinkintab", shouldShow && !inContainer);
+     this.showItem("context-openlinkincontainertab", shouldShow && inContainer);
+     this.showItem(
+@@ -1622,6 +1628,15 @@ export class nsContextMenu {
+     );
+   }
+ 
++  openLinkInPeek() {
++    let params = this._openLinkInParameters({});
++    this.window.opzPeek.open(this.linkURL, {
++      triggeringPrincipal: params.triggeringPrincipal,
++      referrerInfo: params.referrerInfo,
++      userContextId: this.contentData.userContextId || 0,
++    });
++  }
++
+   // Open linked-to URL in a new split view
+   openLinkInSplitView() {
+     let win = this.window;
+diff --git a/browser/base/content/opz/peek.js b/browser/base/content/opz/peek.js
+new file mode 100644
+index 0000000000..66d96b8431
+--- /dev/null
++++ b/browser/base/content/opz/peek.js
+@@ -0,0 +1,169 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++// Link preview: Shift+click on a link (or "Open link in preview" in the link
++// menu) shows the page in a card over the current page.
++var opzPeek = {
++  PREF: "opz.peek.enabled",
++  _overlay: null,
++  _browser: null,
++
++  get enabled() {
++    return Services.prefs.getBoolPref(this.PREF, true);
++  },
++
++  get isOpen() {
++    return !!this._overlay && !this._overlay.hidden;
++  },
++
++  canOpen(url) {
++    try {
++      return ["http", "https"].includes(Services.io.extractScheme(url));
++    } catch (e) {
++      return false;
++    }
++  },
++
++  isPeekClick(data) {
++    return (
++      this.enabled &&
++      data.button == 0 &&
++      data.shiftKey &&
++      !data.ctrlKey &&
++      !data.metaKey &&
++      !data.altKey &&
++      this.canOpen(data.href)
++    );
++  },
++
++  _build() {
++    const HTML = "http://www.w3.org/1999/xhtml";
++    let make = (tag, props = {}) => {
++      let node = document.createElementNS(HTML, tag);
++      for (let [k, v] of Object.entries(props)) {
++        node.setAttribute(k, v);
++      }
++      return node;
++    };
++    let overlay = make("div", {
++      id: "opz-peek",
++      popover: "manual",
++      hidden: "true",
++    });
++    let buttons = make("div", { class: "opz-peek-buttons" });
++    let close = make("button", {
++      id: "opz-peek-close",
++      title: "Close (Esc)",
++      "aria-label": "Close preview",
++    });
++    let expand = make("button", {
++      id: "opz-peek-expand",
++      title: "Open in a tab",
++      "aria-label": "Open preview in a tab",
++    });
++    buttons.append(close, expand);
++    let card = make("div", { class: "opz-peek-card" });
++    overlay.append(buttons, card);
++    overlay.addEventListener("mousedown", e => {
++      if (e.target == overlay) {
++        this.close();
++      }
++    });
++    close.addEventListener("click", () => this.close());
++    expand.addEventListener("click", () => this.expand());
++    document.body.append(overlay);
++    this._overlay = overlay;
++    return overlay;
++  },
++
++  open(url, { triggeringPrincipal, referrerInfo, userContextId } = {}) {
++    this.close();
++    let overlay = this._overlay || this._build();
++    let browser = document.createXULElement("browser");
++    for (let [k, v] of Object.entries({
++      type: "content",
++      remote: "true",
++      maychangeremoteness: "true",
++      messagemanagergroup: "browsers",
++      tooltip: "aHTMLTooltip",
++      contextmenu: "contentAreaContextMenu",
++      autocompletepopup: "PopupAutoComplete",
++      flex: "1",
++    })) {
++      browser.setAttribute(k, v);
++    }
++    if (userContextId) {
++      browser.setAttribute("usercontextid", userContextId);
++    }
++    let uri = Services.io.newURI(url);
++    browser.setAttribute(
++      "remoteType",
++      ChromeUtils.predictRemoteTypeForURI(url, {
++        window,
++        userContextId: userContextId || 0,
++      })
++    );
++    overlay.querySelector(".opz-peek-card").replaceChildren(browser);
++    this._browser = browser;
++    overlay.hidden = false;
++    overlay.showPopover();
++    document.documentElement.setAttribute("opz-peek-open", "true");
++    window.addEventListener("keydown", this, true);
++    window.addEventListener("TabSelect", this);
++    browser.loadURI(uri, {
++      triggeringPrincipal:
++        triggeringPrincipal ||
++        Services.scriptSecurityManager.createNullPrincipal({
++          userContextId: userContextId || 0,
++        }),
++      referrerInfo,
++      hasValidUserGestureActivation: true,
++    });
++    browser.focus();
++  },
++
++  close() {
++    if (!this.isOpen) {
++      return;
++    }
++    window.removeEventListener("keydown", this, true);
++    window.removeEventListener("TabSelect", this);
++    this._overlay.hidePopover();
++    this._overlay.hidden = true;
++    this._overlay.querySelector(".opz-peek-card").replaceChildren();
++    this._browser = null;
++    document.documentElement.removeAttribute("opz-peek-open");
++    gBrowser.selectedBrowser.focus();
++  },
++
++  expand() {
++    if (!this.isOpen) {
++      return;
++    }
++    let browser = this._browser;
++    let url = browser.currentURI.spec;
++    let userContextId = parseInt(browser.getAttribute("usercontextid")) || 0;
++    let triggeringPrincipal = browser.contentPrincipal;
++    this.close();
++    if (!this.canOpen(url)) {
++      return;
++    }
++    gBrowser.selectedTab = gBrowser.addTab(url, {
++      userContextId,
++      triggeringPrincipal,
++    });
++  },
++
++  handleEvent(event) {
++    if (event.type == "keydown") {
++      if (event.key == "Escape") {
++        event.preventDefault();
++        event.stopPropagation();
++        this.close();
++      }
++    } else if (event.type == "TabSelect") {
++      this.close();
++    }
++  },
++};
+diff --git a/browser/base/content/opz/settings.mjs b/browser/base/content/opz/settings.mjs
+index 1376b90fad..02a5801ced 100644
+--- a/browser/base/content/opz/settings.mjs
++++ b/browser/base/content/opz/settings.mjs
+@@ -304,6 +304,11 @@ const SECTIONS = [
+       {
+         title: "Links",
+         rows: [
++          toggle(
++            "opz.peek.enabled",
++            "Shift+click a link to preview it",
++            "Shows the page in a card over this one."
++          ),
+           link(
+             "Containers",
+             "Keep sites in separate containers.",
+diff --git a/browser/base/jar.mn b/browser/base/jar.mn
+index a9c38559f5..896901fb79 100644
+--- a/browser/base/jar.mn
++++ b/browser/base/jar.mn
+@@ -20,6 +20,7 @@ browser.jar:
+         content/browser/opz/settings.mjs              (content/opz/settings.mjs)
+         content/browser/opz/settings.css              (content/opz/settings.css)
+         content/browser/opz/settings-switch.js        (content/opz/settings-switch.js)
++        content/browser/opz/peek.js                   (content/opz/peek.js)
+         content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
+         content/browser/logos/firefox-enterprise.svg  (content/logos/firefox-enterprise.svg)
+         content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
+diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
+index 8af202065d..bbd3494b14 100644
+--- a/browser/themes/shared/browser-shared.css
++++ b/browser/themes/shared/browser-shared.css
+@@ -1850,3 +1850,102 @@ popupnotificationcontent {
+   opacity: 1;
+ }
+ 
++
++#opz-peek {
++  position: fixed;
++  inset: 0;
++  z-index: 1000;
++  display: flex;
++  align-items: stretch;
++  justify-content: center;
++  gap: 10px;
++  padding: 14px 0;
++  width: auto;
++  height: auto;
++  max-width: none;
++  max-height: none;
++  margin: 0;
++  border: none;
++  overflow: visible;
++  color: inherit;
++  background: light-dark(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
++  animation: opz-peek-fade 0.15s ease-out;
++
++  &[hidden] {
++    display: none;
++  }
++
++  & > .opz-peek-card {
++    display: flex;
++    flex: 0 1 70%;
++    min-width: 0;
++    overflow: hidden;
++    border-radius: 14px;
++    background: light-dark(#fff, #1c1b22);
++    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
++    animation: opz-peek-rise 0.2s ease-out;
++  }
++
++  & > .opz-peek-buttons {
++    display: flex;
++    flex-direction: column;
++    gap: 8px;
++    padding-top: 6px;
++    order: -1;
++    margin-inline-start: -42px;
++  }
++
++  & button {
++    appearance: none;
++    box-sizing: border-box;
++    width: 32px;
++    height: 32px;
++    padding: 0;
++    border: none;
++    border-radius: 50%;
++    color: light-dark(#222, #f0f0f4);
++    background: light-dark(#fff, #3a3945) center / 16px no-repeat;
++    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
++    -moz-context-properties: fill;
++    fill: currentColor;
++
++    &:hover {
++      background-color: light-dark(#ececf0, #4c4b58);
++    }
++
++    &:active {
++      background-color: light-dark(#dcdce2, #5b5a68);
++    }
++  }
++
++  & #opz-peek-close {
++    background-image: url("chrome://global/skin/icons/close.svg");
++  }
++
++  & #opz-peek-expand {
++    background-image: url("chrome://browser/skin/fullscreen.svg");
++  }
++}
++
++@keyframes opz-peek-fade {
++  from {
++    opacity: 0;
++  }
++}
++
++@keyframes opz-peek-rise {
++  from {
++    transform: translateY(16px) scale(0.98);
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  #opz-peek,
++  #opz-peek > .opz-peek-card {
++    animation: none;
++  }
++}
++
++:root[opz-peek-open] #browser {
++  filter: blur(10px);
++}
