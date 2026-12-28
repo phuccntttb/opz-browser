@@ -26,5 +26,11 @@ thư mục `opz/`.
 - **Cập nhật:** bản phát hành từ full build ([Bản tự cập nhật](self-update.md)) tự cập nhật từ server của Opz.
   Bản artifact cũ (không có updater) thì giải nén đè thư mục `opz/`.
 - **Window class / Wayland app_id:** `opz`.
+- **Video H.264 và âm thanh AAC** (YouTube live, nhiều trang video): Opz dùng `libavcodec` của hệ thống
+  nếu có, không thì dùng bộ giải mã đi kèm trong `opz/codecs/`. Không cần cài gì thêm.
+  - Bản đi kèm không có HEVC và không giải mã H.264 bằng GPU. Cần thì cài `libavcodec` của hệ thống
+    (Ubuntu 24.04: `sudo apt install libavcodec60`) rồi thoát hẳn Opz và mở lại.
+  - Bản phát hành cũ không có thư mục `codecs/`: YouTube live báo "Your browser can't play this video"
+    khi máy chưa có `libavcodec`.
 
 [← Mục lục](../README.md)

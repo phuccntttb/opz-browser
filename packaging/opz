@@ -9,4 +9,14 @@ export XUL_APP_FILE="$here/browser/application.ini"
 # instead of the bare binary (toolkit/xre/nsNativeAppSupportUnix.cpp,
 # browser/components/shell/nsGNOMEShellService.cpp).
 export MOZ_APP_LAUNCHER="$here/opz"
+# H.264 and AAC come from the system's libavcodec, as in Firefox. Without one
+# (Ubuntu does not install it by default) use the decoders shipped in codecs/
+# (scripts/build-codecs.sh). The system's own copy goes first: it gets security
+# updates and can do more (HEVC, hardware decoding). 58 to 63: the versions
+# Firefox can use (dom/media/platforms/ffmpeg/FFmpegRuntimeLinker.cpp).
+if [ -d "$here/codecs" ] &&
+   ! PATH="$PATH:/usr/sbin:/sbin" ldconfig -p 2>/dev/null |
+       grep -Eq 'libavcodec\.so\.(5[89]|6[0-3]) .*x86-64'; then
+    export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$here/codecs"
+fi
 exec "$here/opz-bin" "$@"

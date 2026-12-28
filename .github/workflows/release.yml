@@ -116,6 +116,11 @@ jobs:
           OPZ_BUILD=full scripts/bootstrap.sh
           scripts/apply.sh
 
+      # H.264 and AAC decoders for the package. Before the long build, so a
+      # failed download shows up right away; package.sh takes them from the cache.
+      - name: Build codecs
+        run: OPZ_BUILD=full scripts/build-codecs.sh
+
       - name: Build
         id: build
         # Fails before the job's limit, so the compiler cache is still saved.

@@ -30,6 +30,10 @@ Các bước `package.sh` thực hiện:
 - Đổi tên binary thật `firefox-bin` thành `opz-bin`, bỏ stub `firefox`.
 - Thêm launcher `opz`, `browser/application.ini` của Opz, `00-opz.js`,
   `distribution/policies.json` và file menu.
+- Thêm `codecs/`: bộ giải mã H.264 và AAC cho máy không có `libavcodec` (`scripts/build-codecs.sh`:
+  FFmpeg tối giản, LGPL, ~3 MB, build ~75s lần đầu rồi lấy từ cache). Cần `nasm` và trình biên dịch;
+  full build dùng clang + sysroot của Mozilla để chạy được trên Linux cũ, và dừng nếu không có. Artifact build
+  chỉ cảnh báo rồi đóng gói tiếp. Nâng phiên bản FFmpeg: sửa đầu script.
 - Chạy thử `opz --version`; nếu không ra "Opz" thì dừng.
 
 [← Mục lục](../README.md)

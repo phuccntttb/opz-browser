@@ -29,6 +29,7 @@ opz/
 │   ├── build.sh           ./mach build   (build.sh faster: chỉ JS/CSS/HTML)
 │   ├── run.sh             ./mach run     (profile tạm trong objdir)
 │   ├── package.sh         ./mach package + repack → dist/opz-<ver>.linux-x86_64.tar.xz
+│   ├── build-codecs.sh    bộ giải mã H.264/AAC cho gói Linux (package.sh gọi nó)
 │   ├── install-local.sh   package.sh + cài/cập nhật ~/Apps/opz (giữ bản cũ để rollback)
 │   ├── mar-keys.sh        tạo khoá ký .mar (một lần)
 │   ├── release.sh         bản phát hành tự cập nhật: gói + .mar đã ký + update.xml

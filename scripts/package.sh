@@ -11,6 +11,7 @@
 #   + browser/defaults/preferences/00-opz.js   (prefs/opz.js)
 #   + distribution/policies.json               (prefs/policies.json)
 #   + opz.desktop.in, install-desktop.sh       (menu entry, run by the user)
+#   + codecs/                H.264 and AAC decoders (scripts/build-codecs.sh)
 set -euo pipefail
 . "$(dirname "$0")/../env.sh"
 [ "$OPZ_OS" = linux ] || { echo "package: only Linux is supported (this is $OPZ_OS)" >&2; exit 1; }
@@ -46,6 +47,30 @@ install -m 644 "$ini" "$app/browser/application.ini"
 install -D -m 644 "$OPZ_ROOT/prefs/opz.js" "$app/browser/defaults/preferences/00-opz.js"
 # OPZ_POLICIES: release.sh passes the release policies (updates on).
 install -D -m 644 "${OPZ_POLICIES:-$OPZ_ROOT/prefs/policies.json}" "$app/distribution/policies.json"
+# H.264 and AAC decoders for systems without libavcodec. They must run on every
+# Linux that libxul.so runs on, so they may not need a newer glibc than it.
+# A release (full build) must have them; a local package goes on without.
+add_codecs() {
+    "$OPZ_ROOT/scripts/build-codecs.sh" "$app/codecs" || return 1
+    python3 - "$app/libxul.so" "$app"/codecs/*.so.* <<'EOF'
+import re, sys
+def glibc(path):
+    data = open(path, "rb").read()
+    return max(tuple(map(int, v.split(b"."))) for v in re.findall(rb"\0GLIBC_(\d+\.\d+)(?=[\0.])", data))
+need = glibc(sys.argv[1])
+bad = [f for f in sys.argv[2:] if glibc(f) > need]
+for f in bad:
+    print("package: %s needs glibc %d.%d, libxul.so only %d.%d" % ((f,) + glibc(f) + need), file=sys.stderr)
+sys.exit(1 if bad else 0)
+EOF
+}
+if ! add_codecs; then
+    if [ "$OPZ_BUILD" = full ]; then
+        echo "package: no usable H.264/AAC decoders (see above; OPZ_BUILD=full scripts/bootstrap.sh fetches the compiler)" >&2
+        exit 1
+    fi
+    echo "package: WARNING: H.264/AAC decoders missing or only for this machine's Linux (see above); fine for local use" >&2
+fi
 # The top-level application.ini says "This file is not used"; drop it so the
 # only app data in the package is Opz's.
 rm -f "$app/application.ini"

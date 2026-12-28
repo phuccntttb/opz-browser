@@ -40,6 +40,8 @@ Chạy sau mỗi lần build lớn hoặc nâng cấp Firefox:
   thì không hiện nữa.
 - [ ] **GPC:** `about:config` → `privacy.globalprivacycontrol.enabled` = true.
 - [ ] **DRM:** phát một video DRM (bật DRM khi được hỏi).
+- [ ] **H.264/AAC (Linux):** trên máy không có `libavcodec` (`ldconfig -p | grep libavcodec` không ra gì),
+  mở một live stream YouTube → có hình và tiếng.
 - [ ] **Web app (Linux):** mở Gmail, bấm nút "Add tab to taskbar" ở ô URL → có cửa sổ app riêng
   và app có trong menu ứng dụng; đóng rồi mở lại từ menu; bấm lại nút trong cửa sổ app → app bị gỡ. Trong cửa sổ app thanh công cụ ẩn,
   rê lên mép trên thì hiện, rời chuột thì ẩn; Ctrl+L giữ nó hiện. Cửa sổ thường: bấm phải chỗ
