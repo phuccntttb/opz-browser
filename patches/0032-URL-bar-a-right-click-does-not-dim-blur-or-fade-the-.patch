@@ -13,7 +13,7 @@ covered and blurred the window around a closed bar.
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index d9be624b25..3d203249dd 100644
+index d8a39728c2..fffb0c59c0 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1809,7 +1809,7 @@ toolbar[inactive="true"] .urlbar,

@@ -19,10 +19,10 @@ TaskbarTabs.setStartUrl patches the registry's startUrl.
  4 files changed, 142 insertions(+)
 
 diff --git a/browser/components/taskbartabs/TaskbarTabs.sys.mjs b/browser/components/taskbartabs/TaskbarTabs.sys.mjs
-index d6accedc50..1e2e012392 100644
+index aa03216912..f44f7527dc 100644
 --- a/browser/components/taskbartabs/TaskbarTabs.sys.mjs
 +++ b/browser/components/taskbartabs/TaskbarTabs.sys.mjs
-@@ -225,6 +225,33 @@ export const TaskbarTabs = new (class {
+@@ -241,6 +241,33 @@ export const TaskbarTabs = new (class {
      };
    }
  
@@ -57,7 +57,7 @@ index d6accedc50..1e2e012392 100644
      await this.#ready;
      return this.#registry.resetForTests(...args);
 diff --git a/browser/components/taskbartabs/TaskbarTabsPageAction.sys.mjs b/browser/components/taskbartabs/TaskbarTabsPageAction.sys.mjs
-index f16f137529..250343ccaa 100644
+index 6d357bf1c3..8b68c32bab 100644
 --- a/browser/components/taskbartabs/TaskbarTabsPageAction.sys.mjs
 +++ b/browser/components/taskbartabs/TaskbarTabsPageAction.sys.mjs
 @@ -55,6 +55,11 @@ export const TaskbarTabsPageAction = {
@@ -167,7 +167,7 @@ index f16f137529..250343ccaa 100644
 +  }
 +}
 diff --git a/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs b/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs
-index ae51b4c608..8dcf652174 100644
+index 962e2a041b..1458224ae5 100644
 --- a/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs
 +++ b/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs
 @@ -148,6 +148,9 @@ class TaskbarTab {

@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: Expand sidebar on hover toggle in the tab context menu
  2 files changed, 55 insertions(+)
 
 diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
-index fd327e1c49..54488f56f2 100644
+index fd02275489..8cfd4cb0c8 100644
 --- a/browser/components/sidebar/browser-sidebar.js
 +++ b/browser/components/sidebar/browser-sidebar.js
-@@ -2645,6 +2645,11 @@ var SidebarController = {
+@@ -2660,6 +2660,11 @@ var SidebarController = {
      if (this._state.launcherExpanded) {
        return;
      }
@@ -24,7 +24,7 @@ index fd327e1c49..54488f56f2 100644
      if (this._activeViewTransition || this._isMenuPopupOpen()) {
        return;
      }
-@@ -2871,6 +2876,26 @@ ChromeUtils.defineESModuleGetters(SidebarController, {
+@@ -2886,6 +2891,26 @@ ChromeUtils.defineESModuleGetters(SidebarController, {
      "chrome://browser/content/sidebar/sidebar-permissions.mjs",
  });
  

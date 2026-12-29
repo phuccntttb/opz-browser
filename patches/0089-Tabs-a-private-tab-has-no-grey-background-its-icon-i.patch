@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: a private tab has no grey background, its icon in the
  1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index 025c0a6fa7..3fb09cf4ff 100644
+index b287d34586..b5aba87da3 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3699,22 +3699,16 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3736,22 +3736,16 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
    }
  
    > .tab-stack > .tab-background {
@@ -37,7 +37,7 @@ index 025c0a6fa7..3fb09cf4ff 100644
      }
    }
  
-@@ -3769,6 +3763,12 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3806,6 +3800,12 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
  
    &[opz-private] {
      --identity-icon: url("chrome://browser/skin/privateBrowsing.svg");

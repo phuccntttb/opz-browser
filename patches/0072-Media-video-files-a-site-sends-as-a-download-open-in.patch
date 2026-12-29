@@ -24,7 +24,7 @@ download. Turned off with opz.media.open_video_attachments_inline = false.
  create mode 100644 browser/modules/OpzInlineVideo.sys.mjs
 
 diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
-index 763b45c0a9..e40ca7a82e 100644
+index 59d05e8b7a..5f496bd42e 100644
 --- a/browser/components/BrowserComponents.manifest
 +++ b/browser/components/BrowserComponents.manifest
 @@ -199,6 +199,7 @@ category browser-first-window-ready resource://gre/modules/SandboxUtils.sys.mjs

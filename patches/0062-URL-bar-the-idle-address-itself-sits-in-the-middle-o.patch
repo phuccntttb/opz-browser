@@ -14,10 +14,10 @@ of the bar and shifts it by half the difference.
  2 files changed, 33 insertions(+), 1 deletion(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index b6d470569e..07267935a8 100644
+index 01c93d4871..937cf903d4 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -910,6 +910,36 @@ window.addEventListener(
+@@ -903,6 +903,36 @@ window.addEventListener(
    { once: true }
  );
  
@@ -55,7 +55,7 @@ index b6d470569e..07267935a8 100644
  function opzTrackToolbarPopup(event) {
    let popup = event.target;
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 677e5d96c4..e51c4efc93 100644
+index 607fc8297a..0b9e000e8a 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1698,7 +1698,9 @@ toolbar[inactive="true"] .urlbar,

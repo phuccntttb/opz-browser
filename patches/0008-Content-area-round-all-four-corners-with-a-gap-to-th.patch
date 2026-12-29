@@ -9,10 +9,10 @@ Subject: [PATCH] Content area: round all four corners, with a gap to the
  1 file changed, 29 insertions(+)
 
 diff --git a/browser/themes/shared/tabbrowser/content-area.css b/browser/themes/shared/tabbrowser/content-area.css
-index ab74093ad7..8cdc98fef6 100644
+index 2e84e99a5b..765a9357c1 100644
 --- a/browser/themes/shared/tabbrowser/content-area.css
 +++ b/browser/themes/shared/tabbrowser/content-area.css
-@@ -614,6 +614,35 @@
+@@ -634,6 +634,35 @@
    }
  }
  
@@ -45,6 +45,6 @@ index ab74093ad7..8cdc98fef6 100644
 +  }
 +}
 +
- /* Split view */
+ /* Address footer */
  
- split-view-footer {
+ address-footer {

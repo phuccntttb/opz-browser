@@ -13,10 +13,10 @@ Subject: [PATCH] Containers: Add new container opens a tab in the new
  5 files changed, 38 insertions(+), 9 deletions(-)
 
 diff --git a/browser/base/content/browser.js b/browser/base/content/browser.js
-index 08693a9dba..36d37456e7 100644
+index fac2bea55a..840e4e414f 100644
 --- a/browser/base/content/browser.js
 +++ b/browser/base/content/browser.js
-@@ -1577,6 +1577,12 @@ function CreateContainerTabMenu(event) {
+@@ -1581,6 +1581,12 @@ function CreateContainerTabMenu(event) {
    createUserContextMenu(event, {
      showDefaultTab: true,
      containerSource: "new_tab_button",
@@ -30,7 +30,7 @@ index 08693a9dba..36d37456e7 100644
    // Opz: "New private tab" right under "New Tab".
    OpzPrivateTabs.addNewTabMenuItem(window, event.target);
 diff --git a/browser/base/content/utilityOverlay.js b/browser/base/content/utilityOverlay.js
-index 3b8782f6fc..1a8c4b84f4 100644
+index 397864627f..53f7e0a013 100644
 --- a/browser/base/content/utilityOverlay.js
 +++ b/browser/base/content/utilityOverlay.js
 @@ -189,6 +189,7 @@ function createUserContextMenu(
@@ -41,7 +41,7 @@ index 3b8782f6fc..1a8c4b84f4 100644
    } = {}
  ) {
    target = target || event.target;
-@@ -296,7 +297,12 @@ function createUserContextMenu(
+@@ -292,7 +293,12 @@ function createUserContextMenu(
    if (showAddContainer) {
      let menuitem = createMenuItem({ l10nId: "user-context-add-container2" });
      onActivate(menuitem, () =>

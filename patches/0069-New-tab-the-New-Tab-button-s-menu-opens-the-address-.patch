@@ -10,7 +10,7 @@ Subject: [PATCH] New tab: the New Tab button's menu opens the address bar with
  2 files changed, 43 insertions(+), 1 deletion(-)
 
 diff --git a/browser/base/content/browser-commands.js b/browser/base/content/browser-commands.js
-index 25d5ed59e0..5c41c82304 100644
+index dce3a798ca..6400f80597 100644
 --- a/browser/base/content/browser-commands.js
 +++ b/browser/base/content/browser-commands.js
 @@ -255,6 +255,17 @@ var BrowserCommands = {
@@ -32,10 +32,10 @@ index 25d5ed59e0..5c41c82304 100644
        // Hidden until its results are in, so the bar and the results appear
        // together; the timeout covers a query with nothing to show.
 diff --git a/browser/base/content/browser.js b/browser/base/content/browser.js
-index 36d37456e7..04973adfd9 100644
+index 840e4e414f..7bbe197827 100644
 --- a/browser/base/content/browser.js
 +++ b/browser/base/content/browser.js
-@@ -1964,12 +1964,43 @@ let gFileMenu = {
+@@ -1968,12 +1968,43 @@ let gFileMenu = {
   *        A click event on a userContext File Menu option
   */
  function openNewUserContextTab(event) {

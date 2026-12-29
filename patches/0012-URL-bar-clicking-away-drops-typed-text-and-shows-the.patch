@@ -9,10 +9,10 @@ Subject: [PATCH] URL bar: clicking away drops typed text and shows the page
  1 file changed, 39 insertions(+), 20 deletions(-)
 
 diff --git a/browser/components/urlbar/content/UrlbarInputBase.mjs b/browser/components/urlbar/content/UrlbarInputBase.mjs
-index 809e28e2e9..fd3e7d3f25 100644
+index bbb4d8828e..ba6cf2b6a5 100644
 --- a/browser/components/urlbar/content/UrlbarInputBase.mjs
 +++ b/browser/components/urlbar/content/UrlbarInputBase.mjs
-@@ -315,6 +315,7 @@ ${
+@@ -314,6 +314,7 @@ ${
    // Bumped on each input-driven search; a deferred-Enter snapshots it so its
    // async keyup can tell whether a fresh search has started since.
    #inputEpoch = 0;
@@ -20,7 +20,7 @@ index 809e28e2e9..fd3e7d3f25 100644
  
    valueIsTyped = false;
  
-@@ -4315,26 +4316,31 @@ ${
+@@ -4294,26 +4295,31 @@ ${
      // Notify about the start of navigation.
      this.#notifyStartNavigation(resultDetails);
  
@@ -72,7 +72,7 @@ index 809e28e2e9..fd3e7d3f25 100644
      }
    }
  
-@@ -5275,6 +5281,19 @@ ${
+@@ -5225,6 +5231,19 @@ ${
      // when they focus and select the address bar.
      this.#preventClickSelectsAll = false;
  

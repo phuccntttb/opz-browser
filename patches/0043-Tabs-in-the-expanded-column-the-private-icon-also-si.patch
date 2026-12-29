@@ -9,10 +9,10 @@ Subject: [PATCH] Tabs: in the expanded column the private icon also sits where
  1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index d0f448f55a..e5700cbb3a 100644
+index 499de80241..ef085f6efa 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3755,13 +3755,17 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3792,13 +3792,17 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
    }
  }
  

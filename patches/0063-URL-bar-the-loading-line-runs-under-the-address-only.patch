@@ -11,7 +11,7 @@ the icons beside it.
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index e51c4efc93..42b7a35c47 100644
+index 0b9e000e8a..8b5b978801 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1913,13 +1913,13 @@ toolbar[inactive="true"] .urlbar,

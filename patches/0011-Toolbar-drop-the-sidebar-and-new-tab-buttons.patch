@@ -8,7 +8,7 @@ Subject: [PATCH] Toolbar: drop the sidebar and new tab buttons
  1 file changed, 39 insertions(+), 1 deletion(-)
 
 diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
-index 312f18ba90..4a2ca6bd50 100644
+index 3554435812..ec60c2f53d 100644
 --- a/browser/components/customizableui/CustomizableUI.sys.mjs
 +++ b/browser/components/customizableui/CustomizableUI.sys.mjs
 @@ -67,6 +67,13 @@ var kVersion = 28;

@@ -9,7 +9,7 @@ Subject: [PATCH] Toolbar: put the downloads button back on the toolbar when a
  1 file changed, 21 insertions(+)
 
 diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
-index 2139b80d72..4b008c85f0 100644
+index 9936c0ee21..6ba436fe7c 100644
 --- a/browser/components/customizableui/CustomizableUI.sys.mjs
 +++ b/browser/components/customizableui/CustomizableUI.sys.mjs
 @@ -1121,6 +1121,27 @@ var CustomizableUIInternal = {

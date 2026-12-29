@@ -8,7 +8,7 @@ Subject: [PATCH] URL bar: Escape closes the card together with its results
  1 file changed, 6 insertions(+)
 
 diff --git a/browser/components/urlbar/content/UrlbarChildController.mjs b/browser/components/urlbar/content/UrlbarChildController.mjs
-index 49a7a0fd96..86c74ed7bc 100644
+index 2cb53c3258..cf7770fed9 100644
 --- a/browser/components/urlbar/content/UrlbarChildController.mjs
 +++ b/browser/components/urlbar/content/UrlbarChildController.mjs
 @@ -435,6 +435,12 @@ export class UrlbarChildController {

@@ -8,7 +8,7 @@ Subject: [PATCH] New tab: Tab goes down into the results after Ctrl+T
  1 file changed, 1 insertion(+)
 
 diff --git a/browser/components/urlbar/content/UrlbarChildController.mjs b/browser/components/urlbar/content/UrlbarChildController.mjs
-index 3f988c434d..825d85ef5b 100644
+index 4956bcfe0e..e63837baf1 100644
 --- a/browser/components/urlbar/content/UrlbarChildController.mjs
 +++ b/browser/components/urlbar/content/UrlbarChildController.mjs
 @@ -572,6 +572,7 @@ export class UrlbarChildController {

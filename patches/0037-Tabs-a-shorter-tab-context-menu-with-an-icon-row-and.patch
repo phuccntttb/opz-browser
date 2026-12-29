@@ -19,10 +19,10 @@ for the selected tab.
  3 files changed, 305 insertions(+), 3 deletions(-)
 
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index 5541cf1d3d..6f4393c84f 100644
+index f4541ebd15..4bcaf54098 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
-@@ -345,6 +345,31 @@ export default class SidebarMain extends MozLitElement {
+@@ -346,6 +346,31 @@ export default class SidebarMain extends MozLitElement {
      }
    }
  
@@ -54,7 +54,7 @@ index 5541cf1d3d..6f4393c84f 100644
    async onSidebarPopupShowing(event) {
      // Store the context menu target which holds the id required for managing sidebar items
      let targetHost = event.explicitOriginalTarget.getRootNode().host;
-@@ -605,6 +630,10 @@ export default class SidebarMain extends MozLitElement {
+@@ -606,6 +631,10 @@ export default class SidebarMain extends MozLitElement {
          }
          break;
        case "contextmenu":

@@ -11,10 +11,10 @@ Subject: [PATCH] Firefox View: remove the toolbar button and hide its menu
  3 files changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/browser/base/content/browser-menubar.inc.xhtml b/browser/base/content/browser-menubar.inc.xhtml
-index a6d5b781eb..a7d141c83a 100644
+index 1ac78adaa2..3161fc5151 100644
 --- a/browser/base/content/browser-menubar.inc.xhtml
 +++ b/browser/base/content/browser-menubar.inc.xhtml
-@@ -381,7 +381,9 @@
+@@ -386,7 +386,9 @@
                  hidden="true"
                  data-l10n-id="menu-tools-fxa-re-auth"/>
  

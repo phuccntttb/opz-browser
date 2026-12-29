@@ -10,10 +10,10 @@ Subject: [PATCH] URL bar: a right click opens only the menu, the bar and its
  2 files changed, 18 insertions(+), 7 deletions(-)
 
 diff --git a/browser/components/urlbar/content/UrlbarInputBase.mjs b/browser/components/urlbar/content/UrlbarInputBase.mjs
-index fd3e7d3f25..e67e02781c 100644
+index ba6cf2b6a5..47bd9c83ff 100644
 --- a/browser/components/urlbar/content/UrlbarInputBase.mjs
 +++ b/browser/components/urlbar/content/UrlbarInputBase.mjs
-@@ -4578,6 +4578,8 @@ ${
+@@ -4545,6 +4545,8 @@ ${
          pasteAndGo.id = "paste-and-go";
          pasteAndGo.setAttribute("anonid", "paste-and-go");
          pasteAndGo.addEventListener("command", () => {
@@ -22,7 +22,7 @@ index fd3e7d3f25..e67e02781c 100644
            this._suppressStartQuery = true;
  
            this.select();
-@@ -4593,10 +4595,10 @@ ${
+@@ -4560,10 +4562,10 @@ ${
          return fragment;
        },
        onShowing: async (input, [pasteAndGo]) => {
@@ -35,9 +35,9 @@ index fd3e7d3f25..e67e02781c 100644
 +        // of the window while the menu is up. Paste and go, which doesn't
 +        // want a result selection, closes them itself.
  
-         // The edit context menu is shared with other inputs in chrome, and
-         // only the items we add here conflict, so mark it for this opening
-@@ -5277,6 +5279,7 @@ ${
+         let controller =
+           document.commandDispatcher.getControllerForCommand("cmd_paste");
+@@ -5227,6 +5229,7 @@ ${
      this._handoffSession = undefined;
      this._isHandoffSession = false;
      this.removeAttribute("focused");
@@ -45,7 +45,7 @@ index fd3e7d3f25..e67e02781c 100644
      // Reset this, so that it doesn't cause issues with different tests
      // when they focus and select the address bar.
      this.#preventClickSelectsAll = false;
-@@ -5505,6 +5508,13 @@ ${
+@@ -5455,6 +5458,13 @@ ${
            break;
          }
  
@@ -60,7 +60,7 @@ index fd3e7d3f25..e67e02781c 100644
          this.#preventClickSelectsAll = this.focused;
  
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 5044fdc1fd..12c4f8ab1c 100644
+index ea24880636..87a72f72fe 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1681,7 +1681,8 @@ toolbar[inactive="true"] .urlbar,

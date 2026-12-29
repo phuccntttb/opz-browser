@@ -9,7 +9,7 @@ Subject: [PATCH] URL bar: compact, centered and plain while idle, no
  1 file changed, 69 insertions(+)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 1281c79180..86e54a5a12 100644
+index fa10584a6a..1eca88a8ec 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1676,3 +1676,72 @@ toolbar[inactive="true"] .urlbar,

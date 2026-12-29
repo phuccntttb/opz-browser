@@ -17,10 +17,10 @@ opz.toolbar.autoHide for browser windows (off by default).
  4 files changed, 166 insertions(+), 2 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 809fdf0bd7..b6d470569e 100644
+index 32a9bb98da..01c93d4871 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -831,8 +831,132 @@ window.addEventListener(
+@@ -824,8 +824,132 @@ window.addEventListener(
    { once: true }
  );
  
@@ -154,7 +154,7 @@ index 809fdf0bd7..b6d470569e 100644
    if (!item) {
      item = document.createXULElement("menuitem");
      item.className = "opz-toolbar-option";
-@@ -845,7 +969,7 @@ function opzUpdateToolbarOptions(popup) {
+@@ -838,7 +962,7 @@ function opzUpdateToolbarOptions(popup) {
          !item.hasAttribute("checked")
        )
      );
@@ -175,10 +175,10 @@ index 5c9431b3df..553951bb81 100644
 +    .label = Show toolbar only on hover
 +    .accesskey = t
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index b223cc143c..334ce8aafb 100644
+index 8d7ef7af3a..593bbf7280 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -1811,3 +1811,35 @@ popupnotificationcontent {
+@@ -1798,3 +1798,35 @@ popupnotificationcontent {
  #syncedTabsOpenSelectedInPrivateWindow {
    display: none !important;
  }
@@ -215,10 +215,10 @@ index b223cc143c..334ce8aafb 100644
 +  }
 +}
 diff --git a/browser/themes/shared/tabbrowser/content-area.css b/browser/themes/shared/tabbrowser/content-area.css
-index d441131b85..5974d149ef 100644
+index a1608075eb..bb8c8eff91 100644
 --- a/browser/themes/shared/tabbrowser/content-area.css
 +++ b/browser/themes/shared/tabbrowser/content-area.css
-@@ -635,6 +635,11 @@
+@@ -655,6 +655,11 @@
        margin-inline-end: 0;
      }
  

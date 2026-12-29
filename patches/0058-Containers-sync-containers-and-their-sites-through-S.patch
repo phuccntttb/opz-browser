@@ -20,7 +20,7 @@ synced; the order of containers is not synced.
  create mode 100644 browser/modules/OpzContainerSync.sys.mjs
 
 diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
-index 010e84aa2a..763b45c0a9 100644
+index 4c2820d7a8..59d05e8b7a 100644
 --- a/browser/components/BrowserComponents.manifest
 +++ b/browser/components/BrowserComponents.manifest
 @@ -199,6 +199,7 @@ category browser-first-window-ready resource://gre/modules/SandboxUtils.sys.mjs
