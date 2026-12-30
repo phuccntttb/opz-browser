@@ -11,10 +11,10 @@ Subject: [PATCH] Sidebar: a popup from the hidden tab column or toolbar keeps
  3 files changed, 24 insertions(+), 12 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 9c252ab6ef..9a911a650f 100644
+index 238b5a4939..3ff8248b27 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -1119,7 +1119,7 @@ function opzTrackToolbarPopup(event) {
+@@ -1112,7 +1112,7 @@ function opzTrackToolbarPopup(event) {
    if (!popup.matches?.("menupopup, panel")) {
      return;
    }
@@ -23,7 +23,7 @@ index 9c252ab6ef..9a911a650f 100644
      let anchor = popup.anchorNode || popup.triggerNode;
      // Nodes in sidebar-main's shadow tree, like its tool buttons.
      let host = anchor?.getRootNode?.().host || anchor;
-@@ -1130,6 +1130,16 @@ function opzTrackToolbarPopup(event) {
+@@ -1123,6 +1123,16 @@ function opzTrackToolbarPopup(event) {
      } else {
        return;
      }
@@ -40,7 +40,7 @@ index 9c252ab6ef..9a911a650f 100644
    } else {
      opzToolbarPopups.delete(popup);
      opzSidebarPopups.delete(popup);
-@@ -1142,11 +1152,12 @@ function opzTrackToolbarPopup(event) {
+@@ -1135,11 +1145,12 @@ function opzTrackToolbarPopup(event) {
      "opz-sidebar-reveal",
      opzSidebarPopups.size > 0
    );
@@ -55,10 +55,10 @@ index 9c252ab6ef..9a911a650f 100644
  window.addEventListener("popuphidden", opzTrackToolbarPopup);
  
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index 5a4bb272b3..8af202065d 100644
+index 4428611268..c5f0422790 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -1833,8 +1833,7 @@ popupnotificationcontent {
+@@ -1820,8 +1820,7 @@ popupnotificationcontent {
     * pointer has touched the edge or left the toolbar. */
  
    &:hover,
@@ -68,7 +68,7 @@ index 5a4bb272b3..8af202065d 100644
      top: 0;
      opacity: 1;
    }
-@@ -1843,8 +1842,10 @@ popupnotificationcontent {
+@@ -1830,8 +1829,10 @@ popupnotificationcontent {
      transition-property: opacity;
    }
  }
@@ -82,10 +82,10 @@ index 5a4bb272b3..8af202065d 100644
    opacity: 1;
  }
 diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
-index d663dca7eb..4eb8ae2dd5 100644
+index 3555946e19..788649283f 100644
 --- a/browser/themes/shared/sidebar.css
 +++ b/browser/themes/shared/sidebar.css
-@@ -932,8 +932,7 @@ menuseparator + #sidebar-extensions-separator {
+@@ -949,8 +949,7 @@ menuseparator + #sidebar-extensions-separator {
          transition-property: inset-inline-end, opacity;
        }
  
@@ -95,7 +95,7 @@ index d663dca7eb..4eb8ae2dd5 100644
          inset-inline-start: 0 !important;
          opacity: 1;
  
-@@ -948,10 +947,11 @@ menuseparator + #sidebar-extensions-separator {
+@@ -965,10 +964,11 @@ menuseparator + #sidebar-extensions-separator {
        }
      }
  

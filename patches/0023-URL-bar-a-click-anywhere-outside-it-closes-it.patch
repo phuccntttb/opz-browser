@@ -8,10 +8,10 @@ Subject: [PATCH] URL bar: a click anywhere outside it closes it
  1 file changed, 16 insertions(+)
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index 915eadc296..3d439af175 100644
+index cade9c121e..80c015fe8d 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
-@@ -408,6 +408,22 @@ var gBrowserInit = {
+@@ -443,6 +443,22 @@ var gBrowserInit = {
      });
      gBrowser.addTabsProgressListener(FullPageTranslationsPanel);
  

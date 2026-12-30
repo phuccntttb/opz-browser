@@ -8,7 +8,7 @@ Subject: [PATCH] URL bar: side icons only show while hovering the toolbar
  1 file changed, 27 insertions(+)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 8436755583..83b9d187dd 100644
+index 0492f47f8f..a0cc0180cb 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1849,3 +1849,30 @@ toolbar[inactive="true"] .urlbar,

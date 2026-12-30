@@ -9,10 +9,10 @@ Subject: [PATCH] Defaults: tab column expanded, toolbar buttons always shown
  2 files changed, 3 insertions(+), 24 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 1e24c46fa7..4dc82ce4b0 100644
+index 12d3514b87..bc7d00b7b6 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -817,7 +817,7 @@ const OPZ_ALWAYS_SHOW_PREF = "opz.toolbar.alwaysShowButtons";
+@@ -810,7 +810,7 @@ const OPZ_ALWAYS_SHOW_PREF = "opz.toolbar.alwaysShowButtons";
  function opzSyncAlwaysShowButtons() {
    document.documentElement.toggleAttribute(
      "opz-always-show-buttons",
@@ -21,7 +21,7 @@ index 1e24c46fa7..4dc82ce4b0 100644
    );
  }
  opzSyncAlwaysShowButtons();
-@@ -1046,6 +1046,6 @@ function opzUpdateToolbarOptions(popup) {
+@@ -1039,6 +1039,6 @@ function opzUpdateToolbarOptions(popup) {
    }
    item.toggleAttribute(
      "checked",

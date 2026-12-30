@@ -13,10 +13,10 @@ Turns sidebar.verticalTabs on once per profile after the first window loads (opz
  4 files changed, 33 insertions(+), 2 deletions(-)
 
 diff --git a/browser/components/BrowserGlue.sys.mjs b/browser/components/BrowserGlue.sys.mjs
-index ea26e8ed36..169d1d5fd8 100644
+index e7eaaa60b5..9085245aa9 100644
 --- a/browser/components/BrowserGlue.sys.mjs
 +++ b/browser/components/BrowserGlue.sys.mjs
-@@ -709,6 +709,15 @@ BrowserGlue.prototype = {
+@@ -730,6 +730,15 @@ BrowserGlue.prototype = {
  
    // the first browser window has finished initializing
    _onFirstWindowLoaded: function BG__onFirstWindowLoaded(aWindow) {
@@ -72,7 +72,7 @@ index 5affb44246..9ef5d5c2e7 100644
    display: flex;
    flex-direction: column;
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index 58a88f86c8..e9ec71abbe 100644
+index 94e3a232cd..df57402d4c 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
 @@ -912,6 +912,11 @@ export default class SidebarMain extends MozLitElement {

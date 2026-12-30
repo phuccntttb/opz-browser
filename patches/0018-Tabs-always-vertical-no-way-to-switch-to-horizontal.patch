@@ -14,10 +14,10 @@ Subject: [PATCH] Tabs: always vertical, no way to switch to horizontal
  7 files changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/browser/components/BrowserGlue.sys.mjs b/browser/components/BrowserGlue.sys.mjs
-index a65c5bda2d..83cab5afb2 100644
+index 14c0fadfe4..bc4c9be118 100644
 --- a/browser/components/BrowserGlue.sys.mjs
 +++ b/browser/components/BrowserGlue.sys.mjs
-@@ -713,7 +713,8 @@ BrowserGlue.prototype = {
+@@ -734,7 +734,8 @@ BrowserGlue.prototype = {
      // first window is up, goes through the same layout switch as the user's
      // "Turn on vertical tabs"; starting a new profile straight in vertical
      // mode builds a broken nav-bar.
@@ -28,7 +28,7 @@ index a65c5bda2d..83cab5afb2 100644
        Services.prefs.setBoolPref("sidebar.verticalTabs", true);
      }
 diff --git a/browser/components/customizableui/CustomizableUI.sys.mjs b/browser/components/customizableui/CustomizableUI.sys.mjs
-index 4a2ca6bd50..2139b80d72 100644
+index ec60c2f53d..9936c0ee21 100644
 --- a/browser/components/customizableui/CustomizableUI.sys.mjs
 +++ b/browser/components/customizableui/CustomizableUI.sys.mjs
 @@ -4704,7 +4704,7 @@ var CustomizableUIInternal = {
@@ -56,10 +56,10 @@ index 907b71ebf6..3b5a234135 100644
        toggleVerticalTabsItem,
        gBrowser.tabContainer?.verticalMode
 diff --git a/browser/components/preferences/config/tabs-browsing.mjs b/browser/components/preferences/config/tabs-browsing.mjs
-index 73b54c9adc..e67e72ba5c 100644
+index ccca71ab6c..fa7a584e63 100644
 --- a/browser/components/preferences/config/tabs-browsing.mjs
 +++ b/browser/components/preferences/config/tabs-browsing.mjs
-@@ -660,7 +660,8 @@ Preferences.addSetting({
+@@ -658,7 +658,8 @@ Preferences.addSetting({
    id: "browserLayoutRadioGroup",
    pref: "sidebar.verticalTabs",
    // Opz: vertical tabs need the new sidebar (sidebar.revamp), off by default.
@@ -70,10 +70,10 @@ index 73b54c9adc..e67e72ba5c 100644
    set: value => value === "true",
  });
 diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
-index 174265d58a..fd327e1c49 100644
+index 6d99d79852..fd02275489 100644
 --- a/browser/components/sidebar/browser-sidebar.js
 +++ b/browser/components/sidebar/browser-sidebar.js
-@@ -821,10 +821,8 @@ var SidebarController = {
+@@ -836,10 +836,8 @@ var SidebarController = {
     * Toggle the vertical tabs preference.
     */
    toggleVerticalTabs() {
@@ -87,10 +87,10 @@ index 174265d58a..fd327e1c49 100644
  
    /**
 diff --git a/browser/components/sidebar/sidebar-customize.mjs b/browser/components/sidebar/sidebar-customize.mjs
-index 953489d2f3..e08c183a4f 100644
+index 23a6207aec..d53068d2dd 100644
 --- a/browser/components/sidebar/sidebar-customize.mjs
 +++ b/browser/components/sidebar/sidebar-customize.mjs
-@@ -250,6 +250,7 @@ export class SidebarCustomize extends SidebarPage {
+@@ -251,6 +251,7 @@ export class SidebarCustomize extends SidebarPage {
              <moz-checkbox
                type="checkbox"
                id="vertical-tabs"
@@ -98,7 +98,7 @@ index 953489d2f3..e08c183a4f 100644
                name="verticalTabs"
                data-l10n-id="sidebar-vertical-tabs"
                @change=${this.#handleTabDirectionChange}
-@@ -404,7 +405,8 @@ export class SidebarCustomize extends SidebarPage {
+@@ -405,7 +406,8 @@ export class SidebarCustomize extends SidebarPage {
    }
  
    #handleTabDirectionChange({ target: { checked } }) {
@@ -109,7 +109,7 @@ index 953489d2f3..e08c183a4f 100644
      Glean.sidebarCustomize.tabsLayout.record({
        orientation: verticalTabsEnabled ? "vertical" : "horizontal",
 diff --git a/browser/components/sidebar/sidebar-main.mjs b/browser/components/sidebar/sidebar-main.mjs
-index e9ec71abbe..30cbf0979e 100644
+index df57402d4c..998d448c11 100644
 --- a/browser/components/sidebar/sidebar-main.mjs
 +++ b/browser/components/sidebar/sidebar-main.mjs
 @@ -455,7 +455,7 @@ export default class SidebarMain extends MozLitElement {

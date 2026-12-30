@@ -10,10 +10,10 @@ Subject: [PATCH] Sidebar: the hidden tab column opens the moment the pointer
  2 files changed, 72 insertions(+), 2 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 212b2c12fb..81460a2e60 100644
+index 5c4c992b0d..637facc793 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -921,6 +921,69 @@ window.addEventListener(
+@@ -914,6 +914,69 @@ window.addEventListener(
    { once: true }
  );
  
@@ -83,7 +83,7 @@ index 212b2c12fb..81460a2e60 100644
  // Opz: the hidden toolbar slides down over the content area only, so it
  // never covers the tab column (browser-shared.css reads these offsets).
  window.addEventListener(
-@@ -1043,6 +1106,12 @@ function opzTrackToolbarPopup(event) {
+@@ -1036,6 +1099,12 @@ function opzTrackToolbarPopup(event) {
      "opz-sidebar-reveal",
      opzSidebarPopups.size > 0
    );
@@ -97,10 +97,10 @@ index 212b2c12fb..81460a2e60 100644
  window.addEventListener("popupshown", opzTrackToolbarPopup);
  window.addEventListener("popuphidden", opzTrackToolbarPopup);
 diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
-index 5009166d6b..a86e88d40f 100644
+index cd1354c713..f2da383359 100644
 --- a/browser/themes/shared/sidebar.css
 +++ b/browser/themes/shared/sidebar.css
-@@ -919,7 +919,8 @@ menuseparator + #sidebar-extensions-separator {
+@@ -936,7 +936,8 @@ menuseparator + #sidebar-extensions-separator {
        transition:
          inset-inline-start 150ms ease,
          opacity 150ms ease;
@@ -110,7 +110,7 @@ index 5009166d6b..a86e88d40f 100644
  
        &[sidebar-positionend] {
          inset-inline-start: auto !important;
-@@ -932,10 +933,10 @@ menuseparator + #sidebar-extensions-separator {
+@@ -949,10 +950,10 @@ menuseparator + #sidebar-extensions-separator {
        }
  
        &:hover,

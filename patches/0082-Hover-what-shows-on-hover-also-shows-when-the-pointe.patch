@@ -14,10 +14,10 @@ Subject: [PATCH] Hover: what shows on hover also shows when the pointer only
  6 files changed, 158 insertions(+), 72 deletions(-)
 
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 81460a2e60..9c252ab6ef 100644
+index 637facc793..238b5a4939 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -921,65 +921,101 @@ window.addEventListener(
+@@ -914,65 +914,101 @@ window.addEventListener(
    { once: true }
  );
  
@@ -166,7 +166,7 @@ index 81460a2e60..9c252ab6ef 100644
    },
    { once: true }
  );
-@@ -1106,11 +1142,9 @@ function opzTrackToolbarPopup(event) {
+@@ -1099,11 +1135,9 @@ function opzTrackToolbarPopup(event) {
      "opz-sidebar-reveal",
      opzSidebarPopups.size > 0
    );
@@ -182,18 +182,18 @@ index 81460a2e60..9c252ab6ef 100644
  }
  window.addEventListener("popupshown", opzTrackToolbarPopup);
 diff --git a/browser/components/sidebar/browser-sidebar.js b/browser/components/sidebar/browser-sidebar.js
-index ebd933ec9c..ac55319244 100644
+index 837547a66d..4fbd0726da 100644
 --- a/browser/components/sidebar/browser-sidebar.js
 +++ b/browser/components/sidebar/browser-sidebar.js
-@@ -22,7 +22,6 @@ const toolsNameMap = {
-   viewCPMSidebar: "passwords",
+@@ -23,7 +23,6 @@ const toolsNameMap = {
    viewResourceMonitorSidebar: "resourcemonitor",
+   viewWidgetsSidebar: "widgets",
  };
 -const EXPAND_ON_HOVER_DEBOUNCE_TIMEOUT_MS = 1000;
  const LAUNCHER_SPLITTER_WIDTH = 4;
  
  var SidebarController = {
-@@ -1605,7 +1604,7 @@ var SidebarController = {
+@@ -1620,7 +1619,7 @@ var SidebarController = {
     * to recover transitions that were ignored while suppressed (during an
     * animation or while a popup was open).
     */
@@ -202,7 +202,7 @@ index ebd933ec9c..ac55319244 100644
      if (this._activeViewTransition || this._isMenuPopupOpen()) {
        return;
      }
-@@ -1613,7 +1612,13 @@ var SidebarController = {
+@@ -1628,7 +1627,13 @@ var SidebarController = {
      if (isHovered && !this._state.launcherExpanded) {
        this.onMouseEnter();
      } else if (!isHovered && this._state.launcherExpanded) {
@@ -217,7 +217,7 @@ index ebd933ec9c..ac55319244 100644
      }
    },
  
-@@ -2613,7 +2618,23 @@ var SidebarController = {
+@@ -2628,7 +2633,23 @@ var SidebarController = {
      this._mouseEnterDeferred.resolve();
    },
  
@@ -241,7 +241,7 @@ index ebd933ec9c..ac55319244 100644
      this.mouseEnterTask?.disarm();
      this._mouseEnterDeferred?.resolve();
      const contentArea = document.getElementById("tabbrowser-tabbox");
-@@ -2650,10 +2671,14 @@ var SidebarController = {
+@@ -2665,10 +2686,14 @@ var SidebarController = {
      if (!this._state.launcherExpanded) {
        return;
      }
@@ -257,7 +257,7 @@ index ebd933ec9c..ac55319244 100644
      if (this._state.launcherExpanded) {
        return;
      }
-@@ -2673,19 +2698,10 @@ var SidebarController = {
+@@ -2688,19 +2713,10 @@ var SidebarController = {
          return;
        }
      }
@@ -281,10 +281,10 @@ index ebd933ec9c..ac55319244 100644
  
    get expandOnHoverComplete() {
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index 334ce8aafb..5a4bb272b3 100644
+index 593bbf7280..4428611268 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -1829,17 +1829,23 @@ popupnotificationcontent {
+@@ -1816,17 +1816,23 @@ popupnotificationcontent {
    transition:
      top 150ms ease,
      opacity 150ms ease;
@@ -311,10 +311,10 @@ index 334ce8aafb..5a4bb272b3 100644
 +}
 +
 diff --git a/browser/themes/shared/sidebar.css b/browser/themes/shared/sidebar.css
-index a86e88d40f..d663dca7eb 100644
+index f2da383359..3555946e19 100644
 --- a/browser/themes/shared/sidebar.css
 +++ b/browser/themes/shared/sidebar.css
-@@ -933,7 +933,6 @@ menuseparator + #sidebar-extensions-separator {
+@@ -950,7 +950,6 @@ menuseparator + #sidebar-extensions-separator {
        }
  
        &:hover,
@@ -322,7 +322,7 @@ index a86e88d40f..d663dca7eb 100644
        :root[opz-sidebar-reveal] & {
          inset-inline-start: 0 !important;
          opacity: 1;
-@@ -949,6 +948,19 @@ menuseparator + #sidebar-extensions-separator {
+@@ -966,6 +965,19 @@ menuseparator + #sidebar-extensions-separator {
        }
      }
  
@@ -368,7 +368,7 @@ index 0da6177bfa..2181c3e26b 100644
 +  }
 +}
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 42f5664740..d388fe1d82 100644
+index 1bd872665e..0736127630 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1890,7 +1890,8 @@ toolbar[inactive="true"] .urlbar,

@@ -10,10 +10,10 @@ Subject: [PATCH] URL bar: icons on the open card are clickable; blur the
  2 files changed, 18 insertions(+)
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index ae82428520..2c1a8a889f 100644
+index ab673c38e2..04b760227d 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
-@@ -419,6 +419,15 @@ var gBrowserInit = {
+@@ -454,6 +454,15 @@ var gBrowserInit = {
      window.addEventListener(
        "mousedown",
        event => {
@@ -30,7 +30,7 @@ index ae82428520..2c1a8a889f 100644
            gURLBar.focused &&
            !event.target.closest?.("#urlbar") &&
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 83b9d187dd..607d47bc78 100644
+index a0cc0180cb..6df63a31c9 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1817,6 +1817,15 @@ toolbar[inactive="true"] .urlbar,

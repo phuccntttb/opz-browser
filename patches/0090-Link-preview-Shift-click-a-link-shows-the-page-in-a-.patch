@@ -12,11 +12,11 @@ Subject: [PATCH] Link preview: Shift+click a link shows the page in a card
  browser/base/content/browser-main.js          |   1 +
  browser/base/content/main-popupset.js         |   2 +-
  browser/base/content/nsContextMenu.sys.mjs    |  15 ++
- browser/base/content/opz/peek.js              | 228 ++++++++++++++++++
+ browser/base/content/opz/peek.js              | 230 ++++++++++++++++++
  browser/base/content/opz/settings.mjs         |   5 +
  browser/base/jar.mn                           |   1 +
  browser/themes/shared/browser-shared.css      | 155 ++++++++++++
- 11 files changed, 423 insertions(+), 2 deletions(-)
+ 11 files changed, 425 insertions(+), 2 deletions(-)
  create mode 100644 browser/base/content/opz/peek.js
 
 diff --git a/browser/actors/ClickHandlerParent.sys.mjs b/browser/actors/ClickHandlerParent.sys.mjs
@@ -53,7 +53,7 @@ index 0bc4b102e4..6d875acee5 100644
      }
  
 diff --git a/browser/base/content/browser-context.inc.xhtml b/browser/base/content/browser-context.inc.xhtml
-index e4c9273b06..67df0d085c 100644
+index 3b1e292a8e..fd3811be91 100644
 --- a/browser/base/content/browser-context.inc.xhtml
 +++ b/browser/base/content/browser-context.inc.xhtml
 @@ -87,6 +87,10 @@
@@ -82,7 +82,7 @@ index e8956d1211..ec5b7534ea 100644
            gContextMenu.openLink();
            break;
 diff --git a/browser/base/content/browser-main.js b/browser/base/content/browser-main.js
-index c96c05880f..32f2011d89 100644
+index bfa63a1b8b..e73906c61a 100644
 --- a/browser/base/content/browser-main.js
 +++ b/browser/base/content/browser-main.js
 @@ -15,6 +15,7 @@
@@ -94,10 +94,10 @@ index c96c05880f..32f2011d89 100644
    Services.scriptloader.loadSubScript("chrome://browser/content/browser-customtitlebar.js", this);
    Services.scriptloader.loadSubScript("chrome://browser/content/browser-unified-extensions.js", this);
 diff --git a/browser/base/content/main-popupset.js b/browser/base/content/main-popupset.js
-index 7b52344854..cffcf4e4e6 100644
+index ad146413f5..5c3a6e1d02 100644
 --- a/browser/base/content/main-popupset.js
 +++ b/browser/base/content/main-popupset.js
-@@ -989,7 +989,7 @@ window.addEventListener(
+@@ -982,7 +982,7 @@ window.addEventListener(
      };
      let onMove = event => {
        // Dragging something (a tab, a selection) is not asking for anything.
@@ -107,10 +107,10 @@ index 7b52344854..cffcf4e4e6 100644
        }
        if (
 diff --git a/browser/base/content/nsContextMenu.sys.mjs b/browser/base/content/nsContextMenu.sys.mjs
-index 15b59a29dc..3a3c484799 100644
+index 888a79031b..32726a127c 100644
 --- a/browser/base/content/nsContextMenu.sys.mjs
 +++ b/browser/base/content/nsContextMenu.sys.mjs
-@@ -549,6 +549,12 @@ export class nsContextMenu {
+@@ -559,6 +559,12 @@ export class nsContextMenu {
      );
      this.showItem("context-openlinkprivate", shouldShow && !isWindowPrivate);
      this.showItem("context-openlinksmartwindow", false);
@@ -123,7 +123,7 @@ index 15b59a29dc..3a3c484799 100644
      this.showItem("context-openlinkintab", shouldShow && !inContainer);
      this.showItem("context-openlinkincontainertab", shouldShow && inContainer);
      this.showItem(
-@@ -1622,6 +1628,15 @@ export class nsContextMenu {
+@@ -1632,6 +1638,15 @@ export class nsContextMenu {
      );
    }
  
@@ -141,10 +141,10 @@ index 15b59a29dc..3a3c484799 100644
      let win = this.window;
 diff --git a/browser/base/content/opz/peek.js b/browser/base/content/opz/peek.js
 new file mode 100644
-index 0000000000..569ed18f04
+index 0000000000..c6dfbceb79
 --- /dev/null
 +++ b/browser/base/content/opz/peek.js
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,230 @@
 +/* This Source Code Form is subject to the terms of the Mozilla Public
 + * License, v. 2.0. If a copy of the MPL was not distributed with this
 + * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
@@ -248,6 +248,8 @@ index 0000000000..569ed18f04
 +    }
 +    if (userContextId) {
 +      browser.setAttribute("usercontextid", userContextId);
++      // Keeps a preview from a private tab out of history. Before insertion.
++      OpzPrivateTabs.onBrowserCreated(browser, userContextId);
 +    }
 +    let uri = Services.io.newURI(url);
 +    browser.setAttribute(
@@ -390,7 +392,7 @@ index 1376b90fad..02a5801ced 100644
              "Containers",
              "Keep sites in separate containers.",
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index a9c38559f5..896901fb79 100644
+index 9b73966063..aa6eee3d12 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
 @@ -20,6 +20,7 @@ browser.jar:
@@ -400,12 +402,12 @@ index a9c38559f5..896901fb79 100644
 +        content/browser/opz/peek.js                   (content/opz/peek.js)
          content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
          content/browser/logos/firefox-enterprise.svg  (content/logos/firefox-enterprise.svg)
-         content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
+         content/browser/logos/firefox.svg             (content/logos/firefox.svg)
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index 8af202065d..ef2e3b4bf6 100644
+index c5f0422790..02c334279e 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -1850,3 +1850,158 @@ popupnotificationcontent {
+@@ -1837,3 +1837,158 @@ popupnotificationcontent {
    opacity: 1;
  }
  

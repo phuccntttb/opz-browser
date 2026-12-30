@@ -9,10 +9,10 @@ Subject: [PATCH] Help menu: hide 'Share ideas and feedback' and 'Switch to a
  1 file changed, 4 insertions(+)
 
 diff --git a/browser/base/content/browser-menubar.inc.xhtml b/browser/base/content/browser-menubar.inc.xhtml
-index 4c0f4eb017..a6d5b781eb 100644
+index 13494ad741..1ac78adaa2 100644
 --- a/browser/base/content/browser-menubar.inc.xhtml
 +++ b/browser/base/content/browser-menubar.inc.xhtml
-@@ -440,7 +440,9 @@
+@@ -445,7 +445,9 @@
                  data-l10n-id="menu-report-broken-site"
                  disabled="true"
                  appmenu-data-l10n-id="appmenuitem-report-broken-site"/>
@@ -22,7 +22,7 @@ index 4c0f4eb017..a6d5b781eb 100644
                  data-l10n-id="menu-help-share-ideas"
                  appmenu-data-l10n-id="appmenu-help-share-ideas"/>
        <menuitem id="helpSafeMode"
-@@ -459,7 +461,9 @@
+@@ -464,7 +466,9 @@
                  data-l10n-id="menu-help-not-deceptive"
                  appmenu-data-l10n-id="appmenu-help-not-deceptive"
                  hidden="true"/>

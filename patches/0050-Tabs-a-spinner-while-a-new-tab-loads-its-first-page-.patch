@@ -11,10 +11,10 @@ Subject: [PATCH] Tabs: a spinner while a new tab loads its first page; a
  3 files changed, 50 insertions(+), 7 deletions(-)
 
 diff --git a/browser/components/tabbrowser/Tabbrowser.sys.mjs b/browser/components/tabbrowser/Tabbrowser.sys.mjs
-index ab22325814..f2d91e3387 100644
+index b864541381..39a4ac691c 100644
 --- a/browser/components/tabbrowser/Tabbrowser.sys.mjs
 +++ b/browser/components/tabbrowser/Tabbrowser.sys.mjs
-@@ -10732,6 +10732,14 @@ class TabProgressListener {
+@@ -10696,6 +10696,14 @@ class TabProgressListener {
            } else {
              TabProgressListener.#tabsNotSelectedSinceLoad.add(this._tab);
            }
@@ -29,7 +29,7 @@ index ab22325814..f2d91e3387 100644
          }
  
          if (this._tab.selected) {
-@@ -10742,6 +10750,7 @@ class TabProgressListener {
+@@ -10706,6 +10714,7 @@ class TabProgressListener {
        // since we (try to) only handle STATE_STOP of the last request,
        // the count of open requests should now be 0
        this._requestCount = 0;
@@ -37,7 +37,7 @@ index ab22325814..f2d91e3387 100644
  
        let modifiedAttrs = [];
        if (this._tab.hasAttribute("busy")) {
-@@ -10914,6 +10923,13 @@ class TabProgressListener {
+@@ -10878,6 +10887,13 @@ class TabProgressListener {
          this.#tabbrowser._tabAttrModified(this._tab, ["busy"]);
        }
  
@@ -52,10 +52,10 @@ index ab22325814..f2d91e3387 100644
          // If the browser was playing audio, we should remove the playing state.
          if (this._tab.hasAttribute("soundplaying")) {
 diff --git a/browser/themes/shared/tabbrowser/content-area.css b/browser/themes/shared/tabbrowser/content-area.css
-index 8cdc98fef6..d441131b85 100644
+index 765a9357c1..a1608075eb 100644
 --- a/browser/themes/shared/tabbrowser/content-area.css
 +++ b/browser/themes/shared/tabbrowser/content-area.css
-@@ -1468,3 +1468,30 @@ split-view-footer {
+@@ -1488,3 +1488,30 @@ address-footer {
  #window-modal-dialog > .dialogOverlay[topmost="true"] {
    background-color: transparent;
  }
@@ -87,7 +87,7 @@ index 8cdc98fef6..d441131b85 100644
 +  }
 +}
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 0ad52ef6a0..c486f7aacd 100644
+index 449ad1d22d..313a6cbe7e 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1682,7 +1682,7 @@ toolbar[inactive="true"] .urlbar,

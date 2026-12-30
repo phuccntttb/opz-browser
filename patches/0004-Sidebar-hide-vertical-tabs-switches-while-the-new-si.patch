@@ -33,10 +33,10 @@ index c536237963..907b71ebf6 100644
        toolbarItem?.id == "tabbrowser-tabs" ||
        (toolbarItem?.localName == "toolbarspring" &&
 diff --git a/browser/components/preferences/config/tabs-browsing.mjs b/browser/components/preferences/config/tabs-browsing.mjs
-index 14e70a6166..73b54c9adc 100644
+index 5c420448ed..ccca71ab6c 100644
 --- a/browser/components/preferences/config/tabs-browsing.mjs
 +++ b/browser/components/preferences/config/tabs-browsing.mjs
-@@ -659,6 +659,8 @@ Preferences.addSetting({
+@@ -657,6 +657,8 @@ Preferences.addSetting({
  Preferences.addSetting({
    id: "browserLayoutRadioGroup",
    pref: "sidebar.verticalTabs",

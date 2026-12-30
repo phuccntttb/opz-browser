@@ -9,7 +9,7 @@ Subject: [PATCH] URL bar: a light sweeps under the idle address while the page
  1 file changed, 45 insertions(+)
 
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 1960071f2a..677e5d96c4 100644
+index cd1fb2136f..607fc8297a 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1907,3 +1907,48 @@ toolbar[inactive="true"] .urlbar,

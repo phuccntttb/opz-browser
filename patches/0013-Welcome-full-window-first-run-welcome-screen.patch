@@ -19,10 +19,10 @@ Shown once per profile (opz.welcome.shown) from a BrowserGlue startup idle task,
  create mode 100644 browser/locales/en-US/browser/opzWelcome.ftl
 
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index 427ce1700f..915eadc296 100644
+index dd8329d840..cade9c121e 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
-@@ -111,6 +111,7 @@ var gBrowserInit = {
+@@ -132,6 +132,7 @@ var gBrowserInit = {
  
    onBeforeInitialXULLayout() {
      this._setupFirstContentWindowPaintPromise();
@@ -30,7 +30,7 @@ index 427ce1700f..915eadc296 100644
  
      if (!window.toolbar.visible) {
        document.documentElement.setAttribute("popup-window", true);
-@@ -234,6 +235,104 @@ var gBrowserInit = {
+@@ -269,6 +270,104 @@ var gBrowserInit = {
      );
    },
  
@@ -843,7 +843,7 @@ index 0000000000..84335c4c24
 +  </body>
 +</html>
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index 1583e51907..935597c928 100644
+index 769a943bea..7ba101a1ea 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
 @@ -13,6 +13,9 @@ browser.jar:
@@ -855,12 +855,12 @@ index 1583e51907..935597c928 100644
 +        content/browser/opz/welcome.css               (content/opz/welcome.css)
          content/browser/logos/etp-mobile.svg          (content/logos/etp-mobile.svg)
          content/browser/logos/firefox-enterprise.svg  (content/logos/firefox-enterprise.svg)
-         content/browser/logos/lockwise.svg            (content/logos/lockwise.svg)
+         content/browser/logos/firefox.svg             (content/logos/firefox.svg)
 diff --git a/browser/components/BrowserGlue.sys.mjs b/browser/components/BrowserGlue.sys.mjs
-index 169d1d5fd8..a65c5bda2d 100644
+index 9085245aa9..14c0fadfe4 100644
 --- a/browser/components/BrowserGlue.sys.mjs
 +++ b/browser/components/BrowserGlue.sys.mjs
-@@ -1581,6 +1581,12 @@ BrowserGlue.prototype = {
+@@ -1602,6 +1602,12 @@ BrowserGlue.prototype = {
      }
    },
  

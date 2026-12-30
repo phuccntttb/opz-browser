@@ -10,7 +10,7 @@ Subject: [PATCH] New tab: open the address bar over the current tab instead of
  2 files changed, 19 insertions(+)
 
 diff --git a/browser/base/content/browser-commands.js b/browser/base/content/browser-commands.js
-index 757c5b1661..5ce9b95352 100644
+index ea5aebcd3d..547ada81d3 100644
 --- a/browser/base/content/browser-commands.js
 +++ b/browser/base/content/browser-commands.js
 @@ -252,6 +252,22 @@ var BrowserCommands = {
@@ -37,7 +37,7 @@ index 757c5b1661..5ce9b95352 100644
      // starting as close as is reasonably possible to the time when the user
      // expressed the intent to open a new tab.  Since there are a lot of
 diff --git a/browser/components/urlbar/content/UrlbarChildController.mjs b/browser/components/urlbar/content/UrlbarChildController.mjs
-index 113ea0175a..49a7a0fd96 100644
+index f6ed91d667..2cb53c3258 100644
 --- a/browser/components/urlbar/content/UrlbarChildController.mjs
 +++ b/browser/components/urlbar/content/UrlbarChildController.mjs
 @@ -812,6 +812,9 @@ export class UrlbarChildController {

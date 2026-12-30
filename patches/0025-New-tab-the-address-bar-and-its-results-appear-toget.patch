@@ -9,7 +9,7 @@ Subject: [PATCH] New tab: the address bar and its results appear together
  2 files changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/browser/base/content/browser-commands.js b/browser/base/content/browser-commands.js
-index 5ce9b95352..25d5ed59e0 100644
+index 547ada81d3..dce3a798ca 100644
 --- a/browser/base/content/browser-commands.js
 +++ b/browser/base/content/browser-commands.js
 @@ -256,12 +256,20 @@ var BrowserCommands = {
@@ -36,7 +36,7 @@ index 5ce9b95352..25d5ed59e0 100644
        );
        gURLBar.search("");
 diff --git a/browser/themes/shared/urlbar.css b/browser/themes/shared/urlbar.css
-index 127c69256d..5bc2d1fab2 100644
+index 0ff0d177ea..55efb84d07 100644
 --- a/browser/themes/shared/urlbar.css
 +++ b/browser/themes/shared/urlbar.css
 @@ -1816,3 +1816,8 @@ toolbar[inactive="true"] .urlbar,

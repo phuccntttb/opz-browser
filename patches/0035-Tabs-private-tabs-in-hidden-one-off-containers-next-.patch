@@ -59,10 +59,10 @@ index 4e2920d002..829961a834 100644
        return false;
      }
 diff --git a/browser/base/content/browser-init.js b/browser/base/content/browser-init.js
-index 7e74bd7be6..10c7a802cb 100644
+index f089401a58..9e9008fb40 100644
 --- a/browser/base/content/browser-init.js
 +++ b/browser/base/content/browser-init.js
-@@ -403,6 +403,8 @@ var gBrowserInit = {
+@@ -438,6 +438,8 @@ var gBrowserInit = {
        "TranslationsParent:OfferTranslation",
        FullPageTranslationsPanel
      );
@@ -72,7 +72,7 @@ index 7e74bd7be6..10c7a802cb 100644
        FullPageTranslationsPanel.onLocationChange(gBrowser.selectedBrowser);
      });
 diff --git a/browser/base/content/browser.js b/browser/base/content/browser.js
-index 439c7dcfe5..08693a9dba 100644
+index 4f02b7de11..fac2bea55a 100644
 --- a/browser/base/content/browser.js
 +++ b/browser/base/content/browser.js
 @@ -55,6 +55,7 @@ ChromeUtils.defineESModuleGetters(this, {
@@ -83,7 +83,7 @@ index 439c7dcfe5..08693a9dba 100644
    PageActions: "resource:///modules/PageActions.sys.mjs",
    PageThumbs: "resource://gre/modules/PageThumbs.sys.mjs",
    PanelMultiView:
-@@ -1577,6 +1578,8 @@ function CreateContainerTabMenu(event) {
+@@ -1581,6 +1582,8 @@ function CreateContainerTabMenu(event) {
      showDefaultTab: true,
      containerSource: "new_tab_button",
    });
@@ -93,7 +93,7 @@ index 439c7dcfe5..08693a9dba 100644
  
  function FillHistoryMenu(event) {
 diff --git a/browser/base/content/browser.js.globals b/browser/base/content/browser.js.globals
-index fcd68d653e..963e59a5a7 100644
+index 4e8bdddad6..26eccf8b5a 100644
 --- a/browser/base/content/browser.js.globals
 +++ b/browser/base/content/browser.js.globals
 @@ -107,6 +107,7 @@
@@ -105,7 +105,7 @@ index fcd68d653e..963e59a5a7 100644
    "PageThumbs",
    "PanelMultiView",
 diff --git a/browser/base/content/nsContextMenu.sys.mjs b/browser/base/content/nsContextMenu.sys.mjs
-index 243667f0e1..ae8a166493 100644
+index 78158d0e07..9418274f70 100644
 --- a/browser/base/content/nsContextMenu.sys.mjs
 +++ b/browser/base/content/nsContextMenu.sys.mjs
 @@ -5,6 +5,7 @@
@@ -116,7 +116,7 @@ index 243667f0e1..ae8a166493 100644
    AIWindow:
      "moz-src:///browser/components/aiwindow/ui/modules/AIWindow.sys.mjs",
    AIWindowMenu:
-@@ -516,6 +517,14 @@ export class nsContextMenu {
+@@ -526,6 +527,14 @@ export class nsContextMenu {
            containerName: label,
          }
        );
@@ -132,7 +132,7 @@ index 243667f0e1..ae8a166493 100644
  
      var shouldShow =
 diff --git a/browser/components/search/content/searchbar.js b/browser/components/search/content/searchbar.js
-index b819df2f75..8a3d65b6d6 100644
+index 478516669a..5c10434b12 100644
 --- a/browser/components/search/content/searchbar.js
 +++ b/browser/components/search/content/searchbar.js
 @@ -392,6 +392,10 @@
@@ -147,18 +147,18 @@ index b819df2f75..8a3d65b6d6 100644
          aData.length <=
            lazy.SearchSuggestionController.SEARCH_HISTORY_MAX_VALUE_LENGTH
 diff --git a/browser/components/sessionstore/SessionSaver.sys.mjs b/browser/components/sessionstore/SessionSaver.sys.mjs
-index 325bd818bd..50746f1231 100644
+index 89a40ebb67..a99fe0e142 100644
 --- a/browser/components/sessionstore/SessionSaver.sys.mjs
 +++ b/browser/components/sessionstore/SessionSaver.sys.mjs
-@@ -34,6 +34,7 @@ const PREF_INTERVAL_IDLE = "browser.sessionstore.interval.idle";
- const PREF_IDLE_DELAY = "browser.sessionstore.idleDelay";
+@@ -46,6 +46,7 @@ const WRAPPER_KEYWORDS = new Set([
+ ]);
  
  const lazy = XPCOMUtils.declareLazy({
 +  OpzPrivateTabs: "resource:///modules/OpzPrivateTabs.sys.mjs",
    PrivacyFilter: "resource://gre/modules/sessionstore/PrivacyFilter.sys.mjs",
    PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
    RunState: "moz-src:///browser/components/sessionstore/RunState.sys.mjs",
-@@ -250,6 +251,8 @@ class _SessionSaver {
+@@ -266,6 +267,8 @@ class _SessionSaver {
      let timerId = Glean.sessionRestore.collectData.start();
      let state = lazy.SessionStore.getCurrentState(forceUpdateAllWindows);
      lazy.PrivacyFilter.filterPrivateWindowsAndTabs(state);
@@ -168,7 +168,7 @@ index 325bd818bd..50746f1231 100644
      // Make sure we only write worth saving tabs to disk.
      lazy.SessionStore.keepOnlyWorthSavingTabs(state);
 diff --git a/browser/components/sessionstore/SessionStore.sys.mjs b/browser/components/sessionstore/SessionStore.sys.mjs
-index cbcda3f62a..6aa1a5c7a2 100644
+index d384c469d8..a310eb50a7 100644
 --- a/browser/components/sessionstore/SessionStore.sys.mjs
 +++ b/browser/components/sessionstore/SessionStore.sys.mjs
 @@ -331,6 +331,7 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
@@ -197,7 +197,7 @@ index cbcda3f62a..6aa1a5c7a2 100644
      // Make sure SessionStore is still running, and make sure that we
      // haven't chosen to forget this window.
      if (
-@@ -7833,7 +7838,8 @@ class _SessionStore {
+@@ -7787,7 +7792,8 @@ class _SessionStore {
      ) {
        return null;
      }
@@ -207,7 +207,7 @@ index cbcda3f62a..6aa1a5c7a2 100644
      try {
        if (typeof inner == "string") {
          inner = JSON.parse(inner);
-@@ -7922,6 +7928,10 @@ class _SessionStore {
+@@ -7876,6 +7882,10 @@ class _SessionStore {
     *          Whether the tab state is worth saving
     */
    #shouldSaveTabState(aTabState) {
@@ -219,7 +219,7 @@ index cbcda3f62a..6aa1a5c7a2 100644
      // session history, and no userTypedValue, then we don't actually want to
      // store this tab's data.
 diff --git a/browser/components/tabbrowser/Tabbrowser.sys.mjs b/browser/components/tabbrowser/Tabbrowser.sys.mjs
-index 1350f780c6..ab22325814 100644
+index 6787ab6028..b864541381 100644
 --- a/browser/components/tabbrowser/Tabbrowser.sys.mjs
 +++ b/browser/components/tabbrowser/Tabbrowser.sys.mjs
 @@ -6,6 +6,7 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
@@ -230,7 +230,7 @@ index 1350f780c6..ab22325814 100644
    AIWindow:
      "moz-src:///browser/components/aiwindow/ui/modules/AIWindow.sys.mjs",
    allowTransparentBrowser: {
-@@ -3205,6 +3206,8 @@ export class Tabbrowser {
+@@ -3165,6 +3166,8 @@ export class Tabbrowser {
  
      if (userContextId) {
        b.setAttribute("usercontextid", userContextId);
@@ -253,10 +253,10 @@ index 068b070c96..c4a82325e5 100644
      aPopupMenu.addEventListener("popuphidden", this);
  
 diff --git a/browser/components/urlbar/UrlbarParentController.sys.mjs b/browser/components/urlbar/UrlbarParentController.sys.mjs
-index b53c11464f..b0115862f1 100644
+index 04de145f9b..8d946b3cf8 100644
 --- a/browser/components/urlbar/UrlbarParentController.sys.mjs
 +++ b/browser/components/urlbar/UrlbarParentController.sys.mjs
-@@ -17,6 +17,7 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
+@@ -17,6 +17,7 @@ import { UrlbarSession } from "moz-src:///browser/components/urlbar/UrlbarSessio
   */
  
  const lazy = XPCOMUtils.declareLazy({
@@ -264,7 +264,7 @@ index b53c11464f..b0115862f1 100644
    AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
    AppProvidedConfigEngine:
      "moz-src:///toolkit/components/search/ConfigSearchEngine.sys.mjs",
-@@ -644,7 +645,10 @@ export class UrlbarParentController {
+@@ -631,7 +632,10 @@ export class UrlbarParentController {
      let engine = lazy.SearchService.getEngineById(engineId);
      if (engine) {
        lazy.UrlbarUtils.addToFormHistory(
@@ -276,7 +276,7 @@ index b53c11464f..b0115862f1 100644
          query,
          engine.name
        ).catch(console.error);
-@@ -1252,7 +1256,11 @@ export class UrlbarParentController {
+@@ -1241,7 +1245,11 @@ export class UrlbarParentController {
     *   the navigation right after.
     */
    addToInputHistory(url, input, { whenReady = false } = {}) {
@@ -290,7 +290,7 @@ index b53c11464f..b0115862f1 100644
      }
      let promise = whenReady
 diff --git a/browser/components/urlbar/content/UrlbarChildController.mjs b/browser/components/urlbar/content/UrlbarChildController.mjs
-index 86c74ed7bc..3f988c434d 100644
+index cf7770fed9..4956bcfe0e 100644
 --- a/browser/components/urlbar/content/UrlbarChildController.mjs
 +++ b/browser/components/urlbar/content/UrlbarChildController.mjs
 @@ -838,6 +838,8 @@ export class UrlbarChildController {
@@ -851,7 +851,7 @@ index 0000000000..b110db53a9
 +  },
 +};
 diff --git a/browser/modules/URILoadingHelper.sys.mjs b/browser/modules/URILoadingHelper.sys.mjs
-index 6f88bf621d..ad5f6ebad4 100644
+index a809517f28..001917c208 100644
 --- a/browser/modules/URILoadingHelper.sys.mjs
 +++ b/browser/modules/URILoadingHelper.sys.mjs
 @@ -9,6 +9,7 @@ import { PrivateBrowsingUtils } from "resource://gre/modules/PrivateBrowsingUtil
@@ -861,8 +861,8 @@ index 6f88bf621d..ad5f6ebad4 100644
 +  OpzPrivateTabs: "resource:///modules/OpzPrivateTabs.sys.mjs",
    AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
    BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
-   handleBounceEventTrigger:
-@@ -491,6 +492,9 @@ export const URILoadingHelper = {
+   UrlbarSession: "moz-src:///browser/components/urlbar/UrlbarSession.sys.mjs",
+@@ -501,6 +502,9 @@ export const URILoadingHelper = {
        return;
      }
  
@@ -885,10 +885,10 @@ index 66306f218d..bb2ea0bf02 100644
      "PermissionPromptTargeting.sys.mjs",
      "PermissionUI.sys.mjs",
 diff --git a/browser/themes/shared/tabbrowser/tabs.css b/browser/themes/shared/tabbrowser/tabs.css
-index ba9b80e057..6064fbd603 100644
+index aecaa1a657..ecad4fb0e0 100644
 --- a/browser/themes/shared/tabbrowser/tabs.css
 +++ b/browser/themes/shared/tabbrowser/tabs.css
-@@ -3672,3 +3672,62 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
+@@ -3709,3 +3709,62 @@ toolbar:not(#TabsToolbar) #firefox-view-button {
    white-space: nowrap;
    width: 100%;
  }
@@ -952,10 +952,10 @@ index ba9b80e057..6064fbd603 100644
 +  }
 +}
 diff --git a/services/sync/modules/engines/tabs.sys.mjs b/services/sync/modules/engines/tabs.sys.mjs
-index df76b97d4d..86937fada9 100644
+index 0b07723444..faa30f6c3e 100644
 --- a/services/sync/modules/engines/tabs.sys.mjs
 +++ b/services/sync/modules/engines/tabs.sys.mjs
-@@ -26,6 +26,7 @@ import { BridgedEngine } from "resource://services-sync/bridged_engine.sys.mjs";
+@@ -29,6 +29,7 @@ const TABS_PUBLISHED_PREF = "tabs.publishedInMetaGlobal";
  const lazy = {};
  
  ChromeUtils.defineESModuleGetters(lazy, {
@@ -963,7 +963,7 @@ index df76b97d4d..86937fada9 100644
    PlacesUtils: "resource://gre/modules/PlacesUtils.sys.mjs",
    PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
    ReaderMode: "moz-src:///toolkit/components/reader/ReaderMode.sys.mjs",
-@@ -383,7 +384,8 @@ export const TabProvider = {
+@@ -429,7 +430,8 @@ export const TabProvider = {
        // but in practice this hasn't been used - only the current URI is of
        // interest to clients.
        // We stopped recording this in bug 1783991.
@@ -973,7 +973,7 @@ index df76b97d4d..86937fada9 100644
          continue;
        }
        let acceptable = !filter
-@@ -610,8 +612,10 @@ TabTracker.prototype = {
+@@ -656,8 +658,10 @@ TabTracker.prototype = {
      if (event.originalTarget.linkedBrowser) {
        let browser = event.originalTarget.linkedBrowser;
        if (
@@ -1028,7 +1028,7 @@ index ad33d99642..04641c8348 100644
      }
      const sourceUrl = getHistorySourceUrl(download);
 diff --git a/toolkit/components/downloads/DownloadIntegration.sys.mjs b/toolkit/components/downloads/DownloadIntegration.sys.mjs
-index 3bc1fec6f3..13a3fe15de 100644
+index 49137a7f81..04e1fb804f 100644
 --- a/toolkit/components/downloads/DownloadIntegration.sys.mjs
 +++ b/toolkit/components/downloads/DownloadIntegration.sys.mjs
 @@ -16,6 +16,7 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
@@ -1037,9 +1037,9 @@ index 3bc1fec6f3..13a3fe15de 100644
  ChromeUtils.defineESModuleGetters(lazy, {
 +  OpzPrivateTabs: "resource:///modules/OpzPrivateTabs.sys.mjs",
    AsyncShutdown: "resource://gre/modules/AsyncShutdown.sys.mjs",
-   ContentAnalysisUtils: "resource://gre/modules/ContentAnalysisUtils.sys.mjs",
-   DeferredTask: "resource://gre/modules/DeferredTask.sys.mjs",
-@@ -252,6 +253,12 @@ export var DownloadIntegration = {
+   ContentAnalysisUtils:
+     "moz-src:///toolkit/components/contentanalysis/ContentAnalysisUtils.sys.mjs",
+@@ -253,6 +254,12 @@ export var DownloadIntegration = {
     * @return True to save the download, false otherwise.
     */
    shouldPersistDownload(aDownload) {
@@ -1080,7 +1080,7 @@ index b3d67d689b..4f2ff49b0a 100644
      const changes = entries
        .filter(entry => lazy.FormHistory.isAllowedEntry(entry.name, entry.value))
 diff --git a/toolkit/components/thumbnails/PageThumbs.sys.mjs b/toolkit/components/thumbnails/PageThumbs.sys.mjs
-index e552492527..108da77269 100644
+index 5b97932482..1968efddc2 100644
 --- a/toolkit/components/thumbnails/PageThumbs.sys.mjs
 +++ b/toolkit/components/thumbnails/PageThumbs.sys.mjs
 @@ -259,6 +259,10 @@ export var PageThumbs = {

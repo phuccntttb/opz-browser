@@ -16,10 +16,10 @@ spacers, like the main window.
  4 files changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
-index aa07213392..6f2ca98dad 100644
+index cf1a2392c5..1256f4b201 100644
 --- a/browser/app/profile/firefox.js
 +++ b/browser/app/profile/firefox.js
-@@ -394,7 +394,7 @@ pref("browser.warnOnQuit", true);
+@@ -404,7 +404,7 @@ pref("browser.kiosk.lockdown", 2);
  
  pref("browser.overlink-delay", 80);
  
@@ -56,7 +56,7 @@ index dfd18678e9..5d25844e43 100644
  
      let wanted = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
 diff --git a/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs b/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs
-index 72ad9b6cde..ae51b4c608 100644
+index e6bdb424f6..962e2a041b 100644
 --- a/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs
 +++ b/browser/components/taskbartabs/TaskbarTabsRegistry.sys.mjs
 @@ -564,5 +564,6 @@ export function generateName(aUri) {
@@ -68,10 +68,10 @@ index 72ad9b6cde..ae51b4c608 100644
 +  return name || aUri.host;
  }
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index 1a49b2fb0f..b223cc143c 100644
+index 590d730c73..8d7ef7af3a 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -466,6 +466,11 @@ body {
+@@ -464,6 +464,11 @@ body {
        display: none;
      }
    }
