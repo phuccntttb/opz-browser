@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Set the GitHub Actions secrets that .github/workflows/release.yml needs,
 # from the keys on this Mac. Run once (and again after changing a key).
+# They are set on the environment "release", which must exist already, with
+# its required reviewer (docs/github-actions.md): a secret of the repository
+# itself would be handed to any workflow on any branch, without approval.
 #   scripts/ci-secrets.sh [owner/repo]      default: the "origin" remote
 # Needs: gh (logged in with access to the repo), the Developer ID identity in
 # the login keychain, $FFB_ROOT/keys/mar/primary.key.pem.
@@ -21,8 +24,12 @@ command -v gh > /dev/null || { echo "ci-secrets: gh not found (brew install gh)"
 repo="${1:-$(git -C "$OPZ_ROOT" remote get-url origin | sed -E 's#^(git@github.com:|https://github.com/)##; s#\.git$##')}"
 gh repo view "$repo" --json name > /dev/null \
     || { echo "ci-secrets: gh cannot see $repo (gh auth login / gh auth switch)" >&2; exit 1; }
-echo "ci-secrets: setting secrets on $repo"
-set_secret() { gh secret set "$1" -R "$repo" > /dev/null && echo "  $1"; }   # value on stdin
+environment=release
+[ "$(gh api "repos/$repo/environments/$environment" \
+        -q '[.protection_rules[] | select(.type == "required_reviewers")] | length' 2>/dev/null)" = 1 ] \
+    || { echo "ci-secrets: $repo has no environment \"$environment\" with a required reviewer; see docs/github-actions.md" >&2; exit 1; }
+echo "ci-secrets: setting secrets on $repo, environment $environment"
+set_secret() { gh secret set "$1" -R "$repo" --env "$environment" > /dev/null && echo "  $1"; }   # value on stdin
 
 # MAR key
 mar="$FFB_ROOT/keys/mar/primary.key.pem"
