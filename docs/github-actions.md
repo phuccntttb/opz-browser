@@ -7,7 +7,7 @@ và Windows build trên Ubuntu 24.04 (Windows build chéo, `OPZ_TARGET=win`), ma
 macOS 26 Apple Silicon (runner `macos-26`, Xcode mới nhất có sẵn) vì phải ký và notarize trên Mac.
 
 - **Push tag `v*`** (vd. `git tag v159.0.1-2 && git push origin v159.0.1-2`): build cả ba
-  và **phát hành luôn**. Mọi máy đã cài sẽ tự cập nhật.
+  và **phát hành**, sau khi lần chạy được duyệt (xem dưới). Mọi máy đã cài sẽ tự cập nhật.
 - **Khi phát hành**, mỗi job còn tải bộ cài lên GitHub Release của phiên bản (tag là số phiên bản
   không có `v`, vd. `159.0.1`, để không tự kích hoạt workflow), với tên cố định `opz-mac.dmg`,
   `opz-win64-setup.exe`, `opz-win64.zip`, `opz-linux-x86_64.tar.xz`. Trang web tải qua
@@ -20,13 +20,34 @@ macOS 26 Apple Silicon (runner `macos-26`, Xcode mới nhất có sẵn) vì ph�
   job. Kết quả biên dịch (sccache) được giữ trong cache của Actions, kể cả khi build lỗi hay
   hết giờ (bước Build tự dừng ở phút 320), nên các lần sau chỉ biên dịch lại phần thay đổi.
 
+**Duyệt trước khi chạy.** Cả ba job chạy trong environment `release` của repo. Mỗi lần chạy
+(push tag hay bấm tay, có phát hành hay không) dừng ở trạng thái Waiting cho đến khi người duyệt
+vào Actions → lần chạy đó → **Review deployments** → Approve; GitHub gửi email khi có lần chạy
+chờ duyệt. Một lần duyệt mở cho các job đang chờ. Không ai duyệt trong 30 ngày thì lần chạy bị
+huỷ.
+
+Các chốt này nằm trong cài đặt của repo trên GitHub, không nằm trong git. Repo mới (hoặc tạo
+lại) phải đặt lại trước khi chạy `scripts/ci-secrets.sh`:
+
+| Ở đâu | Cài đặt |
+|---|---|
+| Settings → Environments → `release` | Required reviewers: chủ repo. Không cho admin bỏ qua. Deployment branches and tags: chỉ nhánh `main` và tag `v*` |
+| Settings → Rules → Rulesets, tag `v*` | Chặn sửa và xoá: tag đã push thì không trỏ sang commit khác được |
+| Settings → Rules → Rulesets, nhánh mặc định | Chặn force-push và xoá nhánh |
+
+- Tag phát hành không dùng lại được: build lại thì dùng tag mới (`v159.0.1-2`) hoặc bấm tay.
+- Các chốt chặn phát hành nhầm, và chặn workflow trên nhánh khác lấy secret. Chúng **không**
+  chặn được người đã chiếm tài khoản chủ repo: người đó tự duyệt và tự gỡ chốt được. Tài khoản
+  phải bật xác thực hai lớp.
+
 **Cài đặt một lần** (trên Mac đang giữ khoá, `gh` đăng nhập tài khoản có quyền với repo):
 
 ```bash
 scripts/ci-secrets.sh
 ```
 
-Script đặt các secret sau, rồi in ra dòng `authorized_keys` cho server và hỏi có thêm luôn qua
+Script đặt các secret sau vào environment `release` (không đặt ở mức repo: secret mức repo được
+đưa cho mọi workflow trên mọi nhánh mà không cần duyệt), rồi in ra dòng `authorized_keys` cho server và hỏi có thêm luôn qua
 `ssh sg-1` không:
 
 | Secret | Từ đâu |

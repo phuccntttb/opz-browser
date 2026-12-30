@@ -11,8 +11,11 @@
 # also when the build fails or runs out of time, so later runs only recompile
 # what changed and a too-long first build finishes on the next run.
 #
-# Secrets (Settings -> Secrets and variables -> Actions); scripts/ci-secrets.sh
-# sets them all:
+# Secrets belong to the environment "release" (Settings -> Environments), not
+# to the repository; scripts/ci-secrets.sh sets them all there. Every job runs
+# in that environment, which hands the secrets only to a run on main or on a
+# tag v*, and only after the run is approved (Actions -> the run -> Review
+# deployments; one approval starts the jobs that are waiting):
 #   MAR_PRIMARY_KEY                 $FFB_ROOT/keys/mar/primary.key.pem (all jobs)
 #   MAC_DEVELOPER_ID_P12            Developer ID Application cert + key, base64 .p12
 #   MAC_DEVELOPER_ID_P12_PASSWORD   its password
@@ -76,6 +79,7 @@ jobs:
   linux:
     if: github.event_name == 'push' || inputs.platforms == 'all' || inputs.platforms == 'linux'
     runs-on: ubuntu-24.04
+    environment: release
     timeout-minutes: 360
     defaults:
       run:
@@ -194,6 +198,7 @@ jobs:
   mac:
     if: github.event_name == 'push' || inputs.platforms == 'all' || inputs.platforms == 'mac'
     runs-on: macos-26
+    environment: release
     timeout-minutes: 360
     defaults:
       run:
@@ -344,6 +349,7 @@ jobs:
   windows:
     if: github.event_name == 'push' || inputs.platforms == 'all' || inputs.platforms == 'windows'
     runs-on: ubuntu-24.04
+    environment: release
     timeout-minutes: 360
     env:
       OPZ_TARGET: win
