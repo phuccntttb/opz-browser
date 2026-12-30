@@ -42,5 +42,14 @@ Script đặt các secret sau, rồi in ra dòng `authorized_keys` cho server v�
   chạy khi push tag hoặc bấm tay, tức là chỉ người có quyền ghi vào repo mới kích hoạt được.
 - Ai giữ được `MAR_PRIMARY_KEY` **và** ghi được lên server thì đẩy được bản cập nhật tới mọi
   máy. Chỉ cấp quyền ghi repo cho người tin cậy.
+- Các action được ghim theo commit, tag phát hành ghi trong comment bên cạnh: tag có thể bị
+  trỏ sang mã khác, commit thì không. Khi cần lên bản mới, lấy commit của tag mới bằng
+  `git ls-remote --tags https://github.com/actions/<tên>`.
+- `actions/checkout` chạy với `persist-credentials: false`, nên token của job không nằm lại
+  trong `.git/config` của bản checkout được chép sang ổ build. Các bước cần token (`gh`) nhận
+  nó qua `GH_TOKEN`.
+- Gói Python `mar` ký MAR cho bản Windows được `bootstrap.sh` cài từ
+  `scripts/mar-requirements.txt` (ghim phiên bản và sha256 từng file, không build từ source),
+  trước bước build. Sau khi khoá ký đã có trên runner thì không còn gì được tải về.
 
 [← Mục lục](../README.md)

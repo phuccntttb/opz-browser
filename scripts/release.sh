@@ -62,6 +62,15 @@ cross=0
 [ "$OPZ_TARGET" = "$OPZ_OS" ] || cross=1
 if [ "$cross" -eq 0 ]; then
     for t in signmar certutil pk12util; do [ -x "$bin/$t" ] || die "$bin/$t missing (full build?)"; done
+else
+    # Mozilla's Python "mar" package signs a cross build's update (below).
+    # scripts/bootstrap.sh installs it from scripts/mar-requirements.txt
+    # (pinned by hash). Never installed here: nothing is fetched while the
+    # signing key is on the machine.
+    marpy="$FFB_ROOT/toolchain/mar-venv"
+    [ -x "$marpy/bin/mar" ] &&
+        [ "$(cat "$marpy/.opz-requirements.sha256" 2>/dev/null)" = "$(sha256sum < "$OPZ_ROOT/scripts/mar-requirements.txt" | cut -d' ' -f1)" ] \
+        || die "Mozilla's mar package is missing or not the one in scripts/mar-requirements.txt; run: OPZ_TARGET=win scripts/bootstrap.sh"
 fi
 mar_tool="$objdir/dist/host/bin/mar"
 [ -x "$mar_tool" ] || die "$mar_tool missing"
@@ -318,9 +327,6 @@ if [ "$cross" -eq 0 ]; then
 else
     # The same RSA-SHA384 signature signmar makes: hash the MAR with a signature
     # block in place, sign the hash with openssl, put the signature in.
-    marpy="$FFB_ROOT/toolchain/mar-venv"
-    [ -x "$marpy/bin/mar" ] || { python3 -m venv "$marpy" && "$marpy/bin/pip" -q install "mar==3.2.1"; } \
-        || die "could not install Mozilla's mar package"
     "$marpy/bin/mar" --hash sha384 "$stage/unsigned.mar" | openssl base64 -d -A > "$stage/mar.hash"
     openssl pkeyutl -sign -inkey "$keydir/primary.key.pem" -pkeyopt digest:sha384 \
         -in "$stage/mar.hash" -out "$stage/mar.sig"

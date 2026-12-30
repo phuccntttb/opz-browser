@@ -24,6 +24,7 @@ opz/
 │   ├── fetch.sh           shallow clone tag vào engine/ + kiểm tra toàn vẹn
 │   ├── verify-engine.sh   băm lại mọi file trong engine/ so với git
 │   ├── bootstrap.sh       mach bootstrap (artifact mode, không apt/sudo)
+│   ├── mar-requirements.txt  gói Python "mar" ghim theo sha256 (build chéo Windows)
 │   ├── apply.sh           engine/ = tag + patches/*.patch trên nhánh "opz"
 │   ├── export-patches.sh  commit trên nhánh "opz" → patches/*.patch
 │   ├── build.sh           ./mach build   (build.sh faster: chỉ JS/CSS/HTML)

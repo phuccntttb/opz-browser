@@ -85,7 +85,10 @@ Trên Windows, `%BUILD_TARGET%` có thêm đuôi là CPU của máy đang chạy
   `bootstrap.sh` tải Windows SDK và MSVC từ Microsoft (`get_vs.py` của Firefox) vào
   `$FFB_ROOT/toolchain/vs`; configure tự tải wine. Không chạy được `signmar` của bản Windows,
   nên `release.sh` ký MAR bằng openssl và gói Python `mar` của Mozilla (cùng kiểu chữ ký
-  RSA-SHA384). Các máy dùng chung khoá và chung server.
+  RSA-SHA384). `bootstrap.sh` cài gói này vào `$FFB_ROOT/toolchain/mar-venv` từ
+  `scripts/mar-requirements.txt` (ghim phiên bản và sha256, cần Python 3.11 trở lên và
+  `python3-venv`); `release.sh` không tự cài, thiếu hoặc lệch file ghim thì dừng và báo chạy lại
+  `bootstrap.sh`. Các máy dùng chung khoá và chung server.
 - **Windows:** build không kèm Mozilla Maintenance Service, vì dịch vụ này chỉ chạy updater có
   chữ ký của Mozilla (`mozconfig.full`). Giải nén zip vào thư mục user ghi được, vd.
   `%LOCALAPPDATA%\Opz`, thì Opz tự cập nhật mà không cần quyền admin. Đặt trong
