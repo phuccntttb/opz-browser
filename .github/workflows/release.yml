@@ -19,6 +19,10 @@
 #   APPLE_ID, APPLE_APP_PASSWORD    for notarytool (app-specific password)
 #   DEPLOY_SSH_KEY                  key the server accepts for rrsync into
 #                                   /srv/opz/updates only (publishing only)
+#
+# Actions are pinned to a commit, with its release tag in the comment: a tag
+# can be moved to other code, a commit cannot. To update one, take the commit
+# of its new tag: git ls-remote --tags https://github.com/actions/<name>
 name: Release
 
 on:
@@ -77,8 +81,12 @@ jobs:
       run:
         working-directory: /mnt/ffbuild/opz
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The job's token is not left in .git/config: the whole checkout is
+          # copied to the build drive, where the build runs for hours.
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -104,7 +112,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends xz-utils rsync unzip > /dev/null
 
       - name: Restore compiler cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /mnt/ffbuild/cache/sccache
           key: sccache-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -140,7 +148,7 @@ jobs:
 
       - name: Save compiler cache
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' && github.ref_type == 'branch' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /mnt/ffbuild/cache/sccache
           key: sccache-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -175,7 +183,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: .github/ci-github-release.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: opz-linux
           path: |
@@ -191,8 +199,12 @@ jobs:
       run:
         working-directory: /Volumes/ffbuild/opz
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The job's token is not left in .git/config: the whole checkout is
+          # copied to the build drive, where the build runs for hours.
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -240,7 +252,7 @@ jobs:
           command -v rustup rustc cargo || echo "no other Rust on PATH"
 
       - name: Restore compiler cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /Volumes/ffbuild/ffbuild/cache/sccache
           key: sccache-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -271,7 +283,7 @@ jobs:
 
       - name: Save compiler cache
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' && github.ref_type == 'branch' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /Volumes/ffbuild/ffbuild/cache/sccache
           key: sccache-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -319,7 +331,7 @@ jobs:
         run: |
           [ -z "${OPZ_MAC_NOTARY_KEYCHAIN:-}" ] || security delete-keychain "$OPZ_MAC_NOTARY_KEYCHAIN" || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: opz-mac
           path: |
@@ -339,8 +351,12 @@ jobs:
       run:
         working-directory: /mnt/ffbuild/opz
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The job's token is not left in .git/config: the whole checkout is
+          # copied to the build drive, where the build runs for hours.
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -366,7 +382,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends xz-utils rsync unzip msitools > /dev/null
 
       - name: Restore compiler cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /mnt/ffbuild/cache/sccache
           key: sccache-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -397,7 +413,7 @@ jobs:
 
       - name: Save compiler cache
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' && github.ref_type == 'branch' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /mnt/ffbuild/cache/sccache
           key: sccache-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -432,7 +448,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: .github/ci-github-release.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: opz-windows
           path: |

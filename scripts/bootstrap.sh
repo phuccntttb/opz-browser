@@ -87,6 +87,21 @@ if [ "$OPZ_TARGET" = win ] && [ "$OPZ_OS" != win ]; then
         mv "$vs.tmp" "$vs"
     fi
     echo "bootstrap: Windows SDK and MSVC in $vs"
+    # Mozilla's Python "mar" package: a cross build cannot run its own Windows
+    # signmar, so scripts/release.sh signs the update with this. Installed
+    # here, from files pinned by hash (scripts/mar-requirements.txt), and not
+    # by release.sh: nothing is fetched while the signing key is on the
+    # machine. The stamp makes a changed requirements file rebuild it.
+    marpy="$FFB_ROOT/toolchain/mar-venv"
+    reqs="$OPZ_ROOT/scripts/mar-requirements.txt"
+    want="$(sha256sum < "$reqs" | cut -d' ' -f1)"
+    if [ ! -x "$marpy/bin/mar" ] || [ "$(cat "$marpy/.opz-requirements.sha256" 2>/dev/null)" != "$want" ]; then
+        rm -rf "$marpy"
+        python3 -m venv "$marpy"
+        "$marpy/bin/pip" -q install --require-hashes -r "$reqs"
+        echo "$want" > "$marpy/.opz-requirements.sha256"
+    fi
+    echo "bootstrap: mar $("$marpy/bin/pip" show mar 2>/dev/null | sed -n 's/^Version: //p') in $marpy"
 fi
 [ "$OPZ_BUILD" != full ] || "$CARGO_HOME/bin/rustc" --version
 opz_guard_check
